@@ -262,7 +262,7 @@ oTagSwitcherBar = function() {
 
 		// draw background part above playlist (headerbar)
 		gr.FillSolidRect(this.x, this.y, this.w, this.h-1, colors.headerbar_bg);
-		gr.FillSolidRect(this.x, this.y+this.h-1, this.w - this.x, 1, colors.headerbar_line);
+		gr.FillSolidRect(this.x, this.y+this.h-1, this.w - this.x, 1, colors.sidesline);
 
 		//Calculate text size
 		total_txt_size = 0
@@ -931,7 +931,7 @@ function userinterface() {
         this.backcolsel = colors.selected_bg;
         this.linecol = set_custom_col(window.GetProperty("_Custom.Colour Node Lines", ""), 1);
         this.txt_box = set_custom_col(window.GetProperty("_Custom.Colour Search Name", ""), 0);
-        this.s_linecol = colors.headerbar_line;
+        this.s_linecol = colors.sidesline;
         this.textcol = colors.normal_txt;
         this.textcol_h = colors.normal_txt;
         this.textselcol = colors.normal_txt;
@@ -3407,8 +3407,7 @@ function searchLibrary() {
         e = Math.min(Math.max(e, 0), p.s_txt.length);
         cx = Math.min(Math.max(cx, 0), p.s_txt.length);
         gr.FillSolidRect(0, this.y-1, ui.w, p.s_sp+1, colors.headerbar_bg);
-       // gr.DrawLine(0, this.y+p.s_sp, ww -((draw_right_line)?2:1), this.y+p.s_sp, 1,colors.headerbar_line);
-		gr.FillSolidRect(0, this.y+p.s_sp, ww -((draw_right_line)?1:0), 1,colors.headerbar_line);
+		gr.FillSolidRect(0, this.y+p.s_sp, ww -((draw_right_line)?1:0), 1,colors.sidesline);
 
         if (p.s_txt) {
             e = (e < p.s_txt.length) ? e : p.s_txt.length;
@@ -4888,11 +4887,6 @@ function get_colors() {
 		colors.node_outline_bold = GetGrey(255, 0);
 		colors.node_icon_bold = GetGrey(0);
 
-
-        colors.grad_bottom_1 = GetGrey(22);
-        colors.grad_bottom_2 = GetGrey(0, 0);
-        colors.fading_bottom_height = 65;
-
 		colors.settings_hover_bg = GetGrey(255,40);
     } else {
 		colors.normal_txt = GetGrey(0);		
@@ -4908,14 +4902,6 @@ function get_colors() {
 		colors.first_level_track = GetGrey(0,90);
 		colors.node_outline_bold = GetGrey(50, 0);
 		colors.node_icon_bold = GetGrey(255);
-
-        colors.grad_bottom_1 = GetGrey(246);
-        colors.grad_bottom_2 = GetGrey(230, 0);
-        colors.fading_bottom_height = 39;
-
-        if (properties.showwallpaper) {
-            colors.headerbar_line = GetGrey(0, 40);
-        }
 
 		colors.settings_hover_bg = GetGrey(230);
     }
