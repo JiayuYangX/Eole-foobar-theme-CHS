@@ -1,4 +1,10 @@
-﻿var theme_name = "eole";
+﻿// JSplitter 4.4.4 does not register window.Reload(); SetProperties(..., true) reloads through the supported API.
+if (typeof window.Reload !== 'function' && typeof window.SetProperties === 'function') {
+    window.Reload = function(clear_properties) {
+        window.SetProperties(new Map(), true);
+    };
+}
+var theme_name = "eole";
 
 var ProfilePath = fb.ProfilePath;
 var FoobarPath = fb.FoobarPath;
