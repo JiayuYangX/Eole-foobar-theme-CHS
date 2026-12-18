@@ -695,7 +695,7 @@ playlistInfo = function(){
 				var filtered_playlist = plman.GetPlaylistName(properties.filtred_playlist_idx);
 			}
 			if(filtered_playlist!="" && filtered_playlist!=globalProperties.selection_playlist){				
-				this.main_txt='播放列表：'+plman.GetPlaylistName(properties.filtred_playlist_idx)+' (已过滤)';	
+				this.main_txt='播放列表：'+plman.GetPlaylistName(properties.filtred_playlist_idx)+'（已过滤）';
 			} else if(this.playlist_name!=globalProperties.playing_playlist && this.playlist_name!=globalProperties.selection_playlist && this.playlist_name!=globalProperties.filter_playlist){
 				this.main_txt='播放列表：'+this.playlist_name;
 			} else if(this.albums!=""){

@@ -2443,10 +2443,10 @@ oBrowser = function(name) {
                             } catch(e) {};
                             if(album_name == "?") {
                                 if(this.groups[g].count > 1) {
-                                    var album_name = "(单曲)"
+                                    var album_name = "（单曲）"
                                 } else {
                                     var arr_tmp = this.groups[g].tracks[0];
-                                    var album_name = "(单曲) " + arr_tmp[1];
+                                    var album_name = "（单曲） " + arr_tmp[1];
                                 };
                             } else {
                                 var album_name = album_name;
