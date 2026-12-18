@@ -1,4 +1,4 @@
-// Controls-only CUI compatibility adapter. Never scales an already adapted font.
+﻿// Controls-only CUI compatibility adapter. Never scales an already adapted font.
 var controlsFonts = {};
 function controlsFont(key) { return controlsFonts[key] || g_font[key]; }
 function updateControlsFonts() {
@@ -125,9 +125,9 @@ var g_text_title="";
 var g_text_second_line="";
 var g_text_title_prefix="";
 var time_e = fb.TitleFormat("%playback_time%");
-var time_t = fb.TitleFormat("$if(%length_seconds%,%length_seconds%,'ON AIR')");
+var time_t = fb.TitleFormat("$if(%length_seconds%,%length_seconds%,'广播')");
 var time_r = fb.TitleFormat("$if(%length%,-%playback_time_remaining%,%playback_time%)");
-var tf_elapsed_seconds = fb.TitleFormat("$if2(%playback_time_seconds%,'ON AIR')");
+var tf_elapsed_seconds = fb.TitleFormat("$if2(%playback_time_seconds%,'广播')");
 //var tf_radio_artist = fb.TitleFormat("$if2(%artist%,$if(%bitrate%,%bitrate%K',''))");
 var tf_radio_artist = fb.TitleFormat("$if3($meta(artist,0),$meta(album artist,0),$meta(composer,0),$meta(performer,0))");
 var tf_title = fb.TitleFormat("%title%");
@@ -613,30 +613,30 @@ function build_buttons(){
 	nb_of_buttons_right+= (properties.displayOpen)?1:0;
 
 	buttons = {
-		Prev: new SimpleButton(button_left_m, button_top_m, controlsPx(41), controlsPx(41), "Prev", "Previous track" ,false, function () {
+		Prev: new SimpleButton(button_left_m, button_top_m, controlsPx(41), controlsPx(41), "Prev", "上一首" ,false, function () {
 			fb_play_from_playing(-1) //fb.Prev();
 			g_tooltip.Deactivate();
 		},false,prev_img,prev_img_hover),
-		Pause: new SimpleButton(button_sep_value+button_left_m, button_top_m, controlsPx(41), controlsPx(41), "Play", "Play / pause",false, function () {
+		Pause: new SimpleButton(button_sep_value+button_left_m, button_top_m, controlsPx(41), controlsPx(41), "Play", "播放 / 暂停",false, function () {
 			if(!fb.IsPlaying) fb.Play();
 			else fb.Pause();
 			g_tooltip.Deactivate();
 		},false,play_img,play_img_hover),
-		Next: new SimpleButton(button_sep_value*2+button_left_m, button_top_m, controlsPx(41), controlsPx(41), "Next", "Next track",false, function () {
+		Next: new SimpleButton(button_sep_value*2+button_left_m, button_top_m, controlsPx(41), controlsPx(41), "Next", "下一首",false, function () {
 			fb_play_from_playing(1) //fb.Next();
 			g_tooltip.Deactivate();
 		},false,next_img,next_img_hover),
-		Stop: new SimpleButton(button_sep_value*3+button_left_m, button_top_m, controlsPx(41), controlsPx(41), "Stop", "Stop playback",false, function () {
+		Stop: new SimpleButton(button_sep_value*3+button_left_m, button_top_m, controlsPx(41), controlsPx(41), "Stop", "停止",false, function () {
 			fb.Stop();
 			g_tooltip.Deactivate();
 		},false,stop_img,stop_img_hover)
 	}
 	buttons_mini = {
-		Prev: new SimpleButton(-controlsPx(75)-mini_btns.button_width-controlsPx(2), mini_btns.button_top_m, controlsPx(21), controlsPx(21), "Prev", "Previous track",false, function () {
+		Prev: new SimpleButton(-controlsPx(75)-mini_btns.button_width-controlsPx(2), mini_btns.button_top_m, controlsPx(21), controlsPx(21), "Prev", "上一首",false, function () {
 			fb_play_from_playing(-1) //fb.Prev();
 			g_tooltip.Deactivate();
 		},false,mini_prev_img,mini_prev_img_hover),
-		Next: new SimpleButton(-controlsPx(75), mini_btns.button_top_m, controlsPx(21), controlsPx(21), "Next", "Next track",false, function () {
+		Next: new SimpleButton(-controlsPx(75), mini_btns.button_top_m, controlsPx(21), controlsPx(21), "Next", "下一首",false, function () {
 			fb_play_from_playing(1) //fb.Next();
 			g_tooltip.Deactivate();
 		},false,mini_next_img,mini_next_img_hover)
@@ -646,15 +646,15 @@ function build_buttons(){
 	else schedulerPosition = 2;
 	displayed_button = 0;
 	buttons_right = {
-		More: new SimpleButton(-button_right_m-(button_width+button_padding)*(displayed_button++), buttons_right_top_m, button_width, controlsPx(32), "More", "Additional controls...", function () {
+		More: new SimpleButton(-button_right_m-(button_width+button_padding)*(displayed_button++), buttons_right_top_m, button_width, controlsPx(32), "More", "其他控制...", function () {
 				moreMenu(window.Width, controlsPx(15));
 				g_tooltip.Deactivate();
 		},false,false,menu_img,menu_img_hover),
-		Scheduler: new SimpleButton(-button_right_m-(button_width+button_padding)*(displayed_button++), buttons_right_top_m, button_width, controlsPx(32), "Scheduler", "Stop / shutdown scheduler...", function () {
+		Scheduler: new SimpleButton(-button_right_m-(button_width+button_padding)*(displayed_button++), buttons_right_top_m, button_width, controlsPx(32), "Scheduler", "停止 / 关闭计划任务...", function () {
 				schedulerMenu(window.Width-button_right_m-(button_width+button_padding)*(nb_of_buttons_right-schedulerPosition)-controlsPx(152), controlsPx(15));
 				g_tooltip.Deactivate();
 		},false,false,shutdown_img,shutdown_img_hover),
-		Rating: new SimpleButton(-button_right_m-(button_width+button_padding)*(displayed_button++), buttons_right_top_m, button_width, controlsPx(32), "Rating", "Rate current song", false, function () {
+		Rating: new SimpleButton(-button_right_m-(button_width+button_padding)*(displayed_button++), buttons_right_top_m, button_width, controlsPx(32), "Rating", "当前音轨评级", false, function () {
 			g_tooltip.Deactivate();
 			if(fb.IsPlaying) {
 				//draw_rating_menu(window.Width-button_right_m-(button_width+button_padding)*2+9, 15);
@@ -691,23 +691,23 @@ function build_buttons(){
 				}, 300);
 			}
 		},rating0_img,rating0_img_hover),
-		Equalizer: new SimpleButton(-button_right_m-(button_width+button_padding)*(displayed_button++), buttons_right_top_m, button_width, controlsPx(32), "Equalizer", "Show equalizer",false, function () {
+		Equalizer: new SimpleButton(-button_right_m-(button_width+button_padding)*(displayed_button++), buttons_right_top_m, button_width, controlsPx(32), "Equalizer", "显示均衡器",false, function () {
 			g_tooltip.Deactivate();
-			fb.RunMainMenuCommand("View/DSP/Equalizer");
+			fb.RunMainMenuCommand("视图/DSP/均衡器");
 		},false,equalizer_img,equalizer_img_hover),
-		Device: new SimpleButton(-button_right_m-(button_width+button_padding)*(displayed_button++), buttons_right_top_m, button_width, controlsPx(32), "Device", "Output device && DSP presets", function () {
+		Device: new SimpleButton(-button_right_m-(button_width+button_padding)*(displayed_button++), buttons_right_top_m, button_width, controlsPx(32), "Device", "输出设备 & DSP 预设", function () {
 			g_tooltip.Deactivate();
 			menuOutputAndDSP(window.Width-button_right_m-(button_width+button_padding)*1-controlsPx(130), controlsPx(15));
 		},false,false,device_img,device_img_hover),		
-		Open: new SimpleButton(-button_right_m-(button_width+button_padding)*(displayed_button++), buttons_right_top_m, button_width, controlsPx(32), "Open", "Open files...",false, function () {
+		Open: new SimpleButton(-button_right_m-(button_width+button_padding)*(displayed_button++), buttons_right_top_m, button_width, controlsPx(32), "Open", "打开文件...",false, function () {
 			g_tooltip.Deactivate();
 			fb.AddFiles()
 		},false,open_img,open_img_hover),
-		playRandom: new SimpleButton(-button_right_m-(button_width+button_padding)*(displayed_button++), buttons_right_top_m, button_width, controlsPx(32), "playRandom", "Play a random selection of tracks...", function () {
+		playRandom: new SimpleButton(-button_right_m-(button_width+button_padding)*(displayed_button++), buttons_right_top_m, button_width, controlsPx(32), "playRandom", "随机选择音轨播放...", function () {
 			g_tooltip.Deactivate();
 			randomPlayMenu(window.Width-button_right_m-(button_width+button_padding)*1-controlsPx(130), controlsPx(15));
 		},false,false,random_img,random_img_hover),
-		Shuffle: new SimpleButton(-button_right_m-(button_width+button_padding)*(displayed_button++), buttons_right_top_m, button_width, controlsPx(32), "Shuffle", "Shuffle on/off"+"\n"+"(double click to randomize playing playlist)",false, function () {
+		Shuffle: new SimpleButton(-button_right_m-(button_width+button_padding)*(displayed_button++), buttons_right_top_m, button_width, controlsPx(32), "Shuffle", "随机播放 开/关"+"\n"+"（双击打乱当前播放列表）",false, function () {
 			g_tooltip.Deactivate();
 			old_playback_order = plman.PlaybackOrder;
 			if(plman.PlaybackOrder!=4 && plman.PlaybackOrder!=3 && plman.PlaybackOrder!=5 && plman.PlaybackOrder!=6) plman.PlaybackOrder=4;
@@ -726,7 +726,7 @@ function build_buttons(){
 			else plman.SortByFormat(plman.PlayingPlaylist,sort_by_album_artist);
 			Randomize=!Randomize
 		},shuffle_img,shuffle_img_hover),
-		Repeat: new SimpleButton(-button_right_m-(button_width+button_padding)*(displayed_button++), buttons_right_top_m, button_width, controlsPx(32), "Repeat", "Repeat mode",false, function () {
+		Repeat: new SimpleButton(-button_right_m-(button_width+button_padding)*(displayed_button++), buttons_right_top_m, button_width, controlsPx(32), "Repeat", "重复模式",false, function () {
 			g_tooltip.Deactivate();
 			if(plman.PlaybackOrder==0 && !properties.playandrandom && properties.repeatRandom) {
 				properties.playandrandom = true;
@@ -742,7 +742,7 @@ function build_buttons(){
 			} else {
 				plman.PlaybackOrder=1;
 			}
-			g_tooltip.ActivateDelay(get_repeat_tooltip(), g_cursor.x+10, g_cursor.y+20, globalProperties.tooltip_button_delay, 1200, false, 'Repeat');
+			g_tooltip.ActivateDelay(get_repeat_tooltip(), g_cursor.x+10, g_cursor.y+20, globalProperties.tooltip_button_delay, 1200, false, '重复');
 		},false,repeat_img,repeat_img_hover),
 		Volume: new SimpleButton(-button_right_m-(button_width+button_padding)*(displayed_button++), buttons_right_top_m, button_width, controlsPx(32), "Volume", "",false, function () {
 			g_tooltip.Deactivate();
@@ -822,8 +822,8 @@ function get_text(metadb) {
 		}		
     } else {
 		current_played_track = null;
-        g_text_artist=" -  Nothing Played";
-        g_text_title="No Sound";
+        g_text_artist=" -  没有播放任何内容";
+        g_text_title="未播放";
         g_text_second_line="";
         g_text_title_prefix="";
     }
@@ -1685,8 +1685,8 @@ function on_drag_over(action, x, y, mask) {
 
 	try {
 		action.Text = fb.IsPlaying || fb.IsPaused
-			? 'Play next'
-			: 'Play';
+			? '下一首'
+			: '播放';
 	} catch (e) {}
 
 	g_dragndrop_x = x;
@@ -2051,7 +2051,7 @@ function setScheduler(schedulerState,dontNotify){
 function setSchedulerText(){
 	switch (true) {
 		case (scheduler.hibernate_after_current):
-			scheduler_string="HIBERNATE AFTER  :  ";
+			scheduler_string="休眠于：";
 			if(properties.displayRepeat && !properties.displayScheduler) {
 				buttons_right.Scheduler.state = ButtonStates.normal;
 				buttons_right.Repeat.state = ButtonStates.hide;
@@ -2062,7 +2062,7 @@ function setSchedulerText(){
 			buttons_right.Scheduler.D_img = hibernate_img_hover;
 			break;
 		case (scheduler.shutdown_after_current):
-			scheduler_string="SHUTDOWN AFTER  :  ";
+			scheduler_string="关机于：";
 			if(properties.displayRepeat && !properties.displayScheduler) {
 				buttons_right.Scheduler.state = ButtonStates.normal;
 				buttons_right.Repeat.state = ButtonStates.hide;
@@ -2076,12 +2076,12 @@ function setSchedulerText(){
 			var playing_item_location = plman.GetPlayingItemLocation();
 			if (playing_item_location.IsValid && (scheduler.shutdown_after_playlist || scheduler.hibernate_after_playlist)) {
 				remaining_playlist_tracks_count = plman.PlaylistItemCount(plman.PlayingPlaylist)-playing_item_location.PlaylistItemIndex;
-				remaining_playlist_tracks_txt = remaining_playlist_tracks_count + " Tracks Remaining  -  ";
+				remaining_playlist_tracks_txt = remaining_playlist_tracks_count + " 剩余音轨 - ";
 			} else {
 				remaining_playlist_tracks_count = 0
-				remaining_playlist_tracks_txt = remaining_playlist_tracks_count + " Tracks Remaining  -  ";
+				remaining_playlist_tracks_txt = remaining_playlist_tracks_count + " 剩余音轨 - ";
 			}
-			scheduler_string="HIBERNATE  -  "+remaining_playlist_tracks_txt
+			scheduler_string="休眠 - "+remaining_playlist_tracks_txt
 			if(properties.displayRepeat && !properties.displayScheduler) {
 				buttons_right.Scheduler.state = ButtonStates.normal;
 				buttons_right.Repeat.state = ButtonStates.hide;
@@ -2099,12 +2099,12 @@ function setSchedulerText(){
 			var playing_item_location = plman.GetPlayingItemLocation();
 			if (playing_item_location.IsValid && (scheduler.shutdown_after_playlist || scheduler.hibernate_after_playlist)) {
 				remaining_playlist_tracks_count = plman.PlaylistItemCount(plman.PlayingPlaylist)-playing_item_location.PlaylistItemIndex;
-				remaining_playlist_tracks_txt = remaining_playlist_tracks_count + " Tracks Remaining  -  ";
+				remaining_playlist_tracks_txt = remaining_playlist_tracks_count + " 剩余音轨 - ";
 			} else {
 				remaining_playlist_tracks_count = 0
-				remaining_playlist_tracks_txt = remaining_playlist_tracks_count + " Tracks Remaining  -  ";
+				remaining_playlist_tracks_txt = remaining_playlist_tracks_count + " 剩余音轨 - ";
 			}
-			scheduler_string="SHUTDOWN  -  "+remaining_playlist_tracks_txt
+			scheduler_string="关机 - "+remaining_playlist_tracks_txt
 			if(properties.displayRepeat && !properties.displayScheduler) {
 				buttons_right.Scheduler.state = ButtonStates.normal;
 				buttons_right.Repeat.state = ButtonStates.hide;
@@ -2118,7 +2118,7 @@ function setSchedulerText(){
 			else fb.StopAfterCurrent = false;
 			break;
 		case (fb.StopAfterCurrent):
-			scheduler_string="STOP AFTER  :  "
+			scheduler_string="停止于："
 			if(properties.displayRepeat && !properties.displayScheduler) {
 				buttons_right.Scheduler.state = ButtonStates.normal;
 				buttons_right.Repeat.state = ButtonStates.hide;
@@ -2167,24 +2167,24 @@ function draw_menu() {
     var menuman5 = fb.CreateMainMenuManager();
     var menuman6 = fb.CreateMainMenuManager();
 
-    child1.AppendTo(basemenu, MF_STRING, "File");
-    child2.AppendTo(basemenu, MF_STRING, "Edit");
-    child3.AppendTo(basemenu, MF_STRING, "View");
-    child4.AppendTo(basemenu, MF_STRING, "Playback");
-    child5.AppendTo(basemenu, MF_STRING, "Library");
-    child6.AppendTo(basemenu, MF_STRING, "Help");
-    child7.AppendTo(basemenu, MF_STRING, "Now Playing");
+    child1.AppendTo(basemenu, MF_STRING, "文件");
+    child2.AppendTo(basemenu, MF_STRING, "编辑");
+    child3.AppendTo(basemenu, MF_STRING, "视图");
+    child4.AppendTo(basemenu, MF_STRING, "播放");
+    child5.AppendTo(basemenu, MF_STRING, "媒体库");
+    child6.AppendTo(basemenu, MF_STRING, "帮助");
+    child7.AppendTo(basemenu, MF_STRING, "当前播放");
 
 	basemenu.AppendMenuSeparator();
 	var _schedulerMenu = window.CreatePopupMenu();
-	_schedulerMenu.AppendMenuItem(MF_STRING, 3018, "Do nothing");
+	_schedulerMenu.AppendMenuItem(MF_STRING, 3018, "无操作");
 	_schedulerMenu.AppendMenuSeparator();
-	_schedulerMenu.AppendMenuItem(MF_STRING, 3019, "Stop after current");
-	_schedulerMenu.AppendMenuItem(MF_STRING, 3020, "Hibernate after current");
-	_schedulerMenu.AppendMenuItem(MF_STRING, 3021, "Shutdown after current");
+	_schedulerMenu.AppendMenuItem(MF_STRING, 3019, "当前音轨结束后停止");
+	_schedulerMenu.AppendMenuItem(MF_STRING, 3020, "当前音轨结束后休眠");
+	_schedulerMenu.AppendMenuItem(MF_STRING, 3021, "当前音轨结束后关机");
 	_schedulerMenu.AppendMenuSeparator();
-	_schedulerMenu.AppendMenuItem(MF_STRING, 3022, "Hibernate after playlist");
-	_schedulerMenu.AppendMenuItem(MF_STRING, 3023, "Shutdown after playlist");
+	_schedulerMenu.AppendMenuItem(MF_STRING, 3022, "播放列表结束后休眠");
+	_schedulerMenu.AppendMenuItem(MF_STRING, 3023, "播放列表结束后关机");
 	checked_item=0;
 	switch (true) {
 		case (scheduler.hibernate_after_current):
@@ -2207,7 +2207,7 @@ function draw_menu() {
 			break;
 	}
 	_schedulerMenu.CheckMenuRadioItem(3018, 3023, checked_item);
-	_schedulerMenu.AppendTo(basemenu, MF_STRING, "Scheduler");
+	_schedulerMenu.AppendTo(basemenu, MF_STRING, "计划任务");
 
 	library_menu = window.CreatePopupMenu();
 	playlists_menu = window.CreatePopupMenu();
@@ -2216,42 +2216,42 @@ function draw_menu() {
 	visu_menu = window.CreatePopupMenu();
 
 	wallpaper_visibility = window.CreatePopupMenu();
-	wallpaper_visibility.AppendMenuItem(MF_STRING, 4005, "Enable");
-	wallpaper_visibility.AppendMenuItem(MF_STRING, 4006, "Disable");
+	wallpaper_visibility.AppendMenuItem(MF_STRING, 4005, "启用");
+	wallpaper_visibility.AppendMenuItem(MF_STRING, 4006, "禁用");
 	wallpaper_blur = window.CreatePopupMenu();
-	wallpaper_blur.AppendMenuItem(MF_STRING, 4007, "Enable");
-	wallpaper_blur.AppendMenuItem(MF_STRING, 4008, "Disable");
+	wallpaper_blur.AppendMenuItem(MF_STRING, 4007, "启用");
+	wallpaper_blur.AppendMenuItem(MF_STRING, 4008, "禁用");
 
 	if(main_panel_state.isEqual(0)){
 		basemenu.AppendMenuSeparator();
-		library_menu.AppendTo(basemenu,MF_STRING, "Current panel settings");
-		library_menu.AppendMenuItem(MF_STRING, 4000, "Enable Dark theme");
+		library_menu.AppendTo(basemenu,MF_STRING, "当前面板设置");
+		library_menu.AppendMenuItem(MF_STRING, 4000, "启用深色主题");
 		library_menu.CheckMenuItem(4000, properties.library_dark_theme);
-		wallpaper_visibility.AppendTo(library_menu,MF_STRING, "Wallpapers visibility");
-		wallpaper_blur.AppendTo(library_menu,MF_STRING, "Wallpapers blur");
+		wallpaper_visibility.AppendTo(library_menu,MF_STRING, "壁纸显示");
+		wallpaper_blur.AppendTo(library_menu,MF_STRING, "壁纸模糊");
 	} else if(main_panel_state.isEqual(1)){
 		basemenu.AppendMenuSeparator();
-		playlists_menu.AppendTo(basemenu,MF_STRING, "Current panel settings");
-		playlists_menu.AppendMenuItem(MF_STRING, 4001, "Enable Dark theme");
+		playlists_menu.AppendTo(basemenu,MF_STRING, "当前面板设置");
+		playlists_menu.AppendMenuItem(MF_STRING, 4001, "启用深色主题");
 		playlists_menu.CheckMenuItem(4001, properties.playlists_dark_theme);
-		wallpaper_visibility.AppendTo(playlists_menu,MF_STRING, "Wallpapers visibility");
-		wallpaper_blur.AppendTo(playlists_menu,MF_STRING, "Wallpapers blur");
+		wallpaper_visibility.AppendTo(playlists_menu,MF_STRING, "壁纸显示");
+		wallpaper_blur.AppendTo(playlists_menu,MF_STRING, "壁纸模糊");
 	} else if(main_panel_state.isEqual(2)){
 		basemenu.AppendMenuSeparator();
-		bio_menu.AppendTo(basemenu,MF_STRING, "Current panel settings");
-		bio_menu.AppendMenuItem(MF_STRING, 4002, "Enable Dark theme");
+		bio_menu.AppendTo(basemenu,MF_STRING, "当前面板设置");
+		bio_menu.AppendMenuItem(MF_STRING, 4002, "启用深色主题");
 		bio_menu.CheckMenuItem(4002, properties.bio_dark_theme);
-		wallpaper_visibility.AppendTo(bio_menu,MF_STRING, "Wallpapers visibility");
-		wallpaper_blur.AppendTo(bio_menu,MF_STRING, "Wallpapers blur");
+		wallpaper_visibility.AppendTo(bio_menu,MF_STRING, "壁纸显示");
+		wallpaper_blur.AppendTo(bio_menu,MF_STRING, "壁纸模糊");
 	} else if(main_panel_state.isEqual(4)){
 		basemenu.AppendMenuSeparator();
-		lyrics_menu.AppendTo(basemenu,MF_STRING, "Current panel settings");
-		lyrics_menu.AppendMenuItem(MF_STRING, 4004, "Enable Dark theme");
+		lyrics_menu.AppendTo(basemenu,MF_STRING, "当前面板设置");
+		lyrics_menu.AppendMenuItem(MF_STRING, 4004, "启用深色主题");
 		lyrics_menu.CheckMenuItem(4004, properties.lyrics_dark_theme);
 	} else if(main_panel_state.isEqual(3)){
 		basemenu.AppendMenuSeparator();
-		visu_menu.AppendTo(basemenu,MF_STRING, "Current panel settings");
-		visu_menu.AppendMenuItem(MF_STRING, 4003, "Enable Dark theme");
+		visu_menu.AppendTo(basemenu,MF_STRING, "当前面板设置");
+		visu_menu.AppendMenuItem(MF_STRING, 4003, "启用深色主题");
 		visu_menu.CheckMenuItem(4003, properties.visualization_dark_theme);
 	}
 
@@ -2385,16 +2385,16 @@ function randomPlayMenu(x, y){
         var idx;
 
 		var checked_item_menu=3;
-		_menu.AppendMenuItem(MF_DISABLED, 0, "Play randomly:");
+		_menu.AppendMenuItem(MF_DISABLED, 0, "随机播放：");
 		_menu.AppendMenuSeparator();
-        _menu.AppendMenuItem(MF_STRING, 3, "Tracks");
+        _menu.AppendMenuItem(MF_STRING, 3, "音轨");
 			if(properties.random_function=='200_tracks') checked_item_menu=3;
-        _menu.AppendMenuItem(MF_STRING, 2, "Album");
+        _menu.AppendMenuItem(MF_STRING, 2, "专辑");
 			if(properties.random_function=='20_albums') checked_item_menu=2;
-        _menu.AppendMenuItem(MF_STRING, 5, "Artist");
+        _menu.AppendMenuItem(MF_STRING, 5, "艺术家");
 			if(properties.random_function=='1_artist') checked_item_menu=5;
 		var genreValue=parseInt(properties.random_function);
-			_menu.AppendMenuItem(MF_STRING, 4, "Genre");
+			_menu.AppendMenuItem(MF_STRING, 4, "流派");
 			if((genreValue >= 1000 && genreValue < 2001) || properties.random_function=='1_genre')	checked_item_menu=4;
 
 		_menu.CheckMenuRadioItem(2, 5, checked_item_menu);
@@ -2403,7 +2403,7 @@ function randomPlayMenu(x, y){
 
 		createGenrePopupMenu(false, -1, genrePopupMenu);
 
-		genrePopupMenu.AppendTo(_menu, MF_STRING, "A specific genre");
+		genrePopupMenu.AppendTo(_menu, MF_STRING, "指定流派");
 
         idx = _menu.TrackPopupMenu(x-(properties.displayDevice?100:0),y,0x0020);
         switch(true) {
@@ -2450,7 +2450,7 @@ function menuOutputAndDSP(x, y){
 	var menu = window.CreatePopupMenu();
 
 	var outputs = JSON.parse(fb.GetOutputDevices());
-	menu.AppendMenuItem(MF_GRAYED, 0, "Output device:");
+	menu.AppendMenuItem(MF_GRAYED, 0, "输出设备：");
 	menu.AppendMenuSeparator();	
 	var active = -1;
 	for (var i = 0; i < outputs.length; i++) {
@@ -2461,7 +2461,7 @@ function menuOutputAndDSP(x, y){
 
 	var dsps = JSON.parse(fb.GetDSPPresets());
 	menu.AppendMenuSeparator();
-	menu.AppendMenuItem(MF_GRAYED, 0, "DSP preset:");
+	menu.AppendMenuItem(MF_GRAYED, 0, "DSP 预设：");
 	menu.AppendMenuSeparator();	
 	if(dsps.length>0){
 		var active = -1;
@@ -2471,8 +2471,8 @@ function menuOutputAndDSP(x, y){
 		}
 		if (active > -1) menu.CheckMenuRadioItem(1000, dsps.length + 1000, active + 1000);
 	} else {
-		menu.AppendMenuItem(MF_GRAYED, 0, "You didn't define any DSP presets.");
-		menu.AppendMenuItem(MF_GRAYED, 0, "Foobar > File > Preference > Playback > DSP manager");
+		menu.AppendMenuItem(MF_GRAYED, 0, "您尚未定义任何 DSP 预设。");
+		menu.AppendMenuItem(MF_GRAYED, 0, "Foobar > 文件 > 参数选项 > 播放 > DSP 管理器");
 	}
 	var idx = menu.TrackPopupMenu(x, y, 0x0020);
 	if (idx > 0 && idx < 999) fb.RunMainMenuCommand(outputs[idx - 1].name); 
@@ -2484,10 +2484,10 @@ function moreMenu(x, y){
 
 		var _moreMenu = window.CreatePopupMenu();
 		if(fb.IsPlaying) {
-			_moreMenu.AppendMenuItem(MF_STRING, 1, "Show now playing");
+			_moreMenu.AppendMenuItem(MF_STRING, 1, "显示当前播放");
 			if(!properties.displayRating) {
 				var _ratingMenu = window.CreatePopupMenu();
-				_ratingMenu.AppendMenuItem(MF_STRING, 2001, "0 / Not set");
+				_ratingMenu.AppendMenuItem(MF_STRING, 2001, "0 / 未设置");
 				_ratingMenu.AppendMenuItem(MF_STRING, 2002, "1");
 				_ratingMenu.AppendMenuItem(MF_STRING, 2003, "2");
 				_ratingMenu.AppendMenuItem(MF_STRING, 2004, "3");
@@ -2497,37 +2497,37 @@ function moreMenu(x, y){
 					_ratingMenu.CheckMenuRadioItem(2001, 2006, 2000+Number(g_rating)+1);
 				else
 					_ratingMenu.CheckMenuRadioItem(2001, 2006, 2000+1);
-				_ratingMenu.AppendTo(_moreMenu, MF_STRING, "Rating");
+				_ratingMenu.AppendTo(_moreMenu, MF_STRING, "评级显示");
 			}
 			var quickSearchMenu = window.CreatePopupMenu();
-			quickSearchMenu.AppendMenuItem(MF_STRING, 34,"Same title");
-			quickSearchMenu.AppendMenuItem(MF_STRING, 30,"Same artist");
-			quickSearchMenu.AppendMenuItem(MF_STRING, 31,"Same album");
-			quickSearchMenu.AppendMenuItem(MF_STRING, 32,"Same genre");
-			quickSearchMenu.AppendMenuItem(MF_STRING, 33,"Same date");
-			quickSearchMenu.AppendTo(_moreMenu, MF_STRING, "Quick search for...");
+			quickSearchMenu.AppendMenuItem(MF_STRING, 34,"相同标题");
+			quickSearchMenu.AppendMenuItem(MF_STRING, 30,"相同艺术家");
+			quickSearchMenu.AppendMenuItem(MF_STRING, 31,"相同专辑");
+			quickSearchMenu.AppendMenuItem(MF_STRING, 32,"相同流派");
+			quickSearchMenu.AppendMenuItem(MF_STRING, 33,"相同日期");
+			quickSearchMenu.AppendTo(_moreMenu, MF_STRING, "快速搜索...");
 			_moreMenu.AppendMenuSeparator();
 		}
 
 
 
 		var _controlsMenu = window.CreatePopupMenu();
-		_controlsMenu.AppendMenuItem(MF_STRING, 3000, "Stop");
+		_controlsMenu.AppendMenuItem(MF_STRING, 3000, "停止");
 		if (!fb.IsPlaying) _controlsMenu.CheckMenuItem(3000, true);
-		if (fb.IsPlaying && !fb.IsPaused) _controlsMenu.AppendMenuItem(MF_STRING, 3001, "Pause");
-		else _controlsMenu.AppendMenuItem(MF_STRING, 3001, "Play");
-		_controlsMenu.AppendMenuItem(MF_STRING, 3003, "Previous");
-		_controlsMenu.AppendMenuItem(MF_STRING, 3004, "Next");
-		_controlsMenu.AppendMenuItem(MF_STRING, 3005, "Random");
+		if (fb.IsPlaying && !fb.IsPaused) _controlsMenu.AppendMenuItem(MF_STRING, 3001, "暂停");
+		else _controlsMenu.AppendMenuItem(MF_STRING, 3001, "播放");
+		_controlsMenu.AppendMenuItem(MF_STRING, 3003, "上一首");
+		_controlsMenu.AppendMenuItem(MF_STRING, 3004, "下一首");
+		_controlsMenu.AppendMenuItem(MF_STRING, 3005, "随机");
 		_controlsMenu.AppendMenuSeparator();
 			var _playbackOrder = window.CreatePopupMenu();
-			_playbackOrder.AppendMenuItem(MF_STRING, 3007, "Default");
-			_playbackOrder.AppendMenuItem(MF_STRING, 3008, "Repeat (playlist)");
-			_playbackOrder.AppendMenuItem(MF_STRING, 3009, "Repeat (track)");
-			_playbackOrder.AppendMenuItem(MF_STRING, 3010, "Random");
-			_playbackOrder.AppendMenuItem(MF_STRING, 3011, "Shuffle (tracks)");
-			_playbackOrder.AppendMenuItem(MF_STRING, 3012, "Shuffle (albums)");
-			_playbackOrder.AppendMenuItem(MF_STRING, 3013, "Shuffle (folders)");
+			_playbackOrder.AppendMenuItem(MF_STRING, 3007, "默认");
+			_playbackOrder.AppendMenuItem(MF_STRING, 3008, "重复 (播放列表)");
+			_playbackOrder.AppendMenuItem(MF_STRING, 3009, "重复 (音轨)");
+			_playbackOrder.AppendMenuItem(MF_STRING, 3010, "随机");
+			_playbackOrder.AppendMenuItem(MF_STRING, 3011, "乱序 (音轨)");
+			_playbackOrder.AppendMenuItem(MF_STRING, 3012, "乱序 (专辑)");
+			_playbackOrder.AppendMenuItem(MF_STRING, 3013, "乱序 (目录)");
 			if(plman.PlaybackOrder==0) _playbackOrder.CheckMenuItem(3007, true);
 			else if(plman.PlaybackOrder==1) _playbackOrder.CheckMenuItem(3008, true);
 			else if(plman.PlaybackOrder==2) _playbackOrder.CheckMenuItem(3009, true);
@@ -2536,60 +2536,60 @@ function moreMenu(x, y){
 			else if(plman.PlaybackOrder==5) _playbackOrder.CheckMenuItem(3012, true);
 			else if(plman.PlaybackOrder==6) _playbackOrder.CheckMenuItem(3013, true);
 			_playbackOrder.AppendMenuSeparator();
-			_playbackOrder.AppendMenuItem(MF_STRING, 3024, "Randomize playing playlist");
-			_playbackOrder.AppendTo(_controlsMenu, MF_STRING, "Order");
+			_playbackOrder.AppendMenuItem(MF_STRING, 3024, "打乱当前播放列表");
+			_playbackOrder.AppendTo(_controlsMenu, MF_STRING, "顺序");
 		_controlsMenu.AppendMenuSeparator();
-		_controlsMenu.AppendMenuItem(MF_STRING, 3006, "Flush playback queue");
-		_controlsMenu.AppendTo(_moreMenu, MF_STRING, "Playback");
+		_controlsMenu.AppendMenuItem(MF_STRING, 3006, "清空播放队列");
+		_controlsMenu.AppendTo(_moreMenu, MF_STRING, "播放");
 
 		if(!properties.displayOpen || !properties.displayPlayRandom) _moreMenu.AppendMenuSeparator();
 
 		if(!properties.displayOpen) {
 			var _openMenu = window.CreatePopupMenu();
-			_openMenu.AppendMenuItem(MF_STRING, 3025, "Open files...");
-			_openMenu.AppendMenuItem(MF_STRING, 3026, "Open audio CD...");
+			_openMenu.AppendMenuItem(MF_STRING, 3025, "打开文件...");
+			_openMenu.AppendMenuItem(MF_STRING, 3026, "打开音频 CD...");
 			_openMenu.AppendMenuSeparator();
-			_openMenu.AppendMenuItem(MF_STRING, 3027, "Add files...");
-			_openMenu.AppendMenuItem(MF_STRING, 3028, "Add folders...");
-			_openMenu.AppendMenuItem(MF_STRING, 3029, "Add location...");
-			_openMenu.AppendTo(_moreMenu, MF_STRING, "Open");
+			_openMenu.AppendMenuItem(MF_STRING, 3027, "添加文件...");
+			_openMenu.AppendMenuItem(MF_STRING, 3028, "添加文件夹...");
+			_openMenu.AppendMenuItem(MF_STRING, 3029, "添加位置...");
+			_openMenu.AppendTo(_moreMenu, MF_STRING, "打开");
 		}
 
 		if(!properties.displayPlayRandom) {
 			var _playRandom = window.CreatePopupMenu();
 			var checked_item_menu=503;
-			_playRandom.AppendMenuItem(MF_STRING, 503, "Tracks");
+			_playRandom.AppendMenuItem(MF_STRING, 503, "音轨");
 				if(properties.random_function=='200_tracks') checked_item_menu=503;
-			_playRandom.AppendMenuItem(MF_STRING, 502, "Albums");
+			_playRandom.AppendMenuItem(MF_STRING, 502, "专辑");
 				if(properties.random_function=='20_albums') checked_item_menu=502;
-			_playRandom.AppendMenuItem(MF_STRING, 505, "Artist");
+			_playRandom.AppendMenuItem(MF_STRING, 505, "艺术家");
 				if(properties.random_function=='1_artist') checked_item_menu=505;
 
 			var genreValue=parseInt(properties.random_function);
-				_playRandom.AppendMenuItem(MF_STRING, 504, "Genre");
+				_playRandom.AppendMenuItem(MF_STRING, 504, "流派");
 			if((genreValue >= 1000 && genreValue < 2001) || properties.random_function=='1_genre')	checked_item_menu=504;
 
 			//_playRandom.CheckMenuRadioItem(502, 505, checked_item_menu);
 
 			var genrePopupMenu = window.CreatePopupMenu();
 			createGenrePopupMenu(false, -1, genrePopupMenu);
-			genrePopupMenu.AppendTo(_playRandom, MF_STRING, "A specific genre");
+			genrePopupMenu.AppendTo(_playRandom, MF_STRING, "指定流派");
 
-			_playRandom.AppendTo(_moreMenu, MF_STRING, "Play randomly");
+			_playRandom.AppendTo(_moreMenu, MF_STRING, "随机播放");
 		}
 
 		if(!properties.displayScheduler || !properties.displayEqualizer) _moreMenu.AppendMenuSeparator();
 
 		if(!properties.displayScheduler) {
 			var _schedulerMenu = window.CreatePopupMenu();
-			_schedulerMenu.AppendMenuItem(MF_STRING, 3018, "Do nothing");
+			_schedulerMenu.AppendMenuItem(MF_STRING, 3018, "无操作");
 			_schedulerMenu.AppendMenuSeparator();
-			_schedulerMenu.AppendMenuItem(MF_STRING, 3019, "Stop after current");
-			_schedulerMenu.AppendMenuItem(MF_STRING, 3020, "Hibernate after current");
-			_schedulerMenu.AppendMenuItem(MF_STRING, 3021, "Shutdown after current");
+			_schedulerMenu.AppendMenuItem(MF_STRING, 3019, "当前音轨结束后停止");
+			_schedulerMenu.AppendMenuItem(MF_STRING, 3020, "当前音轨结束后休眠");
+			_schedulerMenu.AppendMenuItem(MF_STRING, 3021, "当前音轨结束后关机");
 			_schedulerMenu.AppendMenuSeparator();
-			_schedulerMenu.AppendMenuItem(MF_STRING, 3022, "Hibernate after playlist");
-			_schedulerMenu.AppendMenuItem(MF_STRING, 3023, "Shutdown after playlist");
+			_schedulerMenu.AppendMenuItem(MF_STRING, 3022, "播放列表结束后休眠");
+			_schedulerMenu.AppendMenuItem(MF_STRING, 3023, "播放列表结束后关机");
 			checked_item=0;
 			switch (true) {
 				case (scheduler.hibernate_after_current):
@@ -2612,34 +2612,34 @@ function moreMenu(x, y){
 					break;
 			}
 			_schedulerMenu.CheckMenuRadioItem(3018, 3023, checked_item);
-			_schedulerMenu.AppendTo(_moreMenu, MF_STRING, "Scheduler");
+			_schedulerMenu.AppendTo(_moreMenu, MF_STRING, "计划任务");
 		}
 
 		if(!properties.displayEqualizer)
-			_moreMenu.AppendMenuItem(MF_STRING, 3017, "Equalizer");
+			_moreMenu.AppendMenuItem(MF_STRING, 3017, "均衡器");
 
 		var _menu_button = window.CreatePopupMenu();
 		_moreMenu.AppendMenuSeparator();
-		_menu_button.AppendMenuItem(MF_STRING, 4016, "Stop button");
+		_menu_button.AppendMenuItem(MF_STRING, 4016, "停止");
 		_menu_button.CheckMenuItem(4016, properties.displayStop);
-		_menu_button.AppendMenuItem(MF_STRING, 4022, "Repeat");
+		_menu_button.AppendMenuItem(MF_STRING, 4022, "重复");
 		_menu_button.CheckMenuItem(4022, properties.displayRepeat);
-		_menu_button.AppendMenuItem(MF_STRING, 4021, "Shuffle");
+		_menu_button.AppendMenuItem(MF_STRING, 4021, "随机");
 		_menu_button.CheckMenuItem(4021, properties.displayShuffle);
-		_menu_button.AppendMenuItem(MF_STRING, 4023, "Open");
+		_menu_button.AppendMenuItem(MF_STRING, 4023, "打开");
 		_menu_button.CheckMenuItem(4023, properties.displayOpen);
-		_menu_button.AppendMenuItem(MF_STRING, 4020, "Play randomly");
+		_menu_button.AppendMenuItem(MF_STRING, 4020, "随机播放");
 		_menu_button.CheckMenuItem(4020, properties.displayPlayRandom);
-		_menu_button.AppendMenuItem(MF_STRING, 4017, "Equalizer");
+		_menu_button.AppendMenuItem(MF_STRING, 4017, "均衡器");
 		_menu_button.CheckMenuItem(4017, properties.displayEqualizer);
-		_menu_button.AppendMenuItem(MF_STRING, 4024, "Output device && DSP presets");
+		_menu_button.AppendMenuItem(MF_STRING, 4024, "输出设备 & DSP 预设");
 		_menu_button.CheckMenuItem(4024, properties.displayDevice);		
-		_menu_button.AppendMenuItem(MF_STRING, 4018, "Rating");
+		_menu_button.AppendMenuItem(MF_STRING, 4018, "评级显示");
 		_menu_button.CheckMenuItem(4018, properties.displayRating);
-		_menu_button.AppendMenuItem(MF_STRING, 4019, "Scheduler");
+		_menu_button.AppendMenuItem(MF_STRING, 4019, "计划任务");
 		_menu_button.CheckMenuItem(4019, properties.displayScheduler);
 
-		_menu_button.AppendTo(_moreMenu,MF_STRING, "Visible buttons");
+		_menu_button.AppendTo(_moreMenu,MF_STRING, "显示按钮");
 
         idx = _moreMenu.TrackPopupMenu(x,y,0x0008 | 0x0020);
 
@@ -2760,7 +2760,7 @@ function moreMenu(x, y){
                 break;
 
 			case (idx == 3017):
-				fb.RunMainMenuCommand("View/DSP/Equalizer");
+				fb.RunMainMenuCommand("视图/DSP/均衡器");
 				break;
 			case (idx == 3018):
 				setScheduler(0);
@@ -2784,19 +2784,19 @@ function moreMenu(x, y){
 				plman.SortByFormat(plman.ActivePlaylist,"");
                 break;
             case (idx == 3025):
-				fb.RunMainMenuCommand("File/Open...");
+				fb.RunMainMenuCommand("文件/打开...");
                 break;
             case (idx == 3026):
-				fb.RunMainMenuCommand("File/Open audio CD...");
+				fb.RunMainMenuCommand("文件/打开音频 CD...");
                 break;
             case (idx == 3027):
-				fb.RunMainMenuCommand("File/Add files...");
+				fb.RunMainMenuCommand("文件/添加文件...");
                 break;
             case (idx == 3028):
-				fb.RunMainMenuCommand("File/Add folder...");
+				fb.RunMainMenuCommand("文件/添加目录...");
                 break;
             case (idx == 3029):
-				fb.RunMainMenuCommand("File/Add location...");
+				fb.RunMainMenuCommand("文件/添加位置...");
                 break;
             case (idx == 4017):
 				properties.displayEqualizer = !properties.displayEqualizer;
@@ -2902,16 +2902,16 @@ function schedulerMenu(x, y){
         var idx;
 
 		var _schedulerMenu = window.CreatePopupMenu();
-		_schedulerMenu.AppendMenuItem(MF_DISABLED, 0, "Scheduler :");
+		_schedulerMenu.AppendMenuItem(MF_DISABLED, 0, "计划任务：");
 		_schedulerMenu.AppendMenuSeparator();
-		_schedulerMenu.AppendMenuItem(MF_STRING, 3018, "Do nothing");
+		_schedulerMenu.AppendMenuItem(MF_STRING, 3018, "无操作");
 		_schedulerMenu.AppendMenuSeparator();
-		_schedulerMenu.AppendMenuItem(MF_STRING, 3019, "Stop after current");
-		_schedulerMenu.AppendMenuItem(MF_STRING, 3020, "Hibernate after current");
-		_schedulerMenu.AppendMenuItem(MF_STRING, 3021, "Shutdown after current");
+		_schedulerMenu.AppendMenuItem(MF_STRING, 3019, "当前音轨结束后停止");
+		_schedulerMenu.AppendMenuItem(MF_STRING, 3020, "当前音轨结束后休眠");
+		_schedulerMenu.AppendMenuItem(MF_STRING, 3021, "当前音轨结束后关机");
 		_schedulerMenu.AppendMenuSeparator();
-		_schedulerMenu.AppendMenuItem(MF_STRING, 3022, "Hibernate after playlist");
-		_schedulerMenu.AppendMenuItem(MF_STRING, 3023, "Shutdown after playlist");
+		_schedulerMenu.AppendMenuItem(MF_STRING, 3022, "播放列表结束后休眠");
+		_schedulerMenu.AppendMenuItem(MF_STRING, 3023, "播放列表结束后关机");
 			checked_item=0;
 			switch (true) {
 				case (scheduler.hibernate_after_current):
@@ -2967,10 +2967,10 @@ function schedulerMenu(x, y){
 function draw_rating_menu(x,y){
         var _menu = window.CreatePopupMenu();
         var idx;
-		_menu.AppendMenuItem(MF_DISABLED, 0, "Rating:");
+		_menu.AppendMenuItem(MF_DISABLED, 0, "评级：");
 		_menu.AppendMenuSeparator();
 
-		_menu.AppendMenuItem(MF_STRING, 1, "0 / Not set");
+		_menu.AppendMenuItem(MF_STRING, 1, "0 / 未设置");
 		_menu.AppendMenuItem(MF_STRING, 2, "1");
 		_menu.AppendMenuItem(MF_STRING, 3, "2");
 		_menu.AppendMenuItem(MF_STRING, 4, "3");
@@ -3017,28 +3017,28 @@ function draw_controls_menu(x,y){
 		var _menu3A = window.CreatePopupMenu();
         var idx;
 
-		_menu.AppendMenuItem(MF_STRING, 1, "Settings...");
+		_menu.AppendMenuItem(MF_STRING, 1, "设置...");
 		_menu.AppendMenuSeparator();
 
-		_menu.AppendMenuItem(MF_STRING, 3000, "Stop");
-		if (fb.IsPlaying && !fb.IsPaused) _menu.AppendMenuItem(MF_STRING, 3001, "Pause");
-		else _menu.AppendMenuItem(MF_STRING, 3001, "Play");
-		_menu.AppendMenuItem(MF_STRING, 3003, "Previous");
-		_menu.AppendMenuItem(MF_STRING, 3004, "Next");
-		_menu.AppendMenuItem(MF_STRING, 3005, "Random");
+		_menu.AppendMenuItem(MF_STRING, 3000, "停止");
+		if (fb.IsPlaying && !fb.IsPaused) _menu.AppendMenuItem(MF_STRING, 3001, "暂停");
+		else _menu.AppendMenuItem(MF_STRING, 3001, "播放");
+		_menu.AppendMenuItem(MF_STRING, 3003, "上一首");
+		_menu.AppendMenuItem(MF_STRING, 3004, "下一首");
+		_menu.AppendMenuItem(MF_STRING, 3005, "随机");
 		_menu.AppendMenuSeparator();
 
-		_menu.AppendMenuItem(MF_STRING, 3024, "Randomize playing playlist");
+		_menu.AppendMenuItem(MF_STRING, 3024, "打乱当前播放列表");
 		_menu.AppendMenuSeparator();
 
 		var _playbackOrder = window.CreatePopupMenu();
-		_playbackOrder.AppendMenuItem(MF_STRING, 3007, "Default");
-		_playbackOrder.AppendMenuItem(MF_STRING, 3008, "Repeat (playlist)");
-		_playbackOrder.AppendMenuItem(MF_STRING, 3009, "Repeat (track)");
-		_playbackOrder.AppendMenuItem(MF_STRING, 3010, "Random");
-		_playbackOrder.AppendMenuItem(MF_STRING, 3011, "Shuffle (tracks)");
-		_playbackOrder.AppendMenuItem(MF_STRING, 3012, "Shuffle (albums)");
-		_playbackOrder.AppendMenuItem(MF_STRING, 3013, "Shuffle (folders)");
+		_playbackOrder.AppendMenuItem(MF_STRING, 3007, "默认");
+		_playbackOrder.AppendMenuItem(MF_STRING, 3008, "重复 (播放列表)");
+		_playbackOrder.AppendMenuItem(MF_STRING, 3009, "重复 (音轨)");
+		_playbackOrder.AppendMenuItem(MF_STRING, 3010, "随机");
+		_playbackOrder.AppendMenuItem(MF_STRING, 3011, "乱序 (音轨)");
+		_playbackOrder.AppendMenuItem(MF_STRING, 3012, "乱序 (专辑)");
+		_playbackOrder.AppendMenuItem(MF_STRING, 3013, "乱序 (目录)");
 		if(plman.PlaybackOrder==0) _playbackOrder.CheckMenuItem(3007, true);
 		else if(plman.PlaybackOrder==1) _playbackOrder.CheckMenuItem(3008, true);
 		else if(plman.PlaybackOrder==2) _playbackOrder.CheckMenuItem(3009, true);
@@ -3046,18 +3046,18 @@ function draw_controls_menu(x,y){
 		else if(plman.PlaybackOrder==4) _playbackOrder.CheckMenuItem(3011, true);
 		else if(plman.PlaybackOrder==5) _playbackOrder.CheckMenuItem(3012, true);
 		else if(plman.PlaybackOrder==6) _playbackOrder.CheckMenuItem(3013, true);
-		_playbackOrder.AppendTo(_menu, MF_STRING, "Playback order");
+		_playbackOrder.AppendTo(_menu, MF_STRING, "播放顺序");
 		_menu.AppendMenuSeparator();
 
 		var _schedulerMenu = window.CreatePopupMenu();
-		_schedulerMenu.AppendMenuItem(MF_STRING, 3018, "Do nothing");
+		_schedulerMenu.AppendMenuItem(MF_STRING, 3018, "无操作");
 		_schedulerMenu.AppendMenuSeparator();
-		_schedulerMenu.AppendMenuItem(MF_STRING, 3019, "Stop after current");
-		_schedulerMenu.AppendMenuItem(MF_STRING, 3020, "Hibernate after current");
-		_schedulerMenu.AppendMenuItem(MF_STRING, 3021, "Shutdown after current");
+		_schedulerMenu.AppendMenuItem(MF_STRING, 3019, "当前音轨结束后停止");
+		_schedulerMenu.AppendMenuItem(MF_STRING, 3020, "当前音轨结束后休眠");
+		_schedulerMenu.AppendMenuItem(MF_STRING, 3021, "当前音轨结束后关机");
 		_schedulerMenu.AppendMenuSeparator();
-		_schedulerMenu.AppendMenuItem(MF_STRING, 3022, "Hibernate after playlist");
-		_schedulerMenu.AppendMenuItem(MF_STRING, 3023, "Shutdown after playlist");
+		_schedulerMenu.AppendMenuItem(MF_STRING, 3022, "播放列表结束后休眠");
+		_schedulerMenu.AppendMenuItem(MF_STRING, 3023, "播放列表结束后关机");
 		checked_item=0;
 		switch (true) {
 			case (scheduler.hibernate_after_current):
@@ -3080,27 +3080,27 @@ function draw_controls_menu(x,y){
 				break;
 		}
 		_schedulerMenu.CheckMenuRadioItem(3018, 3023, checked_item);
-		_schedulerMenu.AppendTo(_menu, MF_STRING, "Scheduler");
+		_schedulerMenu.AppendTo(_menu, MF_STRING, "计划任务");
 
 		if(fb.IsPlaying){
 			_menu.AppendMenuSeparator();
 			var _quickSearchMenu = window.CreatePopupMenu();
-			_quickSearchMenu.AppendMenuItem(MF_STRING, 34,"Same title");
-			_quickSearchMenu.AppendMenuItem(MF_STRING, 30,"Same artist");
-			_quickSearchMenu.AppendMenuItem(MF_STRING, 31,"Same album");
-			_quickSearchMenu.AppendMenuItem(MF_STRING, 32,"Same genre");
-			_quickSearchMenu.AppendMenuItem(MF_STRING, 33,"Same date");
-			_quickSearchMenu.AppendTo(_menu, MF_STRING, "Quick search for...");			
+			_quickSearchMenu.AppendMenuItem(MF_STRING, 34,"相同标题");
+			_quickSearchMenu.AppendMenuItem(MF_STRING, 30,"相同艺术家");
+			_quickSearchMenu.AppendMenuItem(MF_STRING, 31,"相同专辑");
+			_quickSearchMenu.AppendMenuItem(MF_STRING, 32,"相同流派");
+			_quickSearchMenu.AppendMenuItem(MF_STRING, 33,"相同日期");
+			_quickSearchMenu.AppendTo(_menu, MF_STRING, "快速搜索...");			
 			_menu.AppendMenuSeparator();
-			_menu.AppendMenuItem(MF_STRING, 2, "Properties");
+			_menu.AppendMenuItem(MF_STRING, 2, "属性");
 		}
 		
 		if(utils.IsKeyPressed(VK_SHIFT)) {
 			_menu.AppendMenuSeparator();
-			_menu.AppendMenuItem(MF_STRING, 100, "Properties ");
-			_menu.AppendMenuItem(MF_STRING, 101, "Configure...");
+			_menu.AppendMenuItem(MF_STRING, 100, "属性 ");
+			_menu.AppendMenuItem(MF_STRING, 101, "配置...");
             _menu.AppendMenuSeparator();
-			_menu.AppendMenuItem(MF_STRING, 102, "Reload");
+			_menu.AppendMenuItem(MF_STRING, 102, "重新加载");
 		}
         idx = _menu.TrackPopupMenu(x,y,0x0020);
         switch(true) {
@@ -3108,7 +3108,7 @@ function draw_controls_menu(x,y){
 				draw_settings_menu(x,y);
                 break;
 			case (idx == 2):
-				fb.RunContextCommandWithMetadb("Properties", fb.GetNowPlaying());
+				fb.RunContextCommandWithMetadb("属性", fb.GetNowPlaying());
 			break;		
 		case (idx == 30):
 			if(!main_panel_state.isEqual(0) && !main_panel_state.isEqual(1)) {
@@ -3209,70 +3209,70 @@ function draw_settings_menu(x,y){
 
 		//_menu.AppendMenuItem(MF_STRING, 3027, "Compact controls");
 		//_menu.CheckMenuItem(3027, mini_controlbar.isActive());
-		_menu.AppendMenuItem(MF_STRING, 3027, "Large controls");
+		_menu.AppendMenuItem(MF_STRING, 3027, "大控制栏");
 		_menu.CheckMenuItem(3027,!mini_controlbar.isActive());		
 		var custom_rows = properties.custom_firstRow!=""||properties.custom_secondRow!="";
-		_menu_track_infos.AppendMenuItem(MF_STRING, 3015, properties.showTrackInfo?"Hide":"Show");
-		_menu_track_infos.AppendMenuItem(properties.showTrackInfo?MF_STRING:MF_GRAYED, 3040, "Track details on 2 lines");
+		_menu_track_infos.AppendMenuItem(MF_STRING, 3015, properties.showTrackInfo?"隐藏":"显示");
+		_menu_track_infos.AppendMenuItem(properties.showTrackInfo?MF_STRING:MF_GRAYED, 3040, "双行音轨详情");
 		_menu_track_infos.CheckMenuItem(3040,!mini_controlbar.isActive() && properties.twoLinesDetails);		
 		_menu_track_infos.AppendMenuSeparator();		
-        _menu_track_infos.AppendMenuItem(properties.showTrackInfo&&!custom_rows?MF_STRING:MF_GRAYED, 9001, "Show track title prefix (Discnumber.tracknumber)");
+        _menu_track_infos.AppendMenuItem(properties.showTrackInfo&&!custom_rows?MF_STRING:MF_GRAYED, 9001, "显示音轨标题前缀（碟片编号.音轨号）");
 		_menu_track_infos.CheckMenuItem(9001, properties.showTrackPrefix);
-        _menu_track_infos.AppendMenuItem(properties.showTrackInfo?MF_STRING:MF_GRAYED, 3031, "Customize...");
+        _menu_track_infos.AppendMenuItem(properties.showTrackInfo?MF_STRING:MF_GRAYED, 3031, "自定义...");
 		_menu_track_infos.CheckMenuItem(3031, custom_rows);
-        if(custom_rows) _menu_track_infos.AppendMenuItem(properties.showTrackInfo?MF_STRING:MF_GRAYED, 3032, "Reset");		
-		_menu_track_infos.AppendTo(_menu,MF_STRING, "Track details");
+        if(custom_rows) _menu_track_infos.AppendMenuItem(properties.showTrackInfo?MF_STRING:MF_GRAYED, 3032, "重置");		
+		_menu_track_infos.AppendTo(_menu,MF_STRING, "音轨详情");
 		
-		_menu.AppendMenuItem(MF_STRING, 3030, "Always show volume bar");
+		_menu.AppendMenuItem(MF_STRING, 3030, "始终显示音量条");
 		_menu.CheckMenuItem(3030, properties.volumeA1waysVisible);		
-		_menu.AppendMenuItem(MF_STRING, 3016, "Show now playing artwork");
+		_menu.AppendMenuItem(MF_STRING, 3016, "显示当前播放封面");
 		_menu.CheckMenuItem(3016, (layout_state.isEqual(0)?coverpanel_state_big.isActive():coverpanel_state_mini.isActive()));
 
 		_menu.AppendMenuSeparator();
-		_menu3.AppendMenuItem(MF_STRING, 200, "Enable");
+		_menu3.AppendMenuItem(MF_STRING, 200, "启用");
 		_menu3.CheckMenuItem(200, properties.showwallpaper);
-		_menu3.AppendMenuItem(MF_STRING, 220, "Blur");
+		_menu3.AppendMenuItem(MF_STRING, 220, "模糊");
 		_menu3.CheckMenuItem(220, properties.wallpaperblurred);
 
-		_menu3A.AppendMenuItem(MF_STRING, 221, "Filling");
+		_menu3A.AppendMenuItem(MF_STRING, 221, "填充");
 		_menu3A.CheckMenuItem(221, properties.wallpaperdisplay==0);
-		_menu3A.AppendMenuItem(MF_STRING, 222, "Adjust");
+		_menu3A.AppendMenuItem(MF_STRING, 222, "适合");
 		_menu3A.CheckMenuItem(222, properties.wallpaperdisplay==1);
-		_menu3A.AppendMenuItem(MF_STRING, 223, "Stretch");
+		_menu3A.AppendMenuItem(MF_STRING, 223, "拉伸");
 		_menu3A.CheckMenuItem(223, properties.wallpaperdisplay==2);
-		_menu3A.AppendTo(_menu3,MF_STRING, "Wallpaper size");
+		_menu3A.AppendTo(_menu3,MF_STRING, "壁纸大小");
 
-		_menu3.AppendTo(_menu,MF_STRING, "Background Wallpaper");
+		_menu3.AppendTo(_menu,MF_STRING, "壁纸背景");
 
-		_menu_slider.AppendMenuItem(MF_STRING, 3024, "Circle");
+		_menu_slider.AppendMenuItem(MF_STRING, 3024, "空心");
 		_menu_slider.CheckMenuItem(3024, properties.cursor_style==0);
-		_menu_slider.AppendMenuItem(MF_STRING, 3025, "Plain disk");
+		_menu_slider.AppendMenuItem(MF_STRING, 3025, "实心");
 		_menu_slider.CheckMenuItem(3025, properties.cursor_style==1);
-		_menu_slider.AppendMenuItem(MF_STRING, 3026, "Plain disk only on hover");
+		_menu_slider.AppendMenuItem(MF_STRING, 3026, "实心（仅悬停时显示）");
 		_menu_slider.CheckMenuItem(3026, properties.cursor_style==2);
-		_menu_slider.AppendTo(_menu,MF_STRING, "Sliders cursor");
+		_menu_slider.AppendTo(_menu,MF_STRING, "滑块光标");
 
 		_menu.AppendMenuSeparator();
-		_menu_button.AppendMenuItem(MF_STRING, 3028, "Stop button");
+		_menu_button.AppendMenuItem(MF_STRING, 3028, "停止");
 		_menu_button.CheckMenuItem(3028, properties.displayStop);
-		_menu_button.AppendMenuItem(MF_STRING, 3022, "Repeat");
+		_menu_button.AppendMenuItem(MF_STRING, 3022, "重复");
 		_menu_button.CheckMenuItem(3022, properties.displayRepeat);
-		_menu_button.AppendMenuItem(MF_STRING, 3021, "Shuffle");
+		_menu_button.AppendMenuItem(MF_STRING, 3021, "随机");
 		_menu_button.CheckMenuItem(3021, properties.displayShuffle);
-		_menu_button.AppendMenuItem(MF_STRING, 3020, "Play randomly");
+		_menu_button.AppendMenuItem(MF_STRING, 3020, "随机播放");
 		_menu_button.CheckMenuItem(3020, properties.displayPlayRandom);		
-		_menu_button.AppendMenuItem(MF_STRING, 3023, "Open");
+		_menu_button.AppendMenuItem(MF_STRING, 3023, "打开");
 		_menu_button.CheckMenuItem(3023, properties.displayOpen);
-		_menu_button.AppendMenuItem(MF_STRING, 3029, "Output device && DSP presets");
+		_menu_button.AppendMenuItem(MF_STRING, 3029, "输出设备 & DSP 预设");
 		_menu_button.CheckMenuItem(3029, properties.displayDevice);				
-		_menu_button.AppendMenuItem(MF_STRING, 3017, "Equalizer");
+		_menu_button.AppendMenuItem(MF_STRING, 3017, "均衡器");
 		_menu_button.CheckMenuItem(3017, properties.displayEqualizer);	
-		_menu_button.AppendMenuItem(MF_STRING, 3018, "Rating");
+		_menu_button.AppendMenuItem(MF_STRING, 3018, "评级显示");
 		_menu_button.CheckMenuItem(3018, properties.displayRating);
-		_menu_button.AppendMenuItem(MF_STRING, 3019, "Scheduler");
+		_menu_button.AppendMenuItem(MF_STRING, 3019, "计划任务");
 		_menu_button.CheckMenuItem(3019, properties.displayScheduler);
 
-		_menu_button.AppendTo(_menu,MF_STRING, "Visible buttons");
+		_menu_button.AppendTo(_menu,MF_STRING, "显示按钮");
 
 		idx = _menu.TrackPopupMenu(x,y,0x0020);
         switch(true) {
@@ -3464,10 +3464,10 @@ function draw_settings_menu(x,y){
                 break;			
 			case (idx == 3031):
 				try {
-					customControlDetails("Customize displayed fields"
-										,"<div class='titleBig'>Customize displayed fields</div><div class='separator'></div><br/>Enter a title formatting script for each line displayed.\nYou can use the full foobar2000 title formatting syntax here.<br/><a href=\"http://tinyurl.com/lwhay6f\" target=\"_blank\">Click here</a> for informations about foobar title formatting. (http://tinyurl.com/lwhay6f)<br/>"
+					customControlDetails("自定义显示字段"
+										,"<div class='titleBig'>自定义显示字段</div><div class='separator'></div><br/>为每一行显示内容输入标题格式化脚本。\n此处可使用完整的 foobar2000 标题格式化语法。<br/><a href=\"http://tinyurl.com/lwhay6f\" target=\"_blank\">点击此处</a> 了解 foobar 标题格式化。 (http://tinyurl.com/lwhay6f)<br/>"
 										,''
-										,'First line (default is %title% - %artist%):##Second line, displayed when the option is enabled (default is %album% (%date%)):'
+										,'第一行（默认为 %title% - %artist%）：##第二行，启用该选项时显示（默认为 %album% (%date%)）：'
 										,properties.custom_firstRow+'##'+properties.custom_secondRow);
 					properties.tf_custom_firstRow = fb.TitleFormat(properties.custom_firstRow);
 					properties.tf_custom_secondRow = fb.TitleFormat(properties.custom_secondRow);
@@ -3714,21 +3714,21 @@ function SimpleButton(x, y, w, h, text, tooltip_text, fonDown, fonUp, fonDbleCli
 }
 function get_repeat_tooltip(){
 	if(plman.PlaybackOrder==0 && properties.playandrandom) {
-		var tooltip_text = 'Play tracks of the same genre at the end of playlist';
+		var tooltip_text = '播放列表结束后播放相同流派音轨';
 	} else if(plman.PlaybackOrder==0){
-		var tooltip_text = 'Default order';
+		var tooltip_text = '默认顺序';
 	} else if(plman.PlaybackOrder==1) {
-		var tooltip_text = 'Repeat all';
+		var tooltip_text = '重复全部';
 	} else if(plman.PlaybackOrder==2) {
-		var tooltip_text = 'Repeat current';
+		var tooltip_text = '重复当前';
 	} else if(plman.PlaybackOrder==3) {
-		var tooltip_text = 'Random';
+		var tooltip_text = '随机';
 	} else if(plman.PlaybackOrder==4) {
-		var tooltip_text = 'Random';
+		var tooltip_text = '随机';
 	} else if(plman.PlaybackOrder==5) {
-		var tooltip_text = 'Random';
+		var tooltip_text = '随机';
 	} else if(plman.PlaybackOrder==6) {
-		var tooltip_text = 'Random';
+		var tooltip_text = '随机';
 	} else {
 		var tooltip_text = this.tooltip_text;
 	}

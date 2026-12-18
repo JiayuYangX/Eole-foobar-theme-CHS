@@ -1,4 +1,4 @@
-var theme_name = "eole";
+﻿var theme_name = "eole";
 
 var ProfilePath = fb.ProfilePath;
 var FoobarPath = fb.FoobarPath;
@@ -55,12 +55,12 @@ var globalProperties = {
 	refreshRate:40,
 	crc: "$if(%album artist%,$if(%album%,$crc32(%album artist%##%album%),undefined),undefined)",
 	crc_artist: "$crc32('artists'$meta(artist))",
-	create_playlist : "Create Playlist",
-	selection_playlist : "Library Selection",
-	playing_playlist : "Library Playback",
-	filter_playlist : "Filter Results",	
-	whole_library : "Whole Library",
-	media_library : "Media Library",
+	create_playlist : "创建播放列表",
+	selection_playlist : "媒体库选择",
+	playing_playlist : "媒体库播放",
+	filter_playlist : "过滤结果",	
+	whole_library : "全部媒体库",
+	media_library : "媒体库",
 	default_wallpaper : theme_img_path+"\\nothing_played_full.png",
     nocover_img: gdi.LoadSVG(theme_img_path+"\\no_cover.svg"),	
     stream_img: gdi.LoadSVG(theme_img_path+"\\stream_icon.svg"),
@@ -346,7 +346,7 @@ function chooseMemorySettings(title, top_msg, bottom_msg, dialog_name, inter_tex
 	utils.ShowHtmlDialog(window.ID, htmlCode(skin_global_path+"\\html",dialog_name+".html"), {
 		x :fb.Window.X+10, 
 		y:fb.Window.Y+10,
-		data: [title, top_msg, 'Cancel', ok_callback,'0 - Minimum##1 - Keep loaded covers in memory##2 - Load all covers at startup##3 - Load all covers & artist thumbnails at startup',globalProperties.mem_solicitation,bottom_msg,globalProperties.coverCacheWidthMax,inter_text],
+		data: [title, top_msg, '取消', ok_callback,'0 - 最小占用##1 - 已加载封面保留在内存##2 - 启动时加载所有封面##3 - 启动时加载所有封面及艺术家缩略图',globalProperties.mem_solicitation,bottom_msg,globalProperties.coverCacheWidthMax,inter_text],
 	});
 }
 
@@ -423,7 +423,7 @@ function customFilterGrouping(title, top_msg, bottom_msg, input_default_values, 
 		}
 	}
 	utils.ShowHtmlDialog(window.ID, htmlCode(skin_global_path+"\\html","InputDialog.html"), {
-		data: [title, top_msg, 'Cancel', ok_callback,bottom_msg,input_default_values,input_labels],
+		data: [title, top_msg, '取消', ok_callback,bottom_msg,input_default_values,input_labels],
 	});
 }
 function customGraphicBrowserGrouping(title, top_msg, bottom_msg, input_default_values, input_labels){
@@ -440,7 +440,7 @@ function customGraphicBrowserGrouping(title, top_msg, bottom_msg, input_default_
 		}
 	}
 	utils.ShowHtmlDialog(window.ID, htmlCode(skin_global_path+"\\html","InputDialog.html"), {
-		data: [title, top_msg, 'Cancel', ok_callback,bottom_msg,input_default_values,input_labels],
+		data: [title, top_msg, '取消', ok_callback,bottom_msg,input_default_values,input_labels],
 	});
 }
 function customNowPlayingInfos(title, top_msg, bottom_msg, input_default_values, input_labels){
@@ -457,7 +457,7 @@ function customNowPlayingInfos(title, top_msg, bottom_msg, input_default_values,
 		}
 	}
 	utils.ShowHtmlDialog(window.ID, htmlCode(skin_global_path+"\\html","InputDialog.html"), {
-		data: [title, top_msg, 'Cancel', ok_callback,bottom_msg,input_default_values,input_labels],
+		data: [title, top_msg, '取消', ok_callback,bottom_msg,input_default_values,input_labels],
 	});
 }
 function customControlDetails(title, top_msg, bottom_msg, input_default_values, input_labels){
@@ -477,7 +477,7 @@ function customControlDetails(title, top_msg, bottom_msg, input_default_values, 
 		}
 	}
 	utils.ShowHtmlDialog(window.ID, htmlCode(skin_global_path+"\\html","InputDialog.html"), {
-		data: [title, top_msg, 'Cancel', ok_callback,bottom_msg,input_default_values,input_labels],
+		data: [title, top_msg, '取消', ok_callback,bottom_msg,input_default_values,input_labels],
 	});
 }
 function customTracklistDetails(title, top_msg, bottom_msg, input_default_values, input_labels){
@@ -491,7 +491,7 @@ function customTracklistDetails(title, top_msg, bottom_msg, input_default_values
 		}
 	}
 	utils.ShowHtmlDialog(window.ID, htmlCode(skin_global_path+"\\html","InputDialog.html"), {
-		data: [title, top_msg, 'Cancel', ok_callback,bottom_msg,input_default_values,input_labels],
+		data: [title, top_msg, '取消', ok_callback,bottom_msg,input_default_values,input_labels],
 	});
 }
 //Colors ------------------------------------------------------------------------------
@@ -675,7 +675,7 @@ oFileSystObject = function () {
 		try {
            return this.fileObject.CreateTextFile(path);
         } catch (e) {
-			fb.ShowPopupMessage('Oupppppsssss, it look like an error\n\n'+"CreateTextFile call, "+path, "Error");
+			fb.ShowPopupMessage('哦，好像出错了\n\n'+"CreateTextFile 调用，"+path, "错误");
             console.log(e)
         }
     };
@@ -684,7 +684,7 @@ oFileSystObject = function () {
            return utils.FileTest(path, "e")
 			//return this.fileObject.FileExists(path);
         } catch (e) {
-			fb.ShowPopupMessage('Oupppppsssss, it look like an error\n\n'+"FileExists call, "+path, "Error");
+			fb.ShowPopupMessage('哦，好像出错了\n\n'+"FileExists 调用，"+path, "错误");
 			console.log(e);
 		}
     };
@@ -692,7 +692,7 @@ oFileSystObject = function () {
 		try {
            return this.fileObject.MoveFile(target,dest);
         } catch (e) {
-			fb.ShowPopupMessage('Oupppppsssss, it look like an error\n\n'+"MoveFile call, from "+target+" to "+dest, "Error");
+			fb.ShowPopupMessage('哦，好像出错了\n\n'+"MoveFile 调用，从 "+target+" 到 "+dest, "错误");
 			console.log(e);
 		}
     };
@@ -703,7 +703,7 @@ oFileSystObject = function () {
         try {
            return this.fileObject.FolderExists(path);
         } catch (e) {
-			fb.ShowPopupMessage('Oupppppsssss, it look like an error\n\n'+"FolderExists call, "+path, "Error");
+			fb.ShowPopupMessage('哦，好像出错了\n\n'+"FolderExists 调用，"+path, "错误");
 			console.log(e);
 		}
     };
@@ -711,7 +711,7 @@ oFileSystObject = function () {
         try {
            return this.fileObject.CreateFolder(path);
         } catch (e) {
-			fb.ShowPopupMessage('Oupppppsssss, it look like an error\n\n'+"CreateFolder call, "+path, "Error");
+			fb.ShowPopupMessage('哦，好像出错了\n\n'+"CreateFolder 调用，"+path, "错误");
 			console.log(e);
 		}
     };
@@ -719,7 +719,7 @@ oFileSystObject = function () {
         try {
            return this.fileObject.DeleteFolder(path,force);
         } catch (e) {
-			fb.ShowPopupMessage('Oupppppsssss, it look like an error\n\n'+"DeleteFolder call, "+path+" force:"+force, "Error");
+			fb.ShowPopupMessage('哦，好像出错了\n\n'+"DeleteFolder 调用，"+path+" 强制："+force, "错误");
 			console.log(e);
 		}
     };
@@ -727,7 +727,7 @@ oFileSystObject = function () {
         try {
            return this.fileObject.GetFolder(path);
         } catch (e) {
-			fb.ShowPopupMessage('Oupppppsssss, it look like an error\n\n'+"GetFolder call, "+path, "Error");
+			fb.ShowPopupMessage('哦，好像出错了\n\n'+"GetFolder 调用，"+path, "错误");
 			console.log(e);
 		}
     };
@@ -735,7 +735,7 @@ oFileSystObject = function () {
         try {
             return this.fileObject.GetExtensionName(path);
         } catch (e) {
-			fb.ShowPopupMessage('Oupppppsssss, it look like an error\n\n'+"GetExtensionName call, "+path, "Error");
+			fb.ShowPopupMessage('哦，好像出错了\n\n'+"GetExtensionName 调用，"+path, "错误");
 			console.log(e);
 		}
     };
@@ -743,7 +743,7 @@ oFileSystObject = function () {
         try {
            return this.fileObject.OpenTextFile(path, openMode);
         } catch (e) {
-			fb.ShowPopupMessage('Oupppppsssss, it look like an error\n\n'+"OpenTextFile call, "+path, "Error");
+			fb.ShowPopupMessage('哦，好像出错了\n\n'+"OpenTextFile 调用，"+path, "错误");
 			console.log(e);
 		}
     };
@@ -1217,7 +1217,7 @@ function sendandplayPlaybackPlaylist(items, play_metadb){
 		else
 			plman.SetPlaylistFocusItem(pidx_playing, 0);
 		if(play_metadb)
-			fb.RunContextCommandWithMetadb("Add to playback queue", play_metadb);
+			fb.RunContextCommandWithMetadb("添加到播放队列", play_metadb);
 		else
 			plman.AddPlaylistItemToPlaybackQueue(pidx_playing, 0);
 		if(fb.IsPaused || fb.IsPlaying) fb.Next();
@@ -1279,20 +1279,20 @@ function enableDiskCacheGlobally(){
 	globalProperties.enableDiskCache = !globalProperties.enableDiskCache;
 	window.SetProperty("COVER Disk Cache", globalProperties.enableDiskCache);
 	window.NotifyOthers("DiskCacheState",globalProperties.enableDiskCache);
-	if(globalProperties.enableDiskCache) HtmlMsg("Explanation on the disk image cache", "The disk image cache is built little by little: when a cover is displayed, if it isn't stored yet in the cache, it will be added to the cache.\n\nThe disk image cache is based on the %album artist% & %album% tags.\n\nAfter updating a existing cover, you must manually refresh it in foobar, do a right click over the cover which need to be refreshed, and you will have a menu item for that.", "Ok")
-	else  HtmlMsg("Explanation on the disk image cache", "Warning: foobar may be slower without the disk image cache enabled.\n\nRestart foobar to fully disable it.", "Ok");
+	if(globalProperties.enableDiskCache) HtmlMsg("磁盘图像缓存说明", "磁盘图像缓存是一点一点建立起来的：显示封面时，若缓存中尚未存储该封面，就会将其添加到缓存。\n\n磁盘图像缓存基于 %album artist% 和 %album% 标签。\n\n更新现有封面后，必须在 foobar 中手动刷新：右键单击需要刷新的封面，会出现相应菜单项。", "确定")
+	else  HtmlMsg("磁盘图像缓存说明", "警告：未启用磁盘图像缓存时，foobar 的运行速度可能会变慢。\n\n重启 foobar 以完全禁用。", "确定");
 }
 function enableCoversAtStartupGlobally(){
 	globalProperties.load_covers_at_startup = !globalProperties.load_covers_at_startup;
 	window.SetProperty("COVER Load all at startup", globalProperties.load_covers_at_startup);
 	window.NotifyOthers("LoadAllCoversState",globalProperties.load_covers_at_startup);
-	if(globalProperties.load_covers_at_startup) HtmlMsg("Explanation on the disk image cache", ((!globalProperties.enableDiskCache)?"This option will work better if the disk image cache is enabled and already built (check the option just below).\n\n":"")+"Foobar memory usage is higher when this option is enabled , because all the covers are loaded into the memory, but if your library isn't outsized, it should be okey.\n\nIf you want to update a cover, you must manually refresh it in foobar, do a right click over the cover which need to be refreshed, and you will have a menu item for that.\n\nThe disk image cache is based on the %album artist% & %album% tags.\n\nRestart foobar to start loading all the covers.", "Ok")
+	if(globalProperties.load_covers_at_startup) HtmlMsg("磁盘图像缓存说明", ((!globalProperties.enableDiskCache)?"如果磁盘图像缓存已启用并已建立完成，该选项效果将会更好（请检查下方选项）。\n\n":"")+"启用此选项后 foobar 的内存占用会更高，因为所有封面都会载入内存；如果您的媒体库不是特别庞大，应该没有问题。\n\n如需更新封面，必须在 foobar 中手动刷新：右键单击需要刷新的封面，会出现相应菜单项。\n\n磁盘图像缓存基于 %album artist% 和 %album% 标签。\n\n重启 foobar 以开始加载所有封面。", "确定")
 }
 function enableArtistImgAtStartupGlobally(){
 	globalProperties.load_artist_img_at_startup = !globalProperties.load_artist_img_at_startup;
 	window.SetProperty("ARTIST IMG Load all at startup", globalProperties.load_artist_img_at_startup);
 	window.NotifyOthers("LoadAllArtistImgState",globalProperties.load_artist_img_at_startup);
-	if(globalProperties.load_artist_img_at_startup) HtmlMsg("Explanation on the disk image cache",((!globalProperties.enableDiskCache)?"This option will work better if the disk image cache is enabled and already built (check the option just below).\n\n":"")+"Foobar memory usage is higher when this option is enabled , because all the artist thumbnails are loaded into the memory, but if your library isn't outsized, it should be okey.\n\nIf you want to update an artist thumbnail, you must manually refresh it in foobar, do a right click over the artist thumbnail which need to be refreshed, and you will have a menu item for that.\n\nThe disk image cache is based on the %album artist% tag.\n\nRestart foobar to start loading all the covers.", "Ok")
+	if(globalProperties.load_artist_img_at_startup) HtmlMsg("磁盘图像缓存说明",((!globalProperties.enableDiskCache)?"如果磁盘图像缓存已启用并已建立完成，该选项效果将会更好（请检查下方选项）。\n\n":"")+"启用此选项后 foobar 的内存占用会更高，因为所有艺术家缩略图都会载入内存；如果您的媒体库不是特别庞大，应该没有问题。\n\n如需更新艺术家图片，必须在 foobar 中手动刷新：右键单击需要刷新的艺术家缩略图，会出现相应菜单项。\n\n磁盘图像缓存基于 %album artist% 标签。\n\n重启 foobar 后开始加载所有封面。", "确定")
 }
 function hibernate_computer(){
 	//WshShell.Run("%windir%\\System32\\rundll32.exe powrprof.dll, SetSuspendState 0,1,0", 0);
@@ -1752,7 +1752,7 @@ function createGenrePopupMenu(firstFile, checked_item, genrePopupMenu){
 			if(firstFilePath.indexOf(g_genre_cache.genreList[i][0])!=-1) {DefaultGenreIndex=i+1;break;}
 		}
 		if (DefaultGenreIndex>0 && !showBelow) {
-			genrePopupMenu.AppendMenuItem(MF_STRING, DefaultGenreIndex+999, g_genre_cache.genreList[DefaultGenreIndex-1][0].replace("&","&&")+"   (Guessed from first file path)");
+			genrePopupMenu.AppendMenuItem(MF_STRING, DefaultGenreIndex+999, g_genre_cache.genreList[DefaultGenreIndex-1][0].replace("&","&&")+"（从首个文件路径推断）");
 			genrePopupMenu.AppendMenuSeparator();
 		}
 		/* else if(!showBelow) {
@@ -1771,12 +1771,12 @@ function createGenrePopupMenu(firstFile, checked_item, genrePopupMenu){
 
 	var currentLevel=0;var flags=MF_STRING;
 	if(g_genre_cache.genreList.length==0){
-		if(g_genre_cache.initialized === false) genrePopupMenu.AppendMenuItem(MF_DISABLED, 0, "The list of genres is currently built. It should be ready in a couple of seconds.");
+		if(g_genre_cache.initialized === false) genrePopupMenu.AppendMenuItem(MF_DISABLED, 0, "流派列表正在建建中。应该会在几秒中内就绪。");
 		else {
-			genrePopupMenu.AppendMenuItem(MF_DISABLED, 0, "This list populated from your library is currently empty.");
-			genrePopupMenu.AppendMenuItem(MF_DISABLED, 0, "Notice: the list will be refreshed on next startup.");
+			genrePopupMenu.AppendMenuItem(MF_DISABLED, 0, "从媒体库生成的列表当前为空");
+			genrePopupMenu.AppendMenuItem(MF_DISABLED, 0, "注意：列表将在下次启动时刷新。");
 			genrePopupMenu.AppendMenuSeparator();
-			genrePopupMenu.AppendMenuItem(MF_STRING, 10000, "Refresh now");
+			genrePopupMenu.AppendMenuItem(MF_STRING, 10000, "立即刷新");
 		}
 	} else {
 		for (var i = 0; i < g_genre_cache.genreList.length; i++) {
@@ -1785,25 +1785,25 @@ function createGenrePopupMenu(firstFile, checked_item, genrePopupMenu){
 			else if(g_genre_cache.genreList[i][1]=="1") {
 				currentLevel++;
 				try {
-					eval('genre'+currentLevel).AppendMenuItem(flags, i+1000, g_genre_cache.genreList[i][0].replace("&","&&"));
+					eval('流派'+currentLevel).AppendMenuItem(flags, i+1000, g_genre_cache.genreList[i][0].replace("&","&&"));
 					if(checked_name.charAt(0)==g_genre_cache.genreList[i][0].charAt(0)) flags=MF_CHECKED;
-					eval('genre'+currentLevel).AppendTo(genrePopupMenu, flags, g_genre_cache.genreList[i][0].replace("&","&&"));
+					eval('流派'+currentLevel).AppendTo(genrePopupMenu, flags, g_genre_cache.genreList[i][0].replace("&","&&"));
 				} catch (e){}
 			}
 			else {
 				try {
-					eval('genre'+currentLevel).AppendMenuItem(flags, i+1000, g_genre_cache.genreList[i][0].replace("&","&&"));
+					eval('流派'+currentLevel).AppendMenuItem(flags, i+1000, g_genre_cache.genreList[i][0].replace("&","&&"));
 				} catch (e){}
 			}
 			flags=MF_STRING;
 		}
 	}
 	if(firstFile){
-		if(firstFileGenre!="") var currentGenre="Current genre: '"+firstFileGenre.replace("&","&&")+"'";
+		if(firstFileGenre!="") var currentGenre="当前流派：'"+firstFileGenre.replace("&","&&")+"'";
 
 		genrePopupMenu.AppendMenuSeparator();
 		genrePopupMenu.AppendMenuItem(MF_GRAYED, 0, currentGenre);
-		if(showBelow && firstFileGenre!="") genrePopupMenu.AppendMenuItem(MF_GRAYED, 0, "Genre guessed from path is the same");
+		if(showBelow && firstFileGenre!="") genrePopupMenu.AppendMenuItem(MF_GRAYED, 0, "从路径推断的流派相同");
 	}
 	return genrePopupMenu;
 }
@@ -1843,13 +1843,13 @@ function rateSong(new_rating, old_rating, metadb){
 		if (new_rating != old_rating) {
 			if (metadb) {
 				window.NotifyOthers('rating_updated',metadb);
-				var bool = fb.RunContextCommandWithMetadb("Rating/" + ((new_rating == 0) ? "<not set>" : new_rating), metadb,8);
+				var bool = fb.RunContextCommandWithMetadb("评级/" + ((new_rating == 0) ? "<未设置>" : new_rating), metadb,8);
 				if(bool) return new_rating;
 				else return false;
 			};
 		} else {
 			window.NotifyOthers('rating_updated',metadb);
-			var bool = fb.RunContextCommandWithMetadb("Rating/<not set>", metadb,8);
+			var bool = fb.RunContextCommandWithMetadb("评级/<未设置>", metadb,8);
 			if(bool) return 0;
 			else return false;
 		};
@@ -1895,7 +1895,7 @@ function SetGenre(GenreNumber, plist_items, max_items, clean_file){
 	var max_items = typeof max_items !== 'undefined' ? max_items : 9000;
 	var clean_file = typeof clean_file !== 'undefined' ? clean_file : false;
     if(plist_items.Count>max_items) {
-         var result = HtmlMsg("Error", "The current playlist contain more than "+max_items+" files. Please use the standard properties dialog.", "Ok");
+         var result = HtmlMsg("错误", "当前播放列表包含超过 "+max_items+" 文件。请使用标准属性对话框。", "确定");
 		 return false;
     } else {
 		function update_confirmation(status, confirmed) {
@@ -1910,8 +1910,8 @@ function SetGenre(GenreNumber, plist_items, max_items, clean_file){
 				plist_items.UpdateFileInfoFromJSON(str);
 			}
 		}
-        var QuestionString = "Updating "+plist_items.Count+" files genre to '"+g_genre_cache.genreList[GenreNumber][0]+"' ?";
-		HtmlDialog("Please confirm", QuestionString, 'Yes', 'No', update_confirmation);
+        var QuestionString = "正在更新 "+plist_items.Count+" 文件的流派为 '"+g_genre_cache.genreList[GenreNumber][0]+"'吗？";
+		HtmlDialog("请确认", QuestionString, '是', '否', update_confirmation);
     }
 	return false;
 }
@@ -1924,8 +1924,8 @@ function removeItems(plist_items, plist_Idx, ask_for_confirmation){
 				plman.ClearPlaylist(plist_Idx)
 			}
 		}
-        var QuestionString = "Remove all the files ("+plman.PlaylistItemCount(plist_Idx)+") from this playlist ("+plman.GetPlaylistName(plist_Idx)+") ?";
-		HtmlDialog("Please confirm", QuestionString, 'Yes', 'No', delete_confirmation);
+        var QuestionString = "确定移除所有文件 ("+plman.PlaylistItemCount(plist_Idx)+") 从播放列表 ("+plman.GetPlaylistName(plist_Idx)+") ?";
+		HtmlDialog("请确认", QuestionString, '是', '否', delete_confirmation);
     } else {
 		if(ask_for_confirmation){
 			function delete_confirmation(status, confirmed) {
@@ -1933,8 +1933,8 @@ function removeItems(plist_items, plist_Idx, ask_for_confirmation){
 					plman.RemovePlaylistSelection(plist_Idx)
 				}
 			}
-			var QuestionString = "Remove "+plist_items.Count+" file"+((plist_items.Count>1)?"s":"")+" from this playlist ("+plman.GetPlaylistName(plist_Idx)+") ?";
-			HtmlDialog("Please confirm", QuestionString, 'Yes', 'No', delete_confirmation);
+			var QuestionString = "确定移除所选 "+plist_items.Count+" 文件"+"从播放列表 ("+plman.GetPlaylistName(plist_Idx)+") ?";
+			HtmlDialog("请确认", QuestionString, '是', '否', delete_confirmation);
 		} else plman.RemovePlaylistSelection(plist_Idx)
     }
 	return false;
@@ -2662,14 +2662,16 @@ function get_font() {
         g_fname_semibold = "Segoe UI Semibold";
         g_fsize = default_font.Size;
         g_fstyle = 0;
-        g_fstyle_light = 2;
+        // g_fstyle_light = 2;
+        g_fstyle_light = 0;  // 禁用斜体
     } catch(e) {
         console.log("SMP Panel Error: Unable to use the default font. Using Arial font instead. "+e);
         g_fname = "arial";
         g_fname_light = "arial";
         g_fsize = 12;
         g_fstyle = 0;
-        g_fstyle_light = 2;
+        // g_fstyle_light = 2;
+        g_fstyle_light = 0;  // 禁用斜体
         font_error = true;
     };
     // adjust font size if extra zoom activated
@@ -2708,20 +2710,35 @@ function get_font() {
 	g_font.boldplus7 = gdi.Font(g_fname_semibold, g_fsize+7, g_fstyle);
 	g_font.boldplus8 = gdi.Font(g_fname_semibold, g_fsize+8, g_fstyle);
 
-	g_font.italic = gdi.Font(g_fname_italic, g_fsize, 2);
-	g_font.italicmin1 = gdi.Font(g_fname_italic, g_fsize-1, 2);
-	g_font.italicmin2 = gdi.Font(g_fname_italic, g_fsize-2, 2);
-	g_font.italicmin3 = gdi.Font(g_fname_italic, g_fsize-3, 2);
-	g_font.italicmin4 = gdi.Font(g_fname_italic, g_fsize-4, 2);
-	g_font.italicmin5 = gdi.Font(g_fname_italic, g_fsize-5, 2);
-	g_font.italicplus1 = gdi.Font(g_fname_italic, g_fsize+1, 2);
-	g_font.italicplus2 = gdi.Font(g_fname_italic, g_fsize+2, 2);
-	g_font.italicplus3 = gdi.Font(g_fname_italic, g_fsize+3, 2);
-	g_font.italicplus4 = gdi.Font(g_fname_italic, g_fsize+4, 2);
-	g_font.italicplus5 = gdi.Font(g_fname, g_fsize+5, 2);
-	g_font.italicplus6 = gdi.Font(g_fname_italic, g_fsize+6, 2);
-	g_font.italicplus7 = gdi.Font(g_fname_italic, g_fsize+7, 2);
-	g_font.italicplus8 = gdi.Font(g_fname_italic, g_fsize+8, 2);
+	// g_font.italic = gdi.Font(g_fname_italic, g_fsize, 2);
+	// g_font.italicmin1 = gdi.Font(g_fname_italic, g_fsize-1, 2);
+	// g_font.italicmin2 = gdi.Font(g_fname_italic, g_fsize-2, 2);
+	// g_font.italicmin3 = gdi.Font(g_fname_italic, g_fsize-3, 2);
+	// g_font.italicmin4 = gdi.Font(g_fname_italic, g_fsize-4, 2);
+	// g_font.italicmin5 = gdi.Font(g_fname_italic, g_fsize-5, 2);
+	// g_font.italicplus1 = gdi.Font(g_fname_italic, g_fsize+1, 2);
+	// g_font.italicplus2 = gdi.Font(g_fname_italic, g_fsize+2, 2);
+	// g_font.italicplus3 = gdi.Font(g_fname_italic, g_fsize+3, 2);
+	// g_font.italicplus4 = gdi.Font(g_fname_italic, g_fsize+4, 2);
+	// g_font.italicplus5 = gdi.Font(g_fname, g_fsize+5, 2);
+	// g_font.italicplus6 = gdi.Font(g_fname_italic, g_fsize+6, 2);
+	// g_font.italicplus7 = gdi.Font(g_fname_italic, g_fsize+7, 2);
+	// g_font.italicplus8 = gdi.Font(g_fname_italic, g_fsize+8, 2);
+	// 禁用斜体，以优化汉字显示效果
+	g_font.italic = gdi.Font(g_fname_italic, g_fsize, 0);
+	g_font.italicmin1 = gdi.Font(g_fname_italic, g_fsize-1, 0);
+	g_font.italicmin2 = gdi.Font(g_fname_italic, g_fsize-2, 0);
+	g_font.italicmin3 = gdi.Font(g_fname_italic, g_fsize-3, 0);
+	g_font.italicmin4 = gdi.Font(g_fname_italic, g_fsize-4, 0);
+	g_font.italicmin5 = gdi.Font(g_fname_italic, g_fsize-5, 0);
+	g_font.italicplus1 = gdi.Font(g_fname_italic, g_fsize+1, 0);
+	g_font.italicplus2 = gdi.Font(g_fname_italic, g_fsize+2, 0);
+	g_font.italicplus3 = gdi.Font(g_fname_italic, g_fsize+3, 0);
+	g_font.italicplus4 = gdi.Font(g_fname_italic, g_fsize+4, 0);
+	g_font.italicplus5 = gdi.Font(g_fname, g_fsize+5, 0);
+	g_font.italicplus6 = gdi.Font(g_fname_italic, g_fsize+6, 0);
+	g_font.italicplus7 = gdi.Font(g_fname_italic, g_fsize+7, 0);
+g_font.italicplus8 = gdi.Font(g_fname_italic, g_fsize+8, 0);
 
 	g_font.nowplaying_title = gdi.Font(g_fname_light_italic, g_fsize+14, 0);
 	g_font.nowplaying_subtitle = gdi.Font(g_fname_light_italic, g_fsize+14, 0);
@@ -2813,9 +2830,9 @@ function delete_file_cache(metadb, albumIndex, crc, delete_at_startup){
 				window.SetProperty("COVER cachekey of covers to delete on next startup", properties.deleteSpecificImageCache);
 			}
 			if(delete_at_startup && delete_at_startup==true)
-				HtmlMsg("Can't delete this file", "The cached cover can't be deleted.\nTry to close foobar and delete the following file manually :\n\n"+cover_img_cache + "\\" + crc, "Ok");
+				HtmlMsg("无法删除此文件", "缓存封面无法删除。\n尝试关闭 foobar 并手动删除以下文件：\n\n"+cover_img_cache + "\\" + crc, "确定");
 			else
-				HtmlMsg("Can't delete this file", "The cached cover image can't be refreshed from foobar currently (file in use), but foobar will try to refresh it on next startup", "Ok");
+				HtmlMsg("无法删除此文件", "缓存封面当前无法从 foobar 刷新（文件被占用），但 foobar 将在下次启动时尝试刷新", "确定");
 		};
         return true;
     };
@@ -2840,8 +2857,8 @@ function delete_full_cache(){
 				fb.Exit();
 			}
 		}
-		var QuestionString = "Do you really want to fully reset the image cache ?\n\nIf you confirm, the image cache will be refreshed on next startup. Foobar will exit, please restart it manually.";
-		HtmlDialog("Please confirm", QuestionString, 'Yes', 'No', delete_confirmation);
+		var QuestionString = "确定要完全重置图像缓存吗？\n\n若确认，图像缓存将在下次启动刷新。foobar 将会退出，请手动重新启动。";
+		HtmlDialog("请确认", QuestionString, '是', '否', delete_confirmation);
 	}
 }
 function load_image_from_cache(filename){
@@ -3006,7 +3023,7 @@ function createDragImg(img, cover_size, count){
     gb.FillSolidRect(left_padding, top_padding, cover_size, cover_size, colors.dragcover_overlay);
 	gb.FillSolidRect(left_padding,top_padding+cover_size-text_height,cover_size,text_height,colors.dragimage_bg);
 	gb.DrawRect(left_padding, top_padding, cover_size-1, cover_size-1, 1.0,colors.dragimage_border);
-	gb.GdiDrawText(count+" tracks", g_font.italicmin1,  colors.dragimage_text, left_padding, top_padding+cover_size-text_height, cover_size, text_height, DT_CENTER | DT_CALCRECT | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
+	gb.GdiDrawText(count+" 音轨", g_font.italicmin1,  colors.dragimage_text, left_padding, top_padding+cover_size-text_height, cover_size, text_height, DT_CENTER | DT_CALCRECT | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
 	drag_img.ReleaseGraphics(gb);
 
 	//drag_img = drag_img.Resize(cover_size, cover_size, 2);
@@ -3438,7 +3455,7 @@ function JSON_parse(info) {
 	try {
 	   return JSON.parse(info);
 	} catch (e) {
-		fb.ShowPopupMessage('Oupppppsssss, it look like an error\n\n'+"JSON_parse "+info, "Error");
+		fb.ShowPopupMessage('哦，好像出错了\n\n'+"JSON_parse "+info, "错误");
 		console.log(e)
 	}
 	return JSON.parse(info);
@@ -3447,16 +3464,16 @@ function JSON_stringify(info) {
 	try {
 	   return JSON.stringify(info);
 	} catch (e) {
-		fb.ShowPopupMessage('Oupppppsssss, it look like an error\n\n'+"JSON_stringify "+info, "Error");
+		fb.ShowPopupMessage('哦，好像出错了\n\n'+"JSON_stringify "+info, "错误");
 		console.log(e)
 	}
 }
 function CreatePlaylist(pl_place, pl_name) {
 	try {
-		result = utils.InputBox(window.ID, "Give your playlist a name.", "Create New Playlist", "New Playlist", true);
+		result = utils.InputBox(window.ID, "命名播放列表。", "创建新播放列表", "新建播放列表", true);
 		if (result){
 			if (result == "") {
-				plman.CreatePlaylist(pl_place, "New Playlist");
+				plman.CreatePlaylist(pl_place, "新建播放列表");
 			} else plman.CreatePlaylist(pl_place, result);
 			//on_playlist_switch();
 			return true;

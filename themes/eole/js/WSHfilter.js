@@ -1,4 +1,4 @@
-// Local CUI typography; shared fonts and tooltip keep their original sizes.
+﻿// Local CUI typography; shared fonts and tooltip keep their original sizes.
 var filterFonts = {}, filterFontSize = 12;
 function updateFilterFonts() {
     get_font();
@@ -634,23 +634,23 @@ oPlaylistManager = function(name) {
             // draw flashing top bar item on lbtn_up after a drag'n drop
             if(cPlaylistManager.blink_counter > -1) {
                 if(cPlaylistManager.blink_row == 0) {
-					gr.GdiDrawText("+ Sent to a new Playlist" , filterFonts.boldplus1, txt_color, cx + bg_margin_left + txt_margin, this.y + cPlaylistManager.topbarHeight - 30, cw - bg_margin_left*2 - txt_margin*2 - tw - this.scr_w, ch, DT_LEFT | DT_CALCRECT | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
+					gr.GdiDrawText("+ 已发送到新播放列表" , filterFonts.boldplus1, txt_color, cx + bg_margin_left + txt_margin, this.y + cPlaylistManager.topbarHeight - 30, cw - bg_margin_left*2 - txt_margin*2 - tw - this.scr_w, ch, DT_LEFT | DT_CALCRECT | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
                     if(cPlaylistManager.blink_counter <= 6 && Math.floor(cPlaylistManager.blink_counter / 2) == Math.ceil(cPlaylistManager.blink_counter / 2)) {
 						gr.FillSolidRect(cx + bg_margin_left, this.y +(cPlaylistManager.topbarHeight-31), cw - bg_margin_left*2 - this.scr_w, ch+1, colors.pm_blink);
 						gr.DrawRect(cx + bg_margin_left, this.y +(cPlaylistManager.topbarHeight-31), cw - bg_margin_left*2 - this.scr_w - 1, ch, 1.0, colors.pm_blink_rectline);
                     };
                 } else {
-                    gr.GdiDrawText("Send to ..." , filterFonts.italicplus1, txt_color, cx + bg_margin_left + txt_margin, this.y + cPlaylistManager.topbarHeight - 30, cw - bg_margin_left*2 - txt_margin*2 - tw - this.scr_w, ch, DT_LEFT | DT_CALCRECT | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
+                    gr.GdiDrawText("发送到..." , filterFonts.italicplus1, txt_color, cx + bg_margin_left + txt_margin, this.y + cPlaylistManager.topbarHeight - 30, cw - bg_margin_left*2 - txt_margin*2 - tw - this.scr_w, ch, DT_LEFT | DT_CALCRECT | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
                 };
             } else {
                 if(this.activeRow == 0) {
-                    gr.GdiDrawText("+ Send to a new Playlist" , filterFonts.boldplus1, txt_color, cx + bg_margin_left + txt_margin, this.y + cPlaylistManager.topbarHeight - 38, cw - bg_margin_left*2 - txt_margin*2 - tw - this.scr_w, ch, DT_LEFT | DT_CALCRECT | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
+                    gr.GdiDrawText("+ 发送到新播放列表" , filterFonts.boldplus1, txt_color, cx + bg_margin_left + txt_margin, this.y + cPlaylistManager.topbarHeight - 38, cw - bg_margin_left*2 - txt_margin*2 - tw - this.scr_w, ch, DT_LEFT | DT_CALCRECT | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
 
 					gr.FillSolidRect(cx + bg_margin_left, this.y +(cPlaylistManager.topbarHeight-38), cw - bg_margin_left*2 - this.scr_w, ch+1, colors.pm_blink);
 					gr.DrawRect(cx + bg_margin_left, this.y +(cPlaylistManager.topbarHeight-38), cw - bg_margin_left*2 - this.scr_w - 1, ch, 1.0, colors.pm_blink_rectline);
 
                 } else {
-                    gr.GdiDrawText("Send to ..." , filterFonts.italicplus1, txt_color, cx + bg_margin_left + txt_margin, this.y + cPlaylistManager.topbarHeight - 38, cw - bg_margin_left*2 - txt_margin*2 - tw - this.scr_w, ch, DT_LEFT | DT_CALCRECT | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
+                    gr.GdiDrawText("发送到..." , filterFonts.italicplus1, txt_color, cx + bg_margin_left + txt_margin, this.y + cPlaylistManager.topbarHeight - 38, cw - bg_margin_left*2 - txt_margin*2 - tw - this.scr_w, ch, DT_LEFT | DT_CALCRECT | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
                 };
             };
 
@@ -747,7 +747,7 @@ oPlaylistManager = function(name) {
                         if(this.activeRow == 0) {
                             // send to a new playlist
                             this.drop_done = true;
-                            fb.RunMainMenuCommand("File/New playlist");
+                            fb.RunMainMenuCommand("文件/新建播放列表");
                             plman.InsertPlaylistItems(plman.PlaylistCount-1, 0, brw.metadblist_selection, false);
                         } else {
                             // send to selected (hover) playlist
@@ -850,7 +850,7 @@ oFilterBox = function() {
         var button_size = EoleScaling.scale(18);
 		
 		this.images.search_icon = gdi.LoadSVG(theme_img_path + "\\icons"+icon_theme_subfolder+"\\search_icon.svg",size);				
-		this.search_bt = new button(this.images.search_icon, this.images.search_icon, this.images.search_icon,"search_bt", "Filter items");
+		this.search_bt = new button(this.images.search_icon, this.images.search_icon, this.images.search_icon,"search_bt", "过滤项目");
 
         this.images.resetIcon_off = gdi.CreateImage(button_size, button_size);
         gb = this.images.resetIcon_off.GetGraphics();
@@ -879,7 +879,7 @@ oFilterBox = function() {
             gb.SetSmoothingMode(0);
         this.images.resetIcon_dn.ReleaseGraphics(gb);
 
-        this.reset_bt = new button(this.images.resetIcon_off, this.images.resetIcon_ov, this.images.resetIcon_dn,"reset_bt", "Reset filter");
+        this.reset_bt = new button(this.images.resetIcon_off, this.images.resetIcon_ov, this.images.resetIcon_dn,"reset_bt", "重置过滤");
 	};
 	//this.getImages();
 
@@ -895,11 +895,11 @@ oFilterBox = function() {
         this.inputbox.textcolor = colors.normal_txt;
         this.inputbox.backselectioncolor = colors.selected_bg;
 
-		var item_txt = new Array("", "Albums...", "Artists...", "Genres...");
+		var item_txt = new Array("", "专辑...", "艺术家...", "流派...");
 		if(!properties.showTagSwitcherBar) {
 			var boxText = g_tagswitcherbar.items_txt[properties.tagMode-((properties.showLibraryTreeSwitch)?0:1)]+"...";
 		}
-		else var boxText = "Filter...";
+		else var boxText = "过滤...";
 		this.inputbox.empty_text = boxText;
     };
     this.setSize = function(w, h, font_size) {
@@ -1049,25 +1049,25 @@ oTagSwitcherBar = function() {
 		);
 		this.items_width = new Array(0, 0, 0, 0);
 		this.items_x = new Array(0, 0, 0, 0);
-		this.items_txt = new Array("Library Tree","Albums", "Artists", "Genres");
-		this.items_tooltips = new Array("Library tree","Album filter", "Artist filter", "Genre filter");
+		this.items_txt = new Array("媒体库树","专辑", "艺术家", "流派");
+		this.items_tooltips = new Array("媒体库树","专辑过滤", "艺术家过滤", "流派过滤");
 		properties.album_label = this.items_txt[1];
 		properties.artist_label = this.items_txt[2];
 		properties.genre_label = this.items_txt[3];		
 		if(properties.album_customGroup_label != this.items_txt[1] && properties.album_customGroup_label!=""){
 			properties.album_label = properties.album_customGroup_label;			
 			this.items_txt[1] = properties.album_customGroup_label;
-			this.items_tooltips[1] = properties.album_customGroup_label+" filter";
+			this.items_tooltips[1] = properties.album_customGroup_label+" 过滤";
 		}
 		if(properties.artist_customGroup_label != this.items_txt[2] && properties.artist_customGroup_label!=""){
 			properties.artist_label = properties.artist_customGroup_label;			
 			this.items_txt[2] = properties.artist_customGroup_label;
-			this.items_tooltips[2] = properties.artist_customGroup_label+" filter";
+			this.items_tooltips[2] = properties.artist_customGroup_label+" 过滤";
 		}
 		if(properties.genre_customGroup_label != this.items_txt[3] && properties.genre_customGroup_label!=""){
 			properties.genre_label = properties.genre_customGroup_label;			
 			this.items_txt[3] = properties.genre_customGroup_label;
-			this.items_tooltips[3] = properties.genre_customGroup_label+" filter";
+			this.items_tooltips[3] = properties.genre_customGroup_label+" 过滤";
 		}
 		if(!properties.showLibraryTreeSwitch){
 			this.items_txt.shift();
@@ -1102,7 +1102,7 @@ oTagSwitcherBar = function() {
 			var arrow = gdi.LoadSVG(theme_img_path + "\\icons"+icon_theme_subfolder+"\\arrow_left.svg",EoleScaling.scale(11));
 			gb.DrawImage(arrow, Math.round(this.hscr_btn_w/2-arrow.Width/2), Math.round(this.h/2-arrow.Height/2), arrow.Width, arrow.Height, 0, 0, arrow.Width, arrow.Height);
 		this.hide_bt_ov.ReleaseGraphics(gb);
-		this.hide_bt = new button(this.hide_bt_off, this.hide_bt_ov, this.hide_bt_ov,"hide_filters", "Hide this menu");
+		this.hide_bt = new button(this.hide_bt_off, this.hide_bt_ov, this.hide_bt_ov,"hide_filters", "隐藏此菜单");
 	}
     this.getImages = function() {
 		if(properties.darklayout) icon_theme_subfolder = "\\white";
@@ -1111,7 +1111,7 @@ oTagSwitcherBar = function() {
 		size = EoleScaling.scale(12); 
 		this.images.search_history_icon = gdi.LoadSVG(theme_img_path  + "\\icons"+icon_theme_subfolder+"\\arrow_down.svg",size);
 		this.images.search_history_hover_icon = gdi.LoadSVG(theme_img_path  + "\\icons"+icon_theme_subfolder+"\\arrow_down_hover.svg",size);		
-		this.search_history_bt = new button(this.images.search_history_icon, this.images.search_history_hover_icon, this.images.search_history_hover_icon,"search_history_bt","Change grouping");		
+		this.search_history_bt = new button(this.images.search_history_icon, this.images.search_history_hover_icon, this.images.search_history_hover_icon,"search_history_bt","更改分组");		
 	};
 	this.getImages();
 	this.on_init = function() {
@@ -1169,7 +1169,7 @@ oTagSwitcherBar = function() {
 		
 		this.search_history_bt.changeState(ButtonStates.normal);
 		
-		basemenu.AppendMenuItem(MF_GRAYED, 0, "Group by:");
+		basemenu.AppendMenuItem(MF_GRAYED, 0, "分组依据：");
 		basemenu.AppendMenuSeparator();
 		
 		for(i = this.items_txt.length-1; i >= 0; i--) {
@@ -2793,17 +2793,17 @@ oBrowser = function(name) {
 									// draw text
 									if(properties.showAllItem && i == 0 && total > 1) { // aggregate item ( [ALL] )
 										try{
-											gr.GdiDrawText("All items", filterFonts.normal, txt_color1, ax + Math.round((aw - coverWidth) / 2), (coverTop + 5 + coverWidth), coverWidth, this.firstRowHeight, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
-											gr.GdiDrawText(""+(total-1)+" items", filterFonts.italicmin1, txt_color2, ax + Math.round((aw - coverWidth) / 2), (coverTop + 5 + coverWidth + this.firstRowHeight), coverWidth, this.secondRowHeight, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+											gr.GdiDrawText("所有项目", filterFonts.normal, txt_color1, ax + Math.round((aw - coverWidth) / 2), (coverTop + 5 + coverWidth), coverWidth, this.firstRowHeight, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+											gr.GdiDrawText(""+(total-1)+" 项目", filterFonts.italicmin1, txt_color2, ax + Math.round((aw - coverWidth) / 2), (coverTop + 5 + coverWidth + this.firstRowHeight), coverWidth, this.secondRowHeight, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 										} catch(e) {console.log(e)}
 									} else {
 										if(!this.customGroups){
 											if(this.groups[i].album == "?") {
 												if(this.groups[i].count > 1) {
-													var album_name = (this.groups[i].tracktype != 3 ? "(Singles)" : "(Web Radios)");
+													var album_name = (this.groups[i].tracktype != 3 ? "(单曲)" : "(网络电台)");
 												} else {
 													var arr_t = this.groups[i].tra[0].split(" ^^ ");
-													var album_name = (this.groups[i].tracktype != 3 ? "(Single) " : "") + arr_t[0];
+													var album_name = (this.groups[i].tracktype != 3 ? "(单曲) " : "") + arr_t[0];
 												};
 											} else {
 												var album_name = this.groups[i].album;
@@ -2812,7 +2812,7 @@ oBrowser = function(name) {
 											this.groups[i].secondRow = this.groups[i].artist_name;
 										} else {
 											this.groups[i].firstRow = this.groups[i].groupkey;
-											this.groups[i].secondRow = this.groups[i].count+" item"+(this.groups[i].count>1?'s':'');
+											this.groups[i].secondRow = this.groups[i].count+" 项目";
 										}
 
 										try{
@@ -2833,23 +2833,23 @@ oBrowser = function(name) {
 											  if(typeof this.groups[i].textLength == 'undefined') this.groups[i].textLength = gr.CalcTextWidth(this.groups[i].tooltipText, font);
 											  this.groups[i].showToolTip = (this.groups[i].textLength > coverWidth);
 											  gr.GdiDrawText(this.groups[i].groupkey, font1, colors.normal_txt, ax + Math.round((aw - coverWidth) / 2), (coverTop + 5 + coverWidth), coverWidth, properties.botTextRowHeight + globalProperties.fontAdjustement, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
-											  gr.GdiDrawText(''+this.groups[i].count+' tracks', font2, txt_color2, ax + Math.round((aw - coverWidth) / 2), (coverTop + 5 + coverWidth +  + this.firstRowHeight), coverWidth, this.secondRowHeight, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+											  gr.GdiDrawText(''+this.groups[i].count+' 音轨', font2, txt_color2, ax + Math.round((aw - coverWidth) / 2), (coverTop + 5 + coverWidth +  + this.firstRowHeight), coverWidth, this.secondRowHeight, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 											};
 										} catch(e) {}
 									};
 								} else if(this.groups[i].cover_img) { // panelMode = 3 (Grid)
 									// draw text
 									if(properties.showAllItem && i == 0 && total > 1) { // aggregate item ( [ALL] )
-										this.groups[i].firstRow = "All "+(this.customGroups?"items":'albums');
-										this.groups[i].secondRow = this.groups[i].count+" item"+(this.groups[i].count>1?'s':'');
+										this.groups[i].firstRow = "所有"+(this.customGroups?"项目":'专辑');
+										this.groups[i].secondRow = this.groups[i].count+" 项目";
 									} else {
 										if(!this.customGroups && properties.tagMode == 1){
 											if(this.groups[i].album == "?") {
 												if(this.groups[i].count > 1) {
-													var album_name = (this.groups[i].tracktype != 3 ? "(Singles)" : "(Web Radios)");
+													var album_name = (this.groups[i].tracktype != 3 ? "(单曲)" : "(网络电台)");
 												} else {
 													var arr_t = this.groups[i].tra[0].split(" ^^ ");
-													var album_name = (this.groups[i].tracktype != 3 ? "(Single) " : "") + arr_t[0];
+													var album_name = (this.groups[i].tracktype != 3 ? "(单曲) " : "") + arr_t[0];
 												};
 											} else {
 												var album_name = this.groups[i].album;
@@ -2858,7 +2858,7 @@ oBrowser = function(name) {
 											this.groups[i].secondRow = this.groups[i].artist_name;
 										} else {
 											this.groups[i].firstRow = this.groups[i].groupkey;
-											this.groups[i].secondRow = this.groups[i].count+" item"+(this.groups[i].count>1?'s':'');
+											this.groups[i].secondRow = this.groups[i].count+" 项目";
 										}
 									};
 									try{
@@ -2970,20 +2970,20 @@ oBrowser = function(name) {
 									switch(properties.tagMode) {
 										case 1: // album
 											try{
-												gr.GdiDrawText("All items", filterFonts.normal, txt_color1, this.margin_left + ax + coverWidth + this.marginCover*2, ay - properties.textLineHeight, aw - coverWidth - this.marginCover*3-this.textMarginRight - items_counter_width, ah, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+												gr.GdiDrawText("所有项目", filterFonts.normal, txt_color1, this.margin_left + ax + coverWidth + this.marginCover*2, ay - properties.textLineHeight, aw - coverWidth - this.marginCover*3-this.textMarginRight - items_counter_width, ah, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 												if(properties.drawItemsCounter) gr.GdiDrawText(items_counter_txt, filterFonts.min2, txt_color2, this.margin_left + ax + coverWidth + this.marginCover*2, ay - properties.textLineHeight, aw - coverWidth - this.marginCover*3-this.textMarginRight - this.margin_right, ah, DT_RIGHT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
-												gr.GdiDrawText("("+(total-1)+(!(properties.tf_groupkey_album == properties.tf_groupkey_album_default && properties.album_customGroup_label == "")?' groups)':" albums)"), filterFonts.min1, txt_color2, this.margin_left + ax + coverWidth + this.marginCover*2, ay + properties.textLineHeight, aw - coverWidth - this.marginCover*3-this.textMarginRight, ah, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+												gr.GdiDrawText("("+(total-1)+(!(properties.tf_groupkey_album == properties.tf_groupkey_album_default && properties.album_customGroup_label == "")?' 分组)':" 专辑)"), filterFonts.min1, txt_color2, this.margin_left + ax + coverWidth + this.marginCover*2, ay + properties.textLineHeight, aw - coverWidth - this.marginCover*3-this.textMarginRight, ah, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 											} catch(e) {}
 											break;
 										case 2: // artist
 											try{
-												gr.GdiDrawText("All ("+(total-1)+(!(properties.tf_groupkey_artist == properties.tf_groupkey_artist_default && properties.artist_customGroup_label == "")?' groups)':" artists)"), filterFonts.normal, txt_color1, this.margin_left + ax + coverWidth + this.marginCover*2, ay, aw - coverWidth - this.marginCover*3-this.textMarginRight - items_counter_width, ah, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+												gr.GdiDrawText("所有 ("+(total-1)+(!(properties.tf_groupkey_artist == properties.tf_groupkey_artist_default && properties.artist_customGroup_label == "")?' 分组)':" 艺术家)"), filterFonts.normal, txt_color1, this.margin_left + ax + coverWidth + this.marginCover*2, ay, aw - coverWidth - this.marginCover*3-this.textMarginRight - items_counter_width, ah, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 												if(properties.drawItemsCounter) gr.GdiDrawText(items_counter_txt, filterFonts.min2, txt_color2, this.margin_left + ax + coverWidth + this.marginCover*2, ay, aw - coverWidth - this.marginCover*3-this.textMarginRight - this.margin_right, ah, DT_RIGHT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 											} catch(e) {}
 											break;
 										case 3: // genre
 											try{
-												gr.GdiDrawText("All ("+(total-1)+(!(properties.tf_groupkey_genre == properties.tf_groupkey_genre_default && properties.genre_customGroup_label == "")?' groups)':" genres)"), filterFonts.normal, ((i == this.selectedIndex && plman.GetPlaylistName(plman.ActivePlaylist)==this.name_to_send) ? colors.selected_txt : txt_color1), this.margin_left + ax + coverWidth + this.marginCover*2, ay, aw - coverWidth - this.marginCover*3-this.textMarginRight - items_counter_width, ah, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+												gr.GdiDrawText("所有 ("+(total-1)+(!(properties.tf_groupkey_genre == properties.tf_groupkey_genre_default && properties.genre_customGroup_label == "")?' 分组)':" 流派)"), filterFonts.normal, ((i == this.selectedIndex && plman.GetPlaylistName(plman.ActivePlaylist)==this.name_to_send) ? colors.selected_txt : txt_color1), this.margin_left + ax + coverWidth + this.marginCover*2, ay, aw - coverWidth - this.marginCover*3-this.textMarginRight - items_counter_width, ah, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 												if(properties.drawItemsCounter) gr.GdiDrawText(items_counter_txt, filterFonts.min2, txt_color2, this.margin_left + ax + coverWidth + this.marginCover*2, ay, aw - coverWidth - this.marginCover*3-this.textMarginRight - this.margin_right, ah, DT_RIGHT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 											} catch(e) {}
 											break;
@@ -3000,10 +3000,10 @@ oBrowser = function(name) {
 											if(!this.customGroups){
 												if(this.groups[i].album == "?") {
 													if(this.groups[i].count > 1) {
-														var album_name = (this.groups[i].tracktype != 3 ? "(Singles)" : "(Web Radios)");
+														var album_name = (this.groups[i].tracktype != 3 ? "(单曲)" : "(网络电台)");
 													} else {
 														var arr_t = this.groups[i].tra[0].split(" ^^ ");
-														var album_name = (this.groups[i].tracktype != 3 ? "(Single) " : "") + arr_t[0];
+														var album_name = (this.groups[i].tracktype != 3 ? "(单曲) " : "") + arr_t[0];
 													};
 												} else {
 													var album_name = this.groups[i].album;
@@ -3015,7 +3015,7 @@ oBrowser = function(name) {
 												this.groups[i].secondRow = this.groups[i].artist_name;
 											} else {
 												this.groups[i].firstRow = this.groups[i].groupkey;
-												this.groups[i].secondRow = this.groups[i].count+" item"+(this.groups[i].count>1?'s':'');
+												this.groups[i].secondRow = this.groups[i].count+" 项目";
 											}
 											try{
 												this.groups[i].tooltipText = this.groups[i].firstRow+'\n'+this.groups[i].secondRow;
@@ -3178,11 +3178,11 @@ oBrowser = function(name) {
 					var line_width = Math.min(130,Math.round(this.w-40));
 					var py = this.y + Math.round(this.h  / 2)-1;
 					if(g_filterbox.inputbox.text!='') {
-						var text1 = "No items";
-						var text2 = "matching";
+						var text1 = "无项目";
+						var text2 = "匹配";
 					} else {
 						var text1 = "";
-						var text2 = "No items";
+						var text2 = "无项目";
 					}
 					if(text1!='') {
 						gr.GdiDrawText(text1, filterFonts.plus5, colors.normal_txt, this.x, py - 40, this.w, 36, DT_CENTER | DT_BOTTOM | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
@@ -3199,18 +3199,18 @@ oBrowser = function(name) {
 					var px = 0;
 					var line_width = Math.min(130,Math.round(this.w-40));
 					var py = this.y + Math.round(this.h  / 2)-1;
-					gr.GdiDrawText("Loading...", filterFonts.plus4, colors.normal_txt, this.x, py - 40, this.w, 36, DT_CENTER | DT_BOTTOM | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+					gr.GdiDrawText("加载中...", filterFonts.plus4, colors.normal_txt, this.x, py - 40, this.w, 36, DT_CENTER | DT_BOTTOM | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 					gr.FillSolidRect(this.x+Math.round(this.w/2-line_width/2),py, line_width, 1, colors.border);
-					gr.GdiDrawText("Filter", filterFonts.italicplus1, colors.faded_txt, this.x, py + 6, this.w, 20, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+					gr.GdiDrawText("过滤", filterFonts.italicplus1, colors.faded_txt, this.x, py + 6, this.w, 20, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 			};
 
 			this.draw_right_line = (properties.DrawRightLine && (!(properties.filterOrder==2) && !(!filter3_state.isActive() && properties.filterOrder==1) && !(!filter3_state.isActive() && !filter2_state.isActive() && properties.filterOrder==0) || main_panel_state.isEqual(0)));
             // draw top header bar
             if(properties.showHeaderBar) {
-                var item_txt = new Array("group", "album", "artist", "genre");
+                var item_txt = new Array("分组", "专辑", "艺术家", "流派");
                 var nb_groups = (properties.showAllItem && total > 1 ? total - 1 : total);
 				var txt_id = this.customGroups?0:properties.tagMode;
-                var boxText = nb_groups+" "+item_txt[txt_id]+(nb_groups > 1 ? "s  " : "  ");
+                var boxText = nb_groups+" "+item_txt[txt_id]+"  ";
 
                 // draw background part above playlist (headerbar)
 				//gr.FillSolidRect(0, 0, ww, brw.y-1, colors.lightgrey_bg);
@@ -3486,7 +3486,7 @@ oBrowser = function(name) {
 									show_text : false,
 									use_album_art : false,
 									use_theming : false,
-									custom_image : createDragText(this.groups[this.selectedIndex].tooltipText, this.groups[this.selectedIndex].count+" tracks", 220),
+									custom_image : createDragText(this.groups[this.selectedIndex].tooltipText, this.groups[this.selectedIndex].count+" 音轨", 220),
 								}
 							}
 							var effect = fb.DoDragDrop(window.ID, items, g_drop_effect.copy | g_drop_effect.move | g_drop_effect.link, options);
@@ -3632,18 +3632,18 @@ oBrowser = function(name) {
 
 		this.metadblist_selection = this.groups[albumIndex].pl.Clone();
 
-		_menu.AppendMenuItem(MF_STRING, 1, "Settings...");
+		_menu.AppendMenuItem(MF_STRING, 1, "设置...");
 		_menu.AppendMenuSeparator();
 		if(fb.IsPlaying && this.current_sourceMode==0){
-			_menu.AppendMenuItem(MF_STRING, 1011, "Locate now playing group");
+			_menu.AppendMenuItem(MF_STRING, 1011, "定位当前播放的分组");
 			_menu.AppendMenuSeparator();
 		}
 		if(properties.displayMode==1 || properties.displayMode==2 || properties.displayMode==3){
-			_menu.AppendMenuItem(MF_STRING, 1010, "Refresh this image");
+			_menu.AppendMenuItem(MF_STRING, 1010, "刷新此图像");
 		}
 
-		_child02.AppendTo(_menu, MF_STRING, "Send to...");
-		_child02.AppendMenuItem(MF_STRING, 2000, "A new playlist...");
+		_child02.AppendTo(_menu, MF_STRING, "发送到...");
+		_child02.AppendMenuItem(MF_STRING, 2000, "新建播放列表...");
         var pl_count = plman.PlaylistCount;
 		if(pl_count > 1) {
 			_child02.AppendMenuItem(MF_SEPARATOR, 0, "");
@@ -3662,10 +3662,10 @@ oBrowser = function(name) {
 
 		if(utils.IsKeyPressed(VK_SHIFT)) {
 			_menu.AppendMenuSeparator();
-			_menu.AppendMenuItem(MF_STRING, 1001, "Properties ");
-			_menu.AppendMenuItem(MF_STRING, 1002, "Configure...");
+			_menu.AppendMenuItem(MF_STRING, 1001, "属性 ");
+			_menu.AppendMenuItem(MF_STRING, 1002, "配置...");
 			_menu.AppendMenuSeparator();
-			_menu.AppendMenuItem(MF_STRING, 1003, "Reload");
+			_menu.AppendMenuItem(MF_STRING, 1003, "重新加载");
 		}
 
 		var ret = _menu.TrackPopupMenu(x, y);
@@ -3697,7 +3697,7 @@ oBrowser = function(name) {
 				this.showNowPlaying();
 				break;
 			case 2000:
-				fb.RunMainMenuCommand("File/New playlist");
+				fb.RunMainMenuCommand("文件/新建播放列表");
 				plman.InsertPlaylistItems(plman.PlaylistCount-1, 0, this.metadblist_selection, false);
 				break;
 			case 1001:
@@ -3735,10 +3735,10 @@ oBrowser = function(name) {
             var idx;
 			
 			if(properties.ParentName!="Library"){
-				_menu0.AppendMenuItem(MF_STRING, 50, "Library");
-				_menu0.AppendMenuItem(MF_STRING, 51, "Playlist");
+				_menu0.AppendMenuItem(MF_STRING, 50, "媒体库");
+				_menu0.AppendMenuItem(MF_STRING, 51, "播放列表");
 				_menu0.CheckMenuRadioItem(50, 51, 50 + (properties.adapt_to_playlist?1:0));
-				_menu0.AppendTo(_menu,MF_STRING, "Source");
+				_menu0.AppendTo(_menu,MF_STRING, "来源");
 				_menu.AppendMenuSeparator();
 			}
             //_menu.AppendMenuItem((this.current_sourceMode == 1 ? MF_STRING : MF_GRAYED | MF_DISABLED), 60, "Cursor follows Focus");
@@ -3746,100 +3746,100 @@ oBrowser = function(name) {
             //_menu.AppendMenuSeparator();
 
 
-            _menu13.AppendMenuItem(MF_STRING, 113, "Default (%genre%)");
+            _menu13.AppendMenuItem(MF_STRING, 113, "默认 (%genre%)");
 			console.log(properties.tf_sort_genre == properties.tf_sort_genre_default)
             _menu13.CheckMenuItem(113, properties.tf_groupkey_genre == properties.tf_groupkey_genre_default && properties.genre_customGroup_label == "" && (properties.tf_sort_genre == properties.tf_sort_genre_default||properties.tf_sort_genre==''));
-            _menu13.AppendMenuItem(MF_STRING, 116, "Custom titleformat...");
+            _menu13.AppendMenuItem(MF_STRING, 116, "自定义标题格式...");
             _menu13.CheckMenuItem(116, !(properties.tf_groupkey_genre == properties.tf_groupkey_genre_default && properties.genre_customGroup_label == "" && (properties.tf_sort_genre == properties.tf_sort_genre_default||properties.tf_sort_genre=='')));
 
-            _menu12.AppendMenuItem(MF_STRING, 112, "Default (%artist%)");
+            _menu12.AppendMenuItem(MF_STRING, 112, "默认 (%artist%)");
             _menu12.CheckMenuItem(112, properties.tf_groupkey_artist == properties.tf_groupkey_artist_default && properties.artist_customGroup_label == "" && (properties.tf_sort_artist == properties.tf_sort_artist_default||properties.tf_sort_artist==''));
-            _menu12.AppendMenuItem(MF_STRING, 115, "Custom titleformat...");
+            _menu12.AppendMenuItem(MF_STRING, 115, "自定义标题格式...");
             _menu12.CheckMenuItem(115, !(properties.tf_groupkey_artist == properties.tf_groupkey_artist_default && properties.artist_customGroup_label == "" && (properties.tf_sort_artist == properties.tf_sort_artist_default||properties.tf_sort_artist=='')));
 
-            _menu11.AppendMenuItem(MF_STRING, 111, "Default (%album%)");
+            _menu11.AppendMenuItem(MF_STRING, 111, "默认 (%album%)");
 			
             _menu11.CheckMenuItem(111, properties.tf_groupkey_album == properties.tf_groupkey_album_default && properties.album_customGroup_label == "" && (properties.tf_sort_album == properties.tf_sort_album_default||properties.tf_sort_album==''));
-            _menu11.AppendMenuItem(MF_STRING, 114, "Custom titleformat...");
+            _menu11.AppendMenuItem(MF_STRING, 114, "自定义标题格式...");
             _menu11.CheckMenuItem(114, !(properties.tf_groupkey_album == properties.tf_groupkey_album_default && properties.album_customGroup_label == "" && (properties.tf_sort_album == properties.tf_sort_album_default||properties.tf_sort_album=='')));
 
 			if(properties.showLibraryTreeSwitch) {
-				_menu.AppendMenuItem(MF_STRING, 990, "Switch to library tree");
+				_menu.AppendMenuItem(MF_STRING, 990, "切换到媒体库树");
 				_menu.AppendMenuSeparator();
 			}
-            _menu13.AppendTo(_menu1,(properties.tagMode==3)?MF_CHECKED:MF_STRING, "Preset 1 ("+properties.genre_label.toUpperCase()+")");
-            _menu12.AppendTo(_menu1,(properties.tagMode==2)?MF_CHECKED:MF_STRING, "Preset 2 ("+properties.artist_label.toUpperCase()+")");
-            _menu11.AppendTo(_menu1,(properties.tagMode==1)?MF_CHECKED:MF_STRING, "Preset 3 ("+properties.album_label.toUpperCase()+")");
+            _menu13.AppendTo(_menu1,(properties.tagMode==3)?MF_CHECKED:MF_STRING, "预设 1 ("+properties.genre_label.toUpperCase()+")");
+            _menu12.AppendTo(_menu1,(properties.tagMode==2)?MF_CHECKED:MF_STRING, "预设 2 ("+properties.artist_label.toUpperCase()+")");
+            _menu11.AppendTo(_menu1,(properties.tagMode==1)?MF_CHECKED:MF_STRING, "预设 3 ("+properties.album_label.toUpperCase()+")");
 
-            _menu1.AppendTo(_menu,MF_STRING, "Group/sort by");
+            _menu1.AppendTo(_menu,MF_STRING, "分组/排序依据");
 
-            _menu2.AppendMenuItem(MF_STRING, 913, "Tag switcher bar");
+            _menu2.AppendMenuItem(MF_STRING, 913, "标签切换栏");
             _menu2.CheckMenuItem(913, properties.showTagSwitcherBar);
 			if(main_panel_state.isEqual(0)){
-				_menu2.AppendMenuItem(MF_STRING, 914, "Hide menu button");
+				_menu2.AppendMenuItem(MF_STRING, 914, "隐藏菜单按钮");
 				_menu2.CheckMenuItem(914, properties.showFiltersTogglerBtn);
 			}
-            _menu2.AppendMenuItem(MF_STRING, 910, "Search bar");
+            _menu2.AppendMenuItem(MF_STRING, 910, "搜索栏");
             _menu2.CheckMenuItem(910, properties.showHeaderBar);
             _menu2.AppendMenuSeparator();
 
-            _menu2.AppendMenuItem(MF_STRING, 900, "Text only");
-            _menu2.AppendMenuItem(MF_STRING, 902, "Text (Album Art on right)");
-            _menu2.AppendMenuItem(MF_STRING, 901, "Album Art (Text on bottom)");
-            _menu2.AppendMenuItem(MF_STRING, 903, "Album Art Grid");
-			_menu2.AppendMenuItem(MF_STRING, 1806, "Album Art Grid (without Text)");
+            _menu2.AppendMenuItem(MF_STRING, 900, "仅文本");
+            _menu2.AppendMenuItem(MF_STRING, 902, "文本（封面在右侧）");
+            _menu2.AppendMenuItem(MF_STRING, 901, "专辑封面（文本在底部）");
+            _menu2.AppendMenuItem(MF_STRING, 903, "封面网格");
+			_menu2.AppendMenuItem(MF_STRING, 1806, "封面网格（无文本）");
 			if (properties.displayModeGridNoText) _menu2.CheckMenuRadioItem(1806, 1806, 1806);
 			else _menu2.CheckMenuRadioItem(900, 903, 900 + properties.displayMode);
             _menu2.AppendMenuSeparator();
 			if(properties.tagMode!=1){
-				_menu2.AppendMenuItem(MF_STRING, 918, "Album art Fallback");
+				_menu2.AppendMenuItem(MF_STRING, 918, "封面回退");
 				_menu2.CheckMenuItem(918, properties.AlbumArtFallback);
 			}
-			_menu2.AppendMenuItem(MF_STRING, 904, "Circle artwork");
+			_menu2.AppendMenuItem(MF_STRING, 904, "圆形封面");
             _menu2.CheckMenuItem(904, properties.circleMode);
-            _menu2.AppendMenuItem(MF_STRING, 911, "Aggregate Item");
+            _menu2.AppendMenuItem(MF_STRING, 911, "汇总项");
             _menu2.CheckMenuItem(911, properties.showAllItem);
-            _menu2.AppendMenuItem(MF_STRING, 912, "Items count (on Text displays)");
+            _menu2.AppendMenuItem(MF_STRING, 912, "项目计数（文本显示时）");
             _menu2.CheckMenuItem(912, properties.drawItemsCounter);
-            _menu2.AppendMenuItem(MF_STRING, 916, "Show Tooltips");
+            _menu2.AppendMenuItem(MF_STRING, 916, "显示工具提示");
             _menu2.CheckMenuItem(916, properties.showToolTip);
 
-            _menu2.AppendTo(_menu,MF_STRING, "Display");
+            _menu2.AppendTo(_menu,MF_STRING, "显示");
 
-			_rowHeight.AppendMenuItem(MF_STRING, 1001, "Increase");
-			_rowHeight.AppendMenuItem(MF_STRING, 1000, "Decrease");
+			_rowHeight.AppendMenuItem(MF_STRING, 1001, "增大");
+			_rowHeight.AppendMenuItem(MF_STRING, 1000, "减小");
 			_rowHeight.AppendMenuSeparator();
-			_rowHeight.AppendMenuItem(MF_DISABLED, 0, "Tip: Hold SHIFT and use your");
-			_rowHeight.AppendMenuItem(MF_DISABLED, 0, "mouse wheel over the panel!");
+			_rowHeight.AppendMenuItem(MF_DISABLED, 0, "提示：按住 SHIFT 在面板");
+			_rowHeight.AppendMenuItem(MF_DISABLED, 0, "任意位置滚动鼠标滚轮！");
 			if(properties.displayMode==0 || properties.displayMode==2){
-				_rowHeight.AppendTo(_menu,MF_STRING, "Row height");
+				_rowHeight.AppendTo(_menu,MF_STRING, "行高");
 			} else {
-				_rowHeight.AppendTo(_menu,MF_STRING, "Columns Width");
+				_rowHeight.AppendTo(_menu,MF_STRING, "列宽");
 			}
 
 			if(properties.ParentName=='Library'){
 				var _panelWidth = window.CreatePopupMenu();
-				_panelWidth.AppendMenuItem(MF_STRING, 1030, "Increase width");
-				_panelWidth.AppendMenuItem(MF_STRING, 1031, "Decrease width");
-				_panelWidth.AppendMenuItem(MF_STRING, 1033, "Custom width...");
-				_panelWidth.AppendMenuItem(MF_STRING, 1032, "Reset");
-				_panelWidth.AppendTo(_menu,MF_STRING, "Panel width");
+				_panelWidth.AppendMenuItem(MF_STRING, 1030, "增大宽度");
+				_panelWidth.AppendMenuItem(MF_STRING, 1031, "减小宽度");
+				_panelWidth.AppendMenuItem(MF_STRING, 1033, "自定义宽度...");
+				_panelWidth.AppendMenuItem(MF_STRING, 1032, "重置");
+				_panelWidth.AppendTo(_menu,MF_STRING, "面板宽度");
 			}
 
-            _menu3.AppendMenuItem(MF_STRING, 200, "Enable");
+            _menu3.AppendMenuItem(MF_STRING, 200, "启用");
             _menu3.CheckMenuItem(200, properties.showwallpaper);
-            _menu3.AppendMenuItem(MF_STRING, 220, "Blur");
+            _menu3.AppendMenuItem(MF_STRING, 220, "模糊");
             _menu3.CheckMenuItem(220, properties.wallpaperblurred);
 
-            _menu3A.AppendMenuItem(MF_STRING, 221, "Filling");
+            _menu3A.AppendMenuItem(MF_STRING, 221, "填充");
             _menu3A.CheckMenuItem(221, properties.wallpaperdisplay==0);
-            _menu3A.AppendMenuItem(MF_STRING, 222, "Adjust");
+            _menu3A.AppendMenuItem(MF_STRING, 222, "适合");
             _menu3A.CheckMenuItem(222, properties.wallpaperdisplay==1);
-            _menu3A.AppendMenuItem(MF_STRING, 223, "Stretch");
+            _menu3A.AppendMenuItem(MF_STRING, 223, "拉伸");
             _menu3A.CheckMenuItem(223, properties.wallpaperdisplay==2);
-			_menu3A.AppendTo(_menu3,MF_STRING, "Wallpaper size");
+			_menu3A.AppendTo(_menu3,MF_STRING, "壁纸大小");
 
-            _menu3.AppendTo(_menu,MF_STRING, "Background Wallpaper");
+            _menu3.AppendTo(_menu,MF_STRING, "壁纸背景");
 
             //_menu.AppendMenuSeparator();
             //_menu.AppendMenuItem(MF_STRING, 990, "Reload Library");
@@ -3858,35 +3858,35 @@ oBrowser = function(name) {
             _menu.AppendMenuItem((globalProperties.enableDiskCache)?MF_STRING:MF_GRAYED, 917, "Load all artist thumbnails at startup");
             _menu.CheckMenuItem(917, globalProperties.load_artist_img_at_startup);*/
 
-			_menu.AppendMenuItem(MF_STRING, 2997, "Show playlist panel on drag and drop");
+			_menu.AppendMenuItem(MF_STRING, 2997, "拖放时显示播放列表面板");
 			_menu.CheckMenuItem(2997, properties.DropInplaylist);
 			
-			_menu.AppendMenuItem(MF_STRING, 2998, "Sort ignoring the/les/los");
+			_menu.AppendMenuItem(MF_STRING, 2998, "排序忽略冠词（the/les/los）");
 			_menu.CheckMenuItem(2998, properties.removePrefix);			
 
 			if(main_panel_state.isEqual(1)) {
 				_menu.AppendMenuSeparator();
-				_menu.AppendMenuItem((filters_panel_state.isActive() ? MF_STRING : MF_GRAYED | MF_DISABLED), 2993, "Enable 1st filter");
+				_menu.AppendMenuItem((filters_panel_state.isActive() ? MF_STRING : MF_GRAYED | MF_DISABLED), 2993, "启用过滤器 1");
 				_menu.CheckMenuItem(2993, (filter1_state.isActive()));
-				_menu.AppendMenuItem((filters_panel_state.isActive() ? MF_STRING : MF_GRAYED | MF_DISABLED), 2994, "Enable 2nd filter");
+				_menu.AppendMenuItem((filters_panel_state.isActive() ? MF_STRING : MF_GRAYED | MF_DISABLED), 2994, "启用过滤器 2");
 				_menu.CheckMenuItem(2994, (filter2_state.isActive()));
-				_menu.AppendMenuItem((filters_panel_state.isActive() ? MF_STRING : MF_GRAYED | MF_DISABLED), 2995, "Enable 3rd filter");
+				_menu.AppendMenuItem((filters_panel_state.isActive() ? MF_STRING : MF_GRAYED | MF_DISABLED), 2995, "启用过滤器 3");
 				_menu.CheckMenuItem(2995, (filter3_state.isActive()));
 				_menu.AppendMenuSeparator();
 				if(!filters_panel_state.isMaximumValue())
-					_menu.AppendMenuItem(MF_STRING, 2992, "Hide filters");
+					_menu.AppendMenuItem(MF_STRING, 2992, "隐藏过滤器");
 				else
-					_menu.AppendMenuItem(MF_STRING, 2996, "Show bottom playlist");
+					_menu.AppendMenuItem(MF_STRING, 2996, "显示底部播放列表");
 			}
 
 
 
 			if(utils.IsKeyPressed(VK_SHIFT)) {
 				_menu.AppendMenuSeparator();
-				_menu.AppendMenuItem(MF_STRING, 991, "Properties ");
-				_menu.AppendMenuItem(MF_STRING, 992, "Configure...");
+				_menu.AppendMenuItem(MF_STRING, 991, "属性 ");
+				_menu.AppendMenuItem(MF_STRING, 992, "配置...");
 				_menu.AppendMenuSeparator();
-				_menu.AppendMenuItem(MF_STRING, 993, "Reload");
+				_menu.AppendMenuItem(MF_STRING, 993, "重新加载");
 			}
 
             idx = _menu.TrackPopupMenu(x,y);
@@ -3954,9 +3954,9 @@ oBrowser = function(name) {
                         case 1:
 							try {
 								customFilterGrouping(properties.tagMode
-													,"<div class='titleBig'>Custom Filter</div><div class='separator'></div><br/>Enter a title formatting script.\nYou can use the full foobar2000 title formatting syntax here.<br/><a href=\"http://tinyurl.com/lwhay6f\" target=\"_blank\">Click here</a> for informations about foobar title formatting. (http://tinyurl.com/lwhay6f)<br/>"
+													,"<div class='titleBig'>自定义过滤器</div><div class='separator'></div><br/>请输入标题格式化脚本。\n此处可使用完整的 foobar2000 标题格式化语法。<br/><a href=\"http://tinyurl.com/lwhay6f\" target=\"_blank\">点击此处</a> 了解 foobar 标题格式化。 (http://tinyurl.com/lwhay6f)<br/>"
 													,''
-													,'Label (20 chars max):##Grouping pattern (empty: reset to default value):##Sorting pattern (empty: reset to default value):'
+													,'名称（最多 20 字）：##分组规则（留空恢复默认）：##排序规则（留空恢复默认）：'
 													,properties.album_label+'##'+properties.tf_groupkey_album+'##'+((properties.tf_sort_album=='')?properties.tf_sort_album_default:properties.tf_sort_album));
 								/*new_TFgrouping = utils.InputBox(window.ID, "Enter a title formatting script.\nYou can use the full foobar2000 title formatting syntax here.\n\nSee http://tinyurl.com/lwhay6f\nfor informations about foobar title formatting.", "Album grouping", properties.tf_groupkey_album, true);
 								if (!(new_TFgrouping == "" || typeof new_TFgrouping == 'undefined' || properties.tf_groupkey_album==new_TFgrouping)) {
@@ -3973,9 +3973,9 @@ oBrowser = function(name) {
                         case 2:
 							try {
 								customFilterGrouping(properties.tagMode
-													,"<div class='titleBig'>Custom Filter</div><div class='separator'></div><br/>Enter a title formatting script.\nYou can use the full foobar2000 title formatting syntax here.<br/><a href=\"http://tinyurl.com/lwhay6f\" target=\"_blank\">Click here</a> for informations about foobar title formatting. (http://tinyurl.com/lwhay6f)<br/>"
+													,"<div class='titleBig'>自定义过滤器</div><div class='separator'></div><br/>请输入标题格式化脚本。\n此处可使用完整的 foobar2000 标题格式化语法。<br/><a href=\"http://tinyurl.com/lwhay6f\" target=\"_blank\">点击此处</a> 了解 foobar 标题格式化。 (http://tinyurl.com/lwhay6f)<br/>"
 													,''
-													,'Label (20 chars max):##Grouping pattern (empty: reset to default value):##Sorting pattern (empty: reset to default value):'
+													,'名称（最多 20 字）：##分组规则（留空恢复默认）：##排序规则（留空恢复默认）：'
 													,properties.artist_label+'##'+properties.tf_groupkey_artist+'##'+((properties.tf_sort_artist=='')?properties.tf_sort_artist_default:properties.tf_sort_artist));
 								/*new_TFgrouping = utils.InputBox(window.ID, "Enter a title formatting script.\nYou can use the full foobar2000 title formatting syntax here.\n\nSee http://tinyurl.com/lwhay6f\nfor informations about foobar title formatting.", "Artist grouping", properties.tf_groupkey_artist, true);
 								if (!(new_TFgrouping == "" || typeof new_TFgrouping == 'undefined')) {
@@ -3992,9 +3992,9 @@ oBrowser = function(name) {
                         case 3:
 							try {
 								customFilterGrouping(properties.tagMode
-													,"<div class='titleBig'>Custom Filter</div><div class='separator'></div><br/>Enter a title formatting script.\nYou can use the full foobar2000 title formatting syntax here.<br/><a href=\"http://tinyurl.com/lwhay6f\" target=\"_blank\">Click here</a> for informations about foobar title formatting. (http://tinyurl.com/lwhay6f)<br/>"
+													,"<div class='titleBig'>自定义过滤器</div><div class='separator'></div><br/>请输入标题格式化脚本。\n此处可使用完整的 foobar2000 标题格式化语法。<br/><a href=\"http://tinyurl.com/lwhay6f\" target=\"_blank\">点击此处</a> 了解 foobar 标题格式化。 (http://tinyurl.com/lwhay6f)<br/>"
 													,''
-													,'Label (20 chars max):##Grouping pattern (empty: reset to default value):##Sorting pattern (empty: reset to default value):'
+													,'名称（最多 20 字）：##分组规则（留空恢复默认）：##排序规则（留空恢复默认）：'
 													,properties.genre_label+'##'+properties.tf_groupkey_genre+'##'+((properties.tf_sort_genre=='')?properties.tf_sort_genre_default:properties.tf_sort_genre));
 								/*new_TFgrouping = utils.InputBox(window.ID, "Enter a title formatting script.\nYou can use the full foobar2000 title formatting syntax here.\n\nSee http://tinyurl.com/lwhay6f\nfor informations about foobar title formatting.", "Genre grouping", properties.tf_groupkey_genre, true);
 								if (!(new_TFgrouping == "" || typeof new_TFgrouping == 'undefined')) {
@@ -4167,7 +4167,7 @@ oBrowser = function(name) {
 					libraryfilter_width.setDefault();
 					break;
 				case (idx == 1033):
-					libraryfilter_width.userInputValue("Enter the desired width in pixel.\nDefault width is 210px.\nMinimum width: 100px. Maximum width: 900px", "Custom left menu width");
+					libraryfilter_width.userInputValue("输入所需的宽度（像素）。\n默认宽度为 210px。\n最小宽度：100px。最大宽度：900px", "自定义左侧菜单宽度");
 					break;
 				case (idx == 2992):
 					if(filters_panel_state.isActive()) toggleFilterState(0,true);
@@ -4734,7 +4734,7 @@ function on_mouse_leave() {
 function on_drag_enter(action, x, y, mask) {
 	if(brw.drag_moving) {
 		try{
-			action.Text = "Insert";
+			action.Text = "插入";
 		} catch(e){}
 	}
 }
@@ -5116,22 +5116,22 @@ function on_key_down(vkey) {
 
                     };
                     if(vkey==70) { // CTRL+F
-                        fb.RunMainMenuCommand("Edit/Search");
+                        fb.RunMainMenuCommand("编辑/搜索");
                     };
                     if(vkey==73) { // CTRL+I
 
                     };
                     if(vkey==78) { // CTRL+N
-                        fb.RunMainMenuCommand("File/New playlist");
+                        fb.RunMainMenuCommand("文件/新建播放列表");
                     };
                     if(vkey==79) { // CTRL+O
-                        fb.RunMainMenuCommand("File/Open...");
+                        fb.RunMainMenuCommand("文件/打开...");
                     };
                     if(vkey==80) { // CTRL+P
-                        fb.RunMainMenuCommand("File/Preferences");
+                        fb.RunMainMenuCommand("文件/参数选项");
                     };
                     if(vkey==83) { // CTRL+S
-                        fb.RunMainMenuCommand("File/Save playlist...");
+                        fb.RunMainMenuCommand("文件/保存播放列表...");
                     };
                     if(vkey==84) { // CTRL+T
                         properties.showHeaderBar = !properties.showHeaderBar;
@@ -5158,7 +5158,7 @@ function on_key_down(vkey) {
                 case KMask.alt:
                     switch(vkey) {
                     case 65: // ALT+A
-                        fb.RunMainMenuCommand("View/Always on Top");
+                        fb.RunMainMenuCommand("视图/总在最上面");
                         break;
                     case VK_ALT: // ALT key alone
                         break;
@@ -5890,7 +5890,7 @@ function toggleFilterState(new_filters_state, save_previous_state){
 }
 function setButtons(){
 	buttons = {
-		filtersToggle: new SimpleButton(filterPx(18), filterPx(7), filterPx(35), filterPx(40), "filtersToggle", "Reduce Filters", function () {
+		filtersToggle: new SimpleButton(filterPx(18), filterPx(7), filterPx(35), filterPx(40), "filtersToggle", "减小过滤器", function () {
 			if (main_panel_state.isEqual(1)) window.NotifyOthers("playlist_filters_toggle", null);
 			else if(properties.savedFilterState>0 && properties.savedFilterState < filters_panel_state.max_value && !properties.displayToggleBtns) toggleFilterState(properties.savedFilterState);
 			else toggleFilterState((!filters_panel_state.isActive())?1:filters_panel_state.value-1);

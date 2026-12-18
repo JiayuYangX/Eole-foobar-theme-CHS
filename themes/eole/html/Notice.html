@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html>
     <head>
         <meta http-equiv="x-ua-compatible" content="IE=8"/>
@@ -26,7 +26,6 @@
             .button_ok:hover, .button_ok:focus { background: #000; border-color: #000; }
 			.titleBig {
 				font-size:130%;
-				font-style: italic;
 				text-align:center;
 				padding-bottom:0px;
 			}
@@ -37,9 +36,9 @@
     <body>
         <div id="content"><div id="div_text" class="cnt"></div></div>
 		<div id="btn_container"> 
-			<button id="btn_ok" class="button_ok">Yes</button>	
-			<button id="btn_later" class="button_cancel">No</button>			
-			<button id="btn_cancel" class="button_cancel">Never</button>				
+			<button id="btn_ok" class="button_ok">是</button>	
+			<button id="btn_later" class="button_cancel">否</button>			
+			<button id="btn_cancel" class="button_cancel">从不</button>				
 		</div>		
         <script>   
             // helpers
@@ -59,10 +58,8 @@
             if (parsed_args) {
                 document.title = parsed_args[0];
                 window.div_text.insertAdjacentHTML('beforeend',parsed_args[1]);
-                var labelInnerHtml = window.btn_ok.innerHTML;
-                window.btn_ok.innerHTML = labelInnerHtml.replace(/Yes/g, parsed_args[2]);
-                var labelInnerHtml = window.btn_later.innerHTML;
-                window.btn_later.innerHTML = labelInnerHtml.replace(/No/g, parsed_args[3]);				
+                window.btn_ok.innerHTML = parsed_args[2];
+                window.btn_later.innerHTML = parsed_args[3];
                 callback_fn = parsed_args[4];
             }
 			document.onkeydown = function () {

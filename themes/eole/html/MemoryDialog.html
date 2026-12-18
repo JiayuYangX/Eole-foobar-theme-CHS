@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html>
     <head>
         <meta http-equiv="x-ua-compatible" content="IE=8"/>
@@ -32,7 +32,6 @@
             #bottom_btns { text-align: right; padding: .5em 1em; }
 			.titleBig {
 				font-size:130%;
-				font-style: italic;
 				text-align:center;
 				padding-bottom:0px;
 			}
@@ -47,7 +46,7 @@
         <div id="inter_text" class="container">inter_text</div>
         <div id="size_container">
 			<div class="col col1">
-				<div class="label">Thumbnails max width:<br/><span>for all panels, in pixels</span></div>
+				<div class="label">缩略图最大宽度：<br/><span>适用于所有面板，单位像素</span></div>
 			</div>	
 			<div class="col col2">			
 				<input id="coverCacheWidthMax" name="coverCacheWidthMax"></input>
@@ -57,8 +56,8 @@
         <div id="bottom_msg" class="container"></div>
         </div>
         <div id="bottom_btns">
-            <button class="button_ok" id="btn_ok">Validate</button>
-            <button id="btn_cancel" class="button_cancel">Cancel</button>
+            <button class="button_ok" id="btn_ok">确定</button>
+            <button id="btn_cancel" class="button_cancel">取消</button>
         </div>
         <script>   
             // helpers
@@ -80,8 +79,7 @@
 				
 				window.div_text.insertAdjacentHTML('beforeend',parsed_args[1]);
 				
-                var labelInnerHtml = window.btn_cancel.innerHTML;
-                window.btn_cancel.innerHTML = labelInnerHtml.replace(/Cancel/g, parsed_args[2]);
+                window.btn_cancel.innerHTML = parsed_args[2];
                 callback_fn = parsed_args[3];
 				
                 var InterTextHtml = window.inter_text.innerHTML;

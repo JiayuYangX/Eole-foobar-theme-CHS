@@ -1,4 +1,4 @@
-// Local CUI typography adapter; geometry continues to use titlePx independently.
+﻿// Local CUI typography adapter; geometry continues to use titlePx independently.
 var titleFonts = {};
 function updateTitleFonts() {
     get_font();
@@ -172,7 +172,7 @@ var btn = {
 var update_wallpaper = false;
 
 var ww = 0, wh = 0;
-var caption_title_default = "No sound - Nothing played";
+var caption_title_default = "未播放 - 没有播放任何内容";
 var caption_title = caption_title_default;
 
 // Base geometry is captured once; every scale change starts from these values.
@@ -613,33 +613,33 @@ function build_buttons(){
 			btn.height = btn.height_small;			
 		}
 		buttons = {
-			Library: new JSButton(btn.left_m+btn.margin*0, btn.top_m, btn.width, btn.height, "Library", "Library", "", function () {
+			Library: new JSButton(btn.left_m+btn.margin*0, btn.top_m, btn.width, btn.height, "媒体库", "Library", "", function () {
 				main_panel_state.setValue(0);
 				get_colors();g_searchbox.adapt_look_to_layout();
 			}, false,false,images.library_img,images.library_img,0, false, false, true,(compact_titlebar.isEqual(2)?titleFonts.plus1:titleFonts.normal)),
-			Playlists: new JSButton(btn.left_m+btn.width+btn.margin*1, btn.top_m, btn.width, btn.height, "Playlists", "Playlists", "", function () {
+			Playlists: new JSButton(btn.left_m+btn.width+btn.margin*1, btn.top_m, btn.width, btn.height, "播放列表", "Playlists", "", function () {
 				main_panel_state.setValue(1);
 				get_colors();g_searchbox.adapt_look_to_layout();
 			}, false,false,images.playlist_img,images.playlist_img,1, false, false, true,(compact_titlebar.isEqual(2)?titleFonts.plus1:titleFonts.normal)),
-			Artist_Bio: new JSButton(btn.left_m+btn.width+btn.width+btn.margin*2, btn.top_m, btn.width, btn.height, "Now playing", "Now playing", "", function () {
+			Artist_Bio: new JSButton(btn.left_m+btn.width+btn.width+btn.margin*2, btn.top_m, btn.width, btn.height, "当前播放", "Now playing", "", function () {
 				main_panel_state.setValue(2);
 				get_colors();g_searchbox.adapt_look_to_layout();
 			}, false,false,images.artist_bio_img,images.artist_bio_img,2, false, false, true,(compact_titlebar.isEqual(2)?titleFonts.plus1:titleFonts.normal)),
-			Visualization: new JSButton(btn.left_m+btn.width+btn.width+btn.width+btn.margin*3, btn.top_m, btn.width, btn.height, "Visualization", "Visualization", "", function () {
+			Visualization: new JSButton(btn.left_m+btn.width+btn.width+btn.width+btn.margin*3, btn.top_m, btn.width, btn.height, "可视化", "Visualization", "", function () {
 				main_panel_state.setValue(3);
 				get_colors();g_searchbox.adapt_look_to_layout();
 			}, false,false,images.visualization_img,images.visualization_img,3, false, false, true,(compact_titlebar.isEqual(2)?titleFonts.plus1:titleFonts.normal)),
-			Lyrics: new JSButton(btn.left_m+btn.width*4+btn.margin*4, btn.top_m, btn.width, btn.height, "Lyrics", "Lyrics", "", function () {
+			Lyrics: new JSButton(btn.left_m+btn.width*4+btn.margin*4, btn.top_m, btn.width, btn.height, "歌词", "Lyrics", "", function () {
 				main_panel_state.setValue(4);
 				get_colors();g_searchbox.adapt_look_to_layout();
 			}, false,false,images.lyrics_img,images.lyrics_img,4, false, false, true,(compact_titlebar.isEqual(2)?titleFonts.plus1:titleFonts.normal)),
-			NowPlaying: new JSButton(-titlePx(38), btn.top_m, btn.width_small_btns, btn.height, "", "nowplaying", "Hide/show right sidebar", function () {
+			NowPlaying: new JSButton(-titlePx(38), btn.top_m, btn.width_small_btns, btn.height, "", "nowplaying", "隐藏/显示右侧边栏", function () {
 				toggleNowPlayingState();
 			}, false, false,(getNowPlayingState()==1?images.nowplaying_on_icon:images.nowplaying_off_icon),(getNowPlayingState()==1?images.nowplaying_on_icon:images.nowplaying_off_icon),-1, false, false, true,(compact_titlebar.isEqual(2)?titleFonts.plus1:titleFonts.normal)),
-			ConfigLayout: new JSButton(-titlePx(38), btn.top_m, btn.width_small_btns, btn.height, "", "Configlayout", "Configure Layout", function () {
+			ConfigLayout: new JSButton(-titlePx(38), btn.top_m, btn.width_small_btns, btn.height, "", "Configlayout", "配置布局", function () {
 				draw_layout_menu(this.x+this.w,this.y+this.h-1);
 			}, false, false,images.config_layout_img,images.config_layout_img,-1, false, false, true,(compact_titlebar.isEqual(2)?titleFonts.plus1:titleFonts.normal)),
-			RightSidebar: new JSButton(-titlePx(38), btn.top_m, btn.width_small_btns, btn.height, "", "rightsidebar", "Hide/show track infos", function () {
+			RightSidebar: new JSButton(-titlePx(38), btn.top_m, btn.width_small_btns, btn.height, "", "rightsidebar", "隐藏/显示音轨信息", function () {
 				if(getNowPlayingState()==1) {
 					toggleTrackInfosState();
 				} else {
@@ -652,30 +652,30 @@ function build_buttons(){
 					}, 100);*/
 				}
 			}, false, false,(getTrackInfosState()==1?images.trackinfos_on:getTrackInfosState()>1?images.trackinfos_on_bottom:images.trackinfos_off),(getTrackInfosState()==1?images.trackinfos_on:getTrackInfosState()>1?images.trackinfos_on_bottom:images.trackinfos_off),-1, false, false, true),
-			Lightswitch: new JSButton(-titlePx(38), btn.top_m, btn.width_small_btns, btn.height, "", "lightswitch", "Dark/light switch"+"\n"+"(double click to switch globally)", false, function () {
+			Lightswitch: new JSButton(-titlePx(38), btn.top_m, btn.width_small_btns, btn.height, "", "lightswitch", "深色/浅色切换"+"\n"+"（双击以全局切换）", false, function () {
 				previous_darkvalue = properties.darklayout;				
 				Lightswitch();
 			}, function () {
 				Lightswitch(true,!previous_darkvalue);
 			}, images.lightswitch_img,images.lightswitch_img,-1, false, false, true),
-			Fullscreen: new JSButton(-titlePx(112), btn.top_m, btn.width_small_btns, btn.height, "", "fullscreen", "Fullscreen", function () {
+			Fullscreen: new JSButton(-titlePx(112), btn.top_m, btn.width_small_btns, btn.height, "", "fullscreen", "全屏", function () {
 				g_uihacks.toggleFullscreen();
 			}, false,false,images.fullscreen_img,images.fullscreen_img,-1, false, false, true),
-			ShowSearch: new JSButton(-titlePx(150), btn.top_m, btn.width_small_btns, btn.height, "", "search", "Show search input", function () {
+			ShowSearch: new JSButton(-titlePx(150), btn.top_m, btn.width_small_btns, btn.height, "", "search", "显示搜索输入", function () {
 				toggleSearch();
 				g_cursor.setCursor(IDC_ARROW,2);
 			}, false,false,images.search_toggle_img,images.search_toggle_img,-1, false, false, true),
-			Settings: new JSButton(titlePx(2), -titlePx(1), Settings_width, btn.height-titlePx(3), "Foobar", "Foobar", "Main menu", function () {
+			Settings: new JSButton(titlePx(2), -titlePx(1), Settings_width, btn.height-titlePx(3), "Foobar", "Foobar", "主菜单", function () {
 				g_tooltip.Deactivate();
 				draw_main_menu(0, titlePx(28));
 			}, false,false,((compact_titlebar.isEqual(2) && layout_state.isEqual(0))?images.global_settings_big_img:images.global_settings_img),((compact_titlebar.isEqual(2) && layout_state.isEqual(0))?images.global_settings_big_img:images.global_settings_img),-1, false, false, false, titleFonts.normal),
 			Close: new JSButton(-titlePx(45), 0, titlePx(45), titlePx(29), "", "close", "", false, function () {
 				fb.Exit();
 			},false,images.close_icon,images.close_icon_hover,-1,false,RGB(232,17,35),true),
-			Max: new JSButton(-titlePx(90), 0, titlePx(45), titlePx(29), "", "max", "Maximize / Main player", false, function () {
+			Max: new JSButton(-titlePx(90), 0, titlePx(45), titlePx(29), "", "max", "最大化 / 主播放器", false, function () {
 				if(maximizeMainWindow()) this.changeState(ButtonStates.normal);
 			},false,images.max_icon,images.max_icon,-1,false,colors.titlebar_btn_hover_bg,true),
-			Mini: new JSButton(-titlePx(135), 0, titlePx(45), titlePx(29), "", "mini", "Mini player", false, function () {
+			Mini: new JSButton(-titlePx(135), 0, titlePx(45), titlePx(29), "", "mini", "Mini 播放器", false, function () {
 				toggleLayoutMode();get_colors();g_searchbox.adapt_look_to_layout();
 			},false,images.mini_icon,images.mini_icon,-1,false,colors.titlebar_btn_hover_bg,true),
 			Reduce: new JSButton(-titlePx(180), 0, titlePx(45), titlePx(29), "", "reduce", "", false, function () {
@@ -1243,34 +1243,34 @@ function on_mouse_rbtn_up(x, y){
         var _menu = window.CreatePopupMenu();
         var idx;
 
-		_menu.AppendMenuItem(MF_STRING, 103, "Settings...");
+		_menu.AppendMenuItem(MF_STRING, 103, "设置...");
 		_menu.AppendMenuSeparator();
 
 		if(layout_state.isEqual(0)) {
-			_menu.AppendMenuItem(MF_STRING, 1, "Library");
-			_menu.AppendMenuItem(MF_STRING, 2, "Playlists");
-			_menu.AppendMenuItem(MF_STRING, 3, "Now playing");
-			_menu.AppendMenuItem(MF_STRING, 8, "Lyrics");
-			if(properties.show_visualization) _menu.AppendMenuItem(MF_STRING, 4, "Visualization");
+			_menu.AppendMenuItem(MF_STRING, 1, "媒体库");
+			_menu.AppendMenuItem(MF_STRING, 2, "播放列表");
+			_menu.AppendMenuItem(MF_STRING, 3, "当前播放");
+			_menu.AppendMenuItem(MF_STRING, 8, "歌词");
+			if(properties.show_visualization) _menu.AppendMenuItem(MF_STRING, 4, "可视化");
 			// Lyrics is view 4 but sits before Visualization, so mark the one item instead of a range.
 			var checked_view = main_panel_state.isEqual(4) ? 8 : parseInt(main_panel_state.value)+1;
 			_menu.CheckMenuRadioItem(checked_view, checked_view, checked_view);
 			_menu.AppendMenuSeparator();
-			_menu.AppendMenuItem(MF_STRING, 6, "Compact player");
+			_menu.AppendMenuItem(MF_STRING, 6, "Mini 播放器");
 			if(g_uihacks.getFullscreenState())
-				_menu.AppendMenuItem(MF_STRING, 5, "Quit Fullscreen");
+				_menu.AppendMenuItem(MF_STRING, 5, "退出全屏");
 			else
-				_menu.AppendMenuItem(MF_STRING, 5, "Fullscreen");
+				_menu.AppendMenuItem(MF_STRING, 5, "全屏");
 		} else {
-			_menu.AppendMenuItem(MF_STRING, 7, "Switch to Main player");
+			_menu.AppendMenuItem(MF_STRING, 7, "切换到主播放器");
 		}
 
 		if(utils.IsKeyPressed(VK_SHIFT)) {
 			_menu.AppendMenuSeparator();
-			_menu.AppendMenuItem(MF_STRING, 100, "Properties ");
-			_menu.AppendMenuItem(MF_STRING, 101, "Configure...");
+			_menu.AppendMenuItem(MF_STRING, 100, "属性 ");
+			_menu.AppendMenuItem(MF_STRING, 101, "配置...");
             _menu.AppendMenuSeparator();
-			_menu.AppendMenuItem(MF_STRING, 102, "Reload");
+			_menu.AppendMenuItem(MF_STRING, 102, "重新加载");
 		}
         idx = _menu.TrackPopupMenu(x,y);
         switch(true) {
@@ -1328,54 +1328,54 @@ function draw_settings_menu(x,y){
 		var _menu_button = window.CreatePopupMenu();
         var idx;
 
-		_menu.AppendMenuItem(MF_STRING, 1811, "Normal title bar");
-		_menu.AppendMenuItem(MF_STRING, 1812, "Compact title bar - small");
-		_menu.AppendMenuItem(MF_STRING, 1813, "Compact title bar - big");		
+		_menu.AppendMenuItem(MF_STRING, 1811, "常规标题栏");
+		_menu.AppendMenuItem(MF_STRING, 1812, "紧凑标题栏 - 小");
+		_menu.AppendMenuItem(MF_STRING, 1813, "紧凑标题栏 - 大");		
 		_menu.CheckMenuRadioItem(1811, 1813, (parseInt(compact_titlebar.getValue())+1811));
 		
 		_menu.AppendMenuSeparator();
 		
-		_menu.AppendMenuItem((compact_titlebar.isActive() && layout_state.isEqual(0))?MF_GRAYED:MF_STRING, 1800, "Display played track title on top");
+		_menu.AppendMenuItem((compact_titlebar.isActive() && layout_state.isEqual(0))?MF_GRAYED:MF_STRING, 1800, "顶部显示音轨标题");
 		_menu.CheckMenuItem(1800, properties.tracktitle_ontop)
-		_menu.AppendMenuItem((compact_titlebar.isActive() && layout_state.isEqual(0))?MF_GRAYED:MF_STRING, 1809, "Played track title format...");
-		_menu.AppendMenuItem(MF_STRING, 1805, "Capitalize panel buttons text");
+		_menu.AppendMenuItem((compact_titlebar.isActive() && layout_state.isEqual(0))?MF_GRAYED:MF_STRING, 1809, "播放音轨标题格式...");
+		_menu.AppendMenuItem(MF_STRING, 1805, "大写面板按钮文本");
 		_menu.CheckMenuItem(1805, properties.toUpperCase)
-		_menu.AppendMenuItem(MF_STRING, 1810, "Mini main menu button");
+		_menu.AppendMenuItem(MF_STRING, 1810, "Mini 主菜单按钮");
 		_menu.CheckMenuItem(1810, properties.mini_mainmenu_button)
 
-		_menu.AppendMenuItem(compact_titlebar.isActive() ? MF_GRAYED : MF_STRING, 1801, "Always show the search box");
+		_menu.AppendMenuItem(compact_titlebar.isActive() ? MF_GRAYED : MF_STRING, 1801, "始终显示搜索框");
 		_menu.CheckMenuItem(1801, properties.alwaysShowSearch)
 
-		_menu.AppendMenuItem(MF_STRING, 1900, "Resume panel state on startup");
+		_menu.AppendMenuItem(MF_STRING, 1900, "启动时恢复面板状态");
 		_menu.CheckMenuItem(1900, properties.Remember_previous_state)
 
 		_menu.AppendMenuSeparator();
-		_menu_button.AppendMenuItem(MF_STRING, 1806, "Right sidebar visibility");
+		_menu_button.AppendMenuItem(MF_STRING, 1806, "右侧边栏显示");
 		_menu_button.CheckMenuItem(1806, properties.showNowPlayingBtn);
-		_menu_button.AppendMenuItem(MF_STRING, 1808, "Panel layout");
+		_menu_button.AppendMenuItem(MF_STRING, 1808, "面板布局");
 		_menu_button.CheckMenuItem(1808, properties.showConfigLayoutBtn);		
-		_menu_button.AppendMenuItem(MF_STRING, 1807, "Right sidebar function");
+		_menu_button.AppendMenuItem(MF_STRING, 1807, "右侧边栏功能");
 		_menu_button.CheckMenuItem(1807, properties.showRightSidebarBtn);
-		_menu_button.AppendMenuItem(MF_STRING, 1803, "Light switch");
+		_menu_button.AppendMenuItem(MF_STRING, 1803, "深浅色切换");
 		_menu_button.CheckMenuItem(1803, properties.showLightswitchBtn);
-		_menu_button.AppendMenuItem(MF_STRING, 1804, "Fullscreen");
+		_menu_button.AppendMenuItem(MF_STRING, 1804, "全屏");
 		_menu_button.CheckMenuItem(1804, properties.showFullscreenBtn);
-		_menu_button.AppendTo(_menu,MF_STRING, "Buttons");
+		_menu_button.AppendTo(_menu,MF_STRING, "按钮");
 
-		_menu3.AppendMenuItem(MF_STRING, 2000, "Enable");
+		_menu3.AppendMenuItem(MF_STRING, 2000, "启用");
 		_menu3.CheckMenuItem(2000, properties.showwallpaper);
-		_menu3.AppendMenuItem(MF_STRING, 2200, "Blur");
+		_menu3.AppendMenuItem(MF_STRING, 2200, "模糊");
 		_menu3.CheckMenuItem(2200, properties.wallpaperblurred);
 
-		_menu3A.AppendMenuItem(MF_STRING, 2210, "Filling");
+		_menu3A.AppendMenuItem(MF_STRING, 2210, "填充");
 		_menu3A.CheckMenuItem(2210, properties.wallpaperdisplay==0);
-		_menu3A.AppendMenuItem(MF_STRING, 2220, "Adjust");
+		_menu3A.AppendMenuItem(MF_STRING, 2220, "适合");
 		_menu3A.CheckMenuItem(2220, properties.wallpaperdisplay==1);
-		_menu3A.AppendMenuItem(MF_STRING, 2230, "Stretch");
+		_menu3A.AppendMenuItem(MF_STRING, 2230, "拉伸");
 		_menu3A.CheckMenuItem(2230, properties.wallpaperdisplay==2);
-		_menu3A.AppendTo(_menu3,MF_STRING, "Wallpaper size");
+		_menu3A.AppendTo(_menu3,MF_STRING, "壁纸大小");
 
-		_menu3.AppendTo(_menu,MF_STRING, "Background Wallpaper");
+		_menu3.AppendTo(_menu,MF_STRING, "壁纸背景");
 
         idx = _menu.TrackPopupMenu(x,y);
         switch(true) {
@@ -1432,7 +1432,7 @@ function draw_settings_menu(x,y){
 				break;				
 			case (idx == 1809):
 				try {
-					new_caption_format = utils.InputBox(window.ID, "Enter a title formatting script.\nYou can use the full foobar2000 title formatting syntax here.\n\nSee http://tinyurl.com/lwhay6f\nfor informations about foobar title formatting.", "Custom windows title", properties.tracktitle_format, true);
+					new_caption_format = utils.InputBox(window.ID, "输入标题格式化脚本。\n此处可使用完整的 foobar2000 标题格式化语法。\n\n查看 http://tinyurl.com/lwhay6f\n了解 foobar 标题格式化。", "自定义窗口标题", properties.tracktitle_format, true);
 					if (!(new_caption_format == "" || typeof new_caption_format == 'undefined')) {
 						properties.tracktitle_format = new_caption_format;
 						window.SetProperty("_DISPLAY: Track title format", properties.tracktitle_format);
@@ -1542,112 +1542,112 @@ function draw_layout_menu(x,y){
 	right_menu_trackdetails = window.CreatePopupMenu();
 	
 	wallpaper_visibility = window.CreatePopupMenu();
-	wallpaper_visibility.AppendMenuItem(MF_STRING, 4005, "Enable");
-	wallpaper_visibility.AppendMenuItem(MF_STRING, 4006, "Disable");
+	wallpaper_visibility.AppendMenuItem(MF_STRING, 4005, "启用");
+	wallpaper_visibility.AppendMenuItem(MF_STRING, 4006, "禁用");
 	wallpaper_blur = window.CreatePopupMenu();
-	wallpaper_blur.AppendMenuItem(MF_STRING, 4007, "Enable");
-	wallpaper_blur.AppendMenuItem(MF_STRING, 4008, "Disable");
+	wallpaper_blur.AppendMenuItem(MF_STRING, 4007, "启用");
+	wallpaper_blur.AppendMenuItem(MF_STRING, 4008, "禁用");
 
 	nowplaying = window.CreatePopupMenu();
 	var now_playing_state = getNowPlayingState();
-	if(now_playing_state==1) nowplaying.AppendMenuItem(MF_STRING, 4027, "Hide");
-	else nowplaying.AppendMenuItem(MF_STRING, 4027, "Show");
+	if(now_playing_state==1) nowplaying.AppendMenuItem(MF_STRING, 4027, "隐藏");
+	else nowplaying.AppendMenuItem(MF_STRING, 4027, "显示");
 	
-	right_menu_trackdetails.AppendMenuItem(MF_STRING, 202, "Show on top");	
-	right_menu_trackdetails.AppendMenuItem(MF_STRING, 203, "Show on bottom");			
-	right_menu_trackdetails.AppendMenuItem(MF_STRING, 204, "Hide");
+	right_menu_trackdetails.AppendMenuItem(MF_STRING, 202, "顶部");	
+	right_menu_trackdetails.AppendMenuItem(MF_STRING, 203, "底部");			
+	right_menu_trackdetails.AppendMenuItem(MF_STRING, 204, "隐藏");
 	var track_infos_state = getTrackInfosState();
 	if(track_infos_state==0) var checked = 204;
 	else if(track_infos_state==1) var checked = 202;
 	else if(track_infos_state==2) var checked = 203;
 	right_menu_trackdetails.CheckMenuRadioItem(202, 204, checked);				
-	right_menu_trackdetails.AppendTo(nowplaying,MF_STRING, "Album art / track infos");	
+	right_menu_trackdetails.AppendTo(nowplaying,MF_STRING, "专辑封面 / 音轨信息");	
 		
 	nowplaying.AppendMenuSeparator();
-	nowplaying.AppendMenuItem((now_playing_state?MF_STRING:MF_GRAYED), 4030, "Increase width");
-	nowplaying.AppendMenuItem((now_playing_state?MF_STRING:MF_GRAYED), 4031, "Decrease width");
-	nowplaying.AppendMenuItem((now_playing_state?MF_STRING:MF_GRAYED), 4033, "Custom width...");
-	nowplaying.AppendMenuItem((now_playing_state?MF_STRING:MF_GRAYED), 4032, "Reset");
+	nowplaying.AppendMenuItem((now_playing_state?MF_STRING:MF_GRAYED), 4030, "增大宽度");
+	nowplaying.AppendMenuItem((now_playing_state?MF_STRING:MF_GRAYED), 4031, "减小宽度");
+	nowplaying.AppendMenuItem((now_playing_state?MF_STRING:MF_GRAYED), 4033, "自定义宽度...");
+	nowplaying.AppendMenuItem((now_playing_state?MF_STRING:MF_GRAYED), 4032, "重置");
 
 	if(layout_state.isEqual(1)){
-		basemenu.AppendMenuItem(MF_GRAYED, 0, "Minimode Layout");
+		basemenu.AppendMenuItem(MF_GRAYED, 0, "Mini 模式布局");
 		basemenu.AppendMenuSeparator();		
-		basemenu.AppendMenuItem(MF_STRING, 3990, "Dark theme");
+		basemenu.AppendMenuItem(MF_STRING, 3990, "深色主题");
 		basemenu.CheckMenuItem(3990, properties.minimode_dark_theme);
-		wallpaper_visibility.AppendTo(basemenu,MF_STRING, "Wallpapers visibility");
-		wallpaper_blur.AppendTo(basemenu,MF_STRING, "Wallpapers blur");
+		wallpaper_visibility.AppendTo(basemenu,MF_STRING, "壁纸显示");
+		wallpaper_blur.AppendTo(basemenu,MF_STRING, "壁纸模糊");
 	} else if(main_panel_state.isEqual(0)){
-		basemenu.AppendMenuItem(MF_GRAYED, 0, "Library Layout");
+		basemenu.AppendMenuItem(MF_GRAYED, 0, "媒体库布局");
 		basemenu.AppendMenuSeparator();				
-		nowplaying.AppendTo(basemenu,MF_STRING, "Right playlist");
+		nowplaying.AppendTo(basemenu,MF_STRING, "右侧播放列表");
 		left_menu = window.CreatePopupMenu();
-		left_menu.AppendTo(basemenu,MF_STRING, "Left menu");
-		if(libraryfilter_state.isActive()) left_menu.AppendMenuItem(MF_STRING, 4028, "Hide");
-		else left_menu.AppendMenuItem(MF_STRING, 4028, "Show");
+		left_menu.AppendTo(basemenu,MF_STRING, "左侧菜单");
+		if(libraryfilter_state.isActive()) left_menu.AppendMenuItem(MF_STRING, 4028, "隐藏");
+		else left_menu.AppendMenuItem(MF_STRING, 4028, "显示");
 		left_menu.AppendMenuSeparator();
-		left_menu.AppendMenuItem((libraryfilter_state.isActive()?MF_STRING:MF_GRAYED), 4034, "Increase width");
-		left_menu.AppendMenuItem((libraryfilter_state.isActive()?MF_STRING:MF_GRAYED), 4035, "Decrease width");
-		left_menu.AppendMenuItem((libraryfilter_state.isActive()?MF_STRING:MF_GRAYED), 4037, "Custom width...");
-		left_menu.AppendMenuItem((libraryfilter_state.isActive()?MF_STRING:MF_GRAYED), 4036, "Reset");
+		left_menu.AppendMenuItem((libraryfilter_state.isActive()?MF_STRING:MF_GRAYED), 4034, "增大宽度");
+		left_menu.AppendMenuItem((libraryfilter_state.isActive()?MF_STRING:MF_GRAYED), 4035, "减小宽度");
+		left_menu.AppendMenuItem((libraryfilter_state.isActive()?MF_STRING:MF_GRAYED), 4037, "自定义宽度...");
+		left_menu.AppendMenuItem((libraryfilter_state.isActive()?MF_STRING:MF_GRAYED), 4036, "重置");
 		basemenu.AppendMenuSeparator();
-		basemenu.AppendMenuItem(MF_STRING, 4000, "Dark theme");
+		basemenu.AppendMenuItem(MF_STRING, 4000, "深色主题");
 		basemenu.CheckMenuItem(4000, properties.library_dark_theme);
-		wallpaper_visibility.AppendTo(basemenu,MF_STRING, "Wallpapers visibility");
-		wallpaper_blur.AppendTo(basemenu,MF_STRING, "Wallpapers blur");
+		wallpaper_visibility.AppendTo(basemenu,MF_STRING, "壁纸显示");
+		wallpaper_blur.AppendTo(basemenu,MF_STRING, "壁纸模糊");
 	} else if(main_panel_state.isEqual(1)){
-		basemenu.AppendMenuItem(MF_GRAYED, 0, "Playlists Layout");
+		basemenu.AppendMenuItem(MF_GRAYED, 0, "播放列表布局");
 		basemenu.AppendMenuSeparator();				
-		nowplaying.AppendTo(basemenu,MF_STRING, "Right playlist");
+		nowplaying.AppendTo(basemenu,MF_STRING, "右侧播放列表");
 		playlistpanel_menu = window.CreatePopupMenu();
-		playlistpanel_menu.AppendTo(basemenu,MF_STRING, "Playlist panel");
-		playlistpanel_menu.AppendMenuItem(MF_STRING, 4038, "Increase width");
-		playlistpanel_menu.AppendMenuItem(MF_STRING, 4039, "Decrease width");
-		playlistpanel_menu.AppendMenuItem(MF_STRING, 4041, "Custom width...");
-		playlistpanel_menu.AppendMenuItem(MF_STRING, 4040, "Reset");
+		playlistpanel_menu.AppendTo(basemenu,MF_STRING, "播放列表面板");
+		playlistpanel_menu.AppendMenuItem(MF_STRING, 4038, "增大宽度");
+		playlistpanel_menu.AppendMenuItem(MF_STRING, 4039, "减小宽度");
+		playlistpanel_menu.AppendMenuItem(MF_STRING, 4041, "自定义宽度...");
+		playlistpanel_menu.AppendMenuItem(MF_STRING, 4040, "重置");
 		var FiltersMenu = window.CreatePopupMenu();
 		if(filters_panel_state.value>0)
-			FiltersMenu.AppendMenuItem(MF_STRING, 4990, "Hide");
+			FiltersMenu.AppendMenuItem(MF_STRING, 4990, "隐藏");
 		else
-			FiltersMenu.AppendMenuItem(MF_STRING, 4988, "Show");
-		FiltersMenu.AppendMenuItem(MF_STRING, 4992, "Increase height");
-		FiltersMenu.AppendMenuItem((filters_panel_state.isActive()? MF_STRING : MF_GRAYED), 4991, "Decrease height");
+			FiltersMenu.AppendMenuItem(MF_STRING, 4988, "显示");
+		FiltersMenu.AppendMenuItem(MF_STRING, 4992, "增大高度");
+		FiltersMenu.AppendMenuItem((filters_panel_state.isActive()? MF_STRING : MF_GRAYED), 4991, "减小高度");
 		FiltersMenu.AppendMenuSeparator();
-		FiltersMenu.AppendMenuItem((filters_panel_state.isActive() ? MF_STRING : MF_GRAYED | MF_DISABLED), 4993, "Enable 1st filter");
+		FiltersMenu.AppendMenuItem((filters_panel_state.isActive() ? MF_STRING : MF_GRAYED | MF_DISABLED), 4993, "启用过滤器 1");
 		FiltersMenu.CheckMenuItem(4993, (filter1_state.isActive()));
-		FiltersMenu.AppendMenuItem((filters_panel_state.isActive() ? MF_STRING : MF_GRAYED | MF_DISABLED), 4994, "Enable 2nd filter");
+		FiltersMenu.AppendMenuItem((filters_panel_state.isActive() ? MF_STRING : MF_GRAYED | MF_DISABLED), 4994, "启用过滤器 2");
 		FiltersMenu.CheckMenuItem(4994, (filter2_state.isActive()));
-		FiltersMenu.AppendMenuItem((filters_panel_state.isActive() ? MF_STRING : MF_GRAYED | MF_DISABLED), 4995, "Enable 3rd filter");
+		FiltersMenu.AppendMenuItem((filters_panel_state.isActive() ? MF_STRING : MF_GRAYED | MF_DISABLED), 4995, "启用过滤器 3");
 		FiltersMenu.CheckMenuItem(4995, (filter3_state.isActive()));
-		FiltersMenu.AppendTo(basemenu, MF_STRING, "Filters");
-		if(!filters_panel_state.isMaximumValue()) basemenu.AppendMenuItem(MF_STRING, 4996, "Hide bottom playlist");
-		else basemenu.AppendMenuItem(MF_STRING, 4997, "Show bottom playlist");
+		FiltersMenu.AppendTo(basemenu, MF_STRING, "过滤器");
+		if(!filters_panel_state.isMaximumValue()) basemenu.AppendMenuItem(MF_STRING, 4996, "隐藏底部播放列表");
+		else basemenu.AppendMenuItem(MF_STRING, 4997, "显示底部播放列表");
 		basemenu.AppendMenuSeparator();
-		basemenu.AppendMenuItem(MF_STRING, 4001, "Dark theme");
+		basemenu.AppendMenuItem(MF_STRING, 4001, "深色主题");
 		basemenu.CheckMenuItem(4001, properties.playlists_dark_theme);
-		wallpaper_visibility.AppendTo(basemenu,MF_STRING, "Wallpapers visibility");
-		wallpaper_blur.AppendTo(basemenu,MF_STRING, "Wallpapers blur");
+		wallpaper_visibility.AppendTo(basemenu,MF_STRING, "壁纸显示");
+		wallpaper_blur.AppendTo(basemenu,MF_STRING, "壁纸模糊");
 	} else if(main_panel_state.isEqual(2)){
-		basemenu.AppendMenuItem(MF_GRAYED, 0, "Now playing Layout");
+		basemenu.AppendMenuItem(MF_GRAYED, 0, "当前播放布局");
 		basemenu.AppendMenuSeparator();				
-		nowplaying.AppendTo(basemenu,MF_STRING, "Right playlist");
+		nowplaying.AppendTo(basemenu,MF_STRING, "右侧播放列表");
 		basemenu.AppendMenuSeparator();
-		basemenu.AppendMenuItem(MF_STRING, 4002, "Dark theme");
+		basemenu.AppendMenuItem(MF_STRING, 4002, "深色主题");
 		basemenu.CheckMenuItem(4002, properties.bio_dark_theme);
-		wallpaper_visibility.AppendTo(basemenu,MF_STRING, "Wallpapers visibility");
-		wallpaper_blur.AppendTo(basemenu,MF_STRING, "Wallpapers blur");
+		wallpaper_visibility.AppendTo(basemenu,MF_STRING, "壁纸显示");
+		wallpaper_blur.AppendTo(basemenu,MF_STRING, "壁纸模糊");
 	} else if(main_panel_state.isEqual(4)){
-		basemenu.AppendMenuItem(MF_GRAYED, 0, "Lyrics Layout");
+		basemenu.AppendMenuItem(MF_GRAYED, 0, "歌词布局");
 		basemenu.AppendMenuSeparator();				
-		nowplaying.AppendTo(basemenu,MF_STRING, "Right playlist");
+		nowplaying.AppendTo(basemenu,MF_STRING, "右侧播放列表");
 		basemenu.AppendMenuSeparator();
-		basemenu.AppendMenuItem(MF_STRING, 4004, "Dark theme");
+		basemenu.AppendMenuItem(MF_STRING, 4004, "深色主题");
 		basemenu.CheckMenuItem(4004, properties.lyrics_dark_theme);
 	} else if(main_panel_state.isEqual(3)){
-		basemenu.AppendMenuItem(MF_GRAYED, 0, "Visualization Layout");
+		basemenu.AppendMenuItem(MF_GRAYED, 0, "可视化布局");
 		basemenu.AppendMenuSeparator();				
-		nowplaying.AppendTo(basemenu,MF_STRING, "Right playlist");
+		nowplaying.AppendTo(basemenu,MF_STRING, "右侧播放列表");
 		basemenu.AppendMenuSeparator();
-		basemenu.AppendMenuItem(MF_STRING, 4003, "Dark theme");
+		basemenu.AppendMenuItem(MF_STRING, 4003, "深色主题");
 		basemenu.CheckMenuItem(4003, properties.visualization_dark_theme);
 	}
 
@@ -1779,7 +1779,7 @@ function draw_layout_menu(x,y){
 		rightplaylist_width.setDefault();
 		break;
 	case (idx == 4033):
-		rightplaylist_width.userInputValue("Enter the desired width in pixel.\nDefault width is 270px.\nMinimum width: 100px. Maximum width: 900px", "Custom playlist width");
+		rightplaylist_width.userInputValue("请输入所需的宽度（像素）。\n默认宽度为 270px。\n最小宽度：100px。最大宽度：900px", "自定义播放列表宽度");
 		break;
 	case (idx == 4034):
 		libraryfilter_width.increment(10);
@@ -1791,7 +1791,7 @@ function draw_layout_menu(x,y){
 		libraryfilter_width.setDefault();
 		break;
 	case (idx == 4037):
-		libraryfilter_width.userInputValue("Enter the desired width in pixel.\nDefault width is 210px.\nMinimum width: 100px. Maximum width: 900px", "Custom left menu width");
+		libraryfilter_width.userInputValue("输入所需的宽度（像素）。\n默认宽度为 210px。\n最小宽度：100px。最大宽度：900px", "自定义左侧菜单宽度");
 		break;
 	case (idx == 4038):
 		playlistpanel_width.increment(10);
@@ -1803,7 +1803,7 @@ function draw_layout_menu(x,y){
 		playlistpanel_width.setDefault();
 		break;
 	case (idx == 4041):
-		playlistpanel_width.userInputValue("Enter the desired width in pixel.\nDefault width is 180px.\nMinimum width: 100px. Maximum width: 900px", "Custom left menu width");
+		playlistpanel_width.userInputValue("请输入所需的宽度（像素）。\n默认宽度为 180px。\n最小宽度：100px。最大宽度：900px", "自定义左侧菜单宽度");
 		break;
     case (idx == 4988):
 		if(properties.savedFilterState>=0 && !properties.displayToggleBtns) filters_panel_state.setValue(properties.savedFilterState);
@@ -1882,13 +1882,13 @@ function draw_main_menu(x,y){
     var menuman5 = fb.CreateMainMenuManager();
     var menuman6 = fb.CreateMainMenuManager();
 
-    child1.AppendTo(basemenu, MF_STRING, "File");
-    child2.AppendTo(basemenu, MF_STRING, "Edit");
-    child3.AppendTo(basemenu, MF_STRING, "View");
-    child4.AppendTo(basemenu, MF_STRING, "Playback");
-    child5.AppendTo(basemenu, MF_STRING, "Library");
-    child6.AppendTo(basemenu, MF_STRING, "Help");
-	if(fb.IsPlaying) child7.AppendTo(basemenu, MF_STRING, "Now Playing");
+    child1.AppendTo(basemenu, MF_STRING, "文件");
+    child2.AppendTo(basemenu, MF_STRING, "编辑");
+    child3.AppendTo(basemenu, MF_STRING, "视图");
+    child4.AppendTo(basemenu, MF_STRING, "播放");
+    child5.AppendTo(basemenu, MF_STRING, "媒体库");
+    child6.AppendTo(basemenu, MF_STRING, "帮助");
+	if(fb.IsPlaying) child7.AppendTo(basemenu, MF_STRING, "当前播放");
 
 	skin_settings_menu = window.CreatePopupMenu();
 	library_menu = window.CreatePopupMenu();
@@ -1901,174 +1901,174 @@ function draw_main_menu(x,y){
 	basemenu.AppendMenuSeparator();
 
 	wallpaper_visibility = window.CreatePopupMenu();
-	wallpaper_visibility.AppendMenuItem(MF_STRING, 4005, "Enable");
-	wallpaper_visibility.AppendMenuItem(MF_STRING, 4006, "Disable");
+	wallpaper_visibility.AppendMenuItem(MF_STRING, 4005, "启用");
+	wallpaper_visibility.AppendMenuItem(MF_STRING, 4006, "禁用");
 	wallpaper_blur = window.CreatePopupMenu();
-	wallpaper_blur.AppendMenuItem(MF_STRING, 4007, "Enable");
-	wallpaper_blur.AppendMenuItem(MF_STRING, 4008, "Disable");
+	wallpaper_blur.AppendMenuItem(MF_STRING, 4007, "启用");
+	wallpaper_blur.AppendMenuItem(MF_STRING, 4008, "禁用");
 
 	nowplaying = window.CreatePopupMenu();
 	var now_playing_state = getNowPlayingState();
-	if(now_playing_state==1) nowplaying.AppendMenuItem(MF_STRING, 4027, "Hide");
-	else nowplaying.AppendMenuItem(MF_STRING, 4027, "Show");
+	if(now_playing_state==1) nowplaying.AppendMenuItem(MF_STRING, 4027, "隐藏");
+	else nowplaying.AppendMenuItem(MF_STRING, 4027, "显示");
 	nowplaying.AppendMenuSeparator();
-	nowplaying.AppendMenuItem((now_playing_state?MF_STRING:MF_GRAYED), 4030, "Increase width");
-	nowplaying.AppendMenuItem((now_playing_state?MF_STRING:MF_GRAYED), 4031, "Decrease width");
-	nowplaying.AppendMenuItem((now_playing_state?MF_STRING:MF_GRAYED), 4033, "Custom width...");
-	nowplaying.AppendMenuItem((now_playing_state?MF_STRING:MF_GRAYED), 4032, "Reset");
+	nowplaying.AppendMenuItem((now_playing_state?MF_STRING:MF_GRAYED), 4030, "增大宽度");
+	nowplaying.AppendMenuItem((now_playing_state?MF_STRING:MF_GRAYED), 4031, "减小宽度");
+	nowplaying.AppendMenuItem((now_playing_state?MF_STRING:MF_GRAYED), 4033, "自定义宽度...");
+	nowplaying.AppendMenuItem((now_playing_state?MF_STRING:MF_GRAYED), 4032, "重置");
 
 	if(layout_state.isEqual(1)){
-		minimode_menu.AppendTo(skin_settings_menu,MF_STRING, "Panel layout");
-		minimode_menu.AppendMenuItem(MF_STRING, 3990, "Dark theme");
+		minimode_menu.AppendTo(skin_settings_menu,MF_STRING, "面板布局");
+		minimode_menu.AppendMenuItem(MF_STRING, 3990, "深色主题");
 		minimode_menu.CheckMenuItem(3990, properties.minimode_dark_theme);
-		wallpaper_visibility.AppendTo(minimode_menu,MF_STRING, "Wallpapers visibility");
-		wallpaper_blur.AppendTo(minimode_menu,MF_STRING, "Wallpapers blur");
+		wallpaper_visibility.AppendTo(minimode_menu,MF_STRING, "壁纸显示");
+		wallpaper_blur.AppendTo(minimode_menu,MF_STRING, "壁纸模糊");
 	} else if(main_panel_state.isEqual(0)){
-		library_menu.AppendTo(skin_settings_menu,MF_STRING, "Panel layout");
-		nowplaying.AppendTo(library_menu,MF_STRING, "Right playlist");
+		library_menu.AppendTo(skin_settings_menu,MF_STRING, "面板布局");
+		nowplaying.AppendTo(library_menu,MF_STRING, "右侧播放列表");
 		left_menu = window.CreatePopupMenu();
-		left_menu.AppendTo(library_menu,MF_STRING, "Left menu");
-		if(libraryfilter_state.isActive()) left_menu.AppendMenuItem(MF_STRING, 4028, "Hide");
-		else left_menu.AppendMenuItem(MF_STRING, 4028, "Show");
+		left_menu.AppendTo(library_menu,MF_STRING, "左侧菜单");
+		if(libraryfilter_state.isActive()) left_menu.AppendMenuItem(MF_STRING, 4028, "隐藏");
+		else left_menu.AppendMenuItem(MF_STRING, 4028, "显示");
 		left_menu.AppendMenuSeparator();
-		left_menu.AppendMenuItem((libraryfilter_state.isActive()?MF_STRING:MF_GRAYED), 4034, "Increase width");
-		left_menu.AppendMenuItem((libraryfilter_state.isActive()?MF_STRING:MF_GRAYED), 4035, "Decrease width");
-		left_menu.AppendMenuItem((libraryfilter_state.isActive()?MF_STRING:MF_GRAYED), 4037, "Custom width...");
-		left_menu.AppendMenuItem((libraryfilter_state.isActive()?MF_STRING:MF_GRAYED), 4036, "Reset");
+		left_menu.AppendMenuItem((libraryfilter_state.isActive()?MF_STRING:MF_GRAYED), 4034, "增大宽度");
+		left_menu.AppendMenuItem((libraryfilter_state.isActive()?MF_STRING:MF_GRAYED), 4035, "减小宽度");
+		left_menu.AppendMenuItem((libraryfilter_state.isActive()?MF_STRING:MF_GRAYED), 4037, "自定义宽度...");
+		left_menu.AppendMenuItem((libraryfilter_state.isActive()?MF_STRING:MF_GRAYED), 4036, "重置");
 		library_menu.AppendMenuSeparator();
-		library_menu.AppendMenuItem(MF_STRING, 4000, "Dark theme");
+		library_menu.AppendMenuItem(MF_STRING, 4000, "深色主题");
 		library_menu.CheckMenuItem(4000, properties.library_dark_theme);
-		wallpaper_visibility.AppendTo(library_menu,MF_STRING, "Wallpapers visibility");
-		wallpaper_blur.AppendTo(library_menu,MF_STRING, "Wallpapers blur");
+		wallpaper_visibility.AppendTo(library_menu,MF_STRING, "壁纸显示");
+		wallpaper_blur.AppendTo(library_menu,MF_STRING, "壁纸模糊");
 	} else if(main_panel_state.isEqual(1)){
-		playlists_menu.AppendTo(skin_settings_menu,MF_STRING, "Panel layout");
-		nowplaying.AppendTo(playlists_menu,MF_STRING, "Right playlist");
+		playlists_menu.AppendTo(skin_settings_menu,MF_STRING, "面板布局");
+		nowplaying.AppendTo(playlists_menu,MF_STRING, "右侧播放列表");
 		playlistpanel_menu = window.CreatePopupMenu();
-		playlistpanel_menu.AppendTo(playlists_menu,MF_STRING, "Playlist panel");
-		playlistpanel_menu.AppendMenuItem(MF_STRING, 4038, "Increase width");
-		playlistpanel_menu.AppendMenuItem(MF_STRING, 4039, "Decrease width");
-		playlistpanel_menu.AppendMenuItem(MF_STRING, 4041, "Custom width...");
-		playlistpanel_menu.AppendMenuItem(MF_STRING, 4040, "Reset");
+		playlistpanel_menu.AppendTo(playlists_menu,MF_STRING, "播放列表面板");
+		playlistpanel_menu.AppendMenuItem(MF_STRING, 4038, "增大宽度");
+		playlistpanel_menu.AppendMenuItem(MF_STRING, 4039, "减小宽度");
+		playlistpanel_menu.AppendMenuItem(MF_STRING, 4041, "自定义宽度...");
+		playlistpanel_menu.AppendMenuItem(MF_STRING, 4040, "重置");
 		var FiltersMenu = window.CreatePopupMenu();
 		if(filters_panel_state.value>0)
-			FiltersMenu.AppendMenuItem(MF_STRING, 4990, "Hide");
+			FiltersMenu.AppendMenuItem(MF_STRING, 4990, "隐藏");
 		else
-			FiltersMenu.AppendMenuItem(MF_STRING, 4988, "Show");
-		FiltersMenu.AppendMenuItem(MF_STRING, 4992, "Increase height");
-		FiltersMenu.AppendMenuItem((filters_panel_state.isActive()? MF_STRING : MF_GRAYED), 4991, "Decrease height");
+			FiltersMenu.AppendMenuItem(MF_STRING, 4988, "显示");
+		FiltersMenu.AppendMenuItem(MF_STRING, 4992, "增大高度");
+		FiltersMenu.AppendMenuItem((filters_panel_state.isActive()? MF_STRING : MF_GRAYED), 4991, "减小高度");
 		FiltersMenu.AppendMenuSeparator();
-		FiltersMenu.AppendMenuItem((filters_panel_state.isActive() ? MF_STRING : MF_GRAYED | MF_DISABLED), 4993, "Enable 1st filter");
+		FiltersMenu.AppendMenuItem((filters_panel_state.isActive() ? MF_STRING : MF_GRAYED | MF_DISABLED), 4993, "启用过滤器 1");
 		FiltersMenu.CheckMenuItem(4993, (filter1_state.isActive()));
-		FiltersMenu.AppendMenuItem((filters_panel_state.isActive() ? MF_STRING : MF_GRAYED | MF_DISABLED), 4994, "Enable 2nd filter");
+		FiltersMenu.AppendMenuItem((filters_panel_state.isActive() ? MF_STRING : MF_GRAYED | MF_DISABLED), 4994, "启用过滤器 2");
 		FiltersMenu.CheckMenuItem(4994, (filter2_state.isActive()));
-		FiltersMenu.AppendMenuItem((filters_panel_state.isActive() ? MF_STRING : MF_GRAYED | MF_DISABLED), 4995, "Enable 3rd filter");
+		FiltersMenu.AppendMenuItem((filters_panel_state.isActive() ? MF_STRING : MF_GRAYED | MF_DISABLED), 4995, "启用过滤器 3");
 		FiltersMenu.CheckMenuItem(4995, (filter3_state.isActive()));
-		FiltersMenu.AppendTo(playlists_menu, MF_STRING, "Filters");
-		if(!filters_panel_state.isMaximumValue()) playlists_menu.AppendMenuItem(MF_STRING, 4996, "Hide bottom playlist");
-		else playlists_menu.AppendMenuItem(MF_STRING, 4997, "Show bottom playlist");
+		FiltersMenu.AppendTo(playlists_menu, MF_STRING, "过滤器");
+		if(!filters_panel_state.isMaximumValue()) playlists_menu.AppendMenuItem(MF_STRING, 4996, "隐藏底部播放列表");
+		else playlists_menu.AppendMenuItem(MF_STRING, 4997, "显示底部播放列表");
 		playlists_menu.AppendMenuSeparator();
-		playlists_menu.AppendMenuItem(MF_STRING, 4001, "Dark theme");
+		playlists_menu.AppendMenuItem(MF_STRING, 4001, "深色主题");
 		playlists_menu.CheckMenuItem(4001, properties.playlists_dark_theme);
-		wallpaper_visibility.AppendTo(playlists_menu,MF_STRING, "Wallpapers visibility");
-		wallpaper_blur.AppendTo(playlists_menu,MF_STRING, "Wallpapers blur");
+		wallpaper_visibility.AppendTo(playlists_menu,MF_STRING, "壁纸显示");
+		wallpaper_blur.AppendTo(playlists_menu,MF_STRING, "壁纸模糊");
 	} else if(main_panel_state.isEqual(2)){
-		bio_menu.AppendTo(skin_settings_menu,MF_STRING, "Panel layout");
+		bio_menu.AppendTo(skin_settings_menu,MF_STRING, "面板布局");
 
-		nowplaying.AppendTo(bio_menu,MF_STRING, "Right playlist");
+		nowplaying.AppendTo(bio_menu,MF_STRING, "右侧播放列表");
 
 		bio_menu.AppendMenuSeparator();
-		bio_menu.AppendMenuItem(MF_STRING, 4002, "Dark theme");
+		bio_menu.AppendMenuItem(MF_STRING, 4002, "深色主题");
 		bio_menu.CheckMenuItem(4002, properties.bio_dark_theme);
-		wallpaper_visibility.AppendTo(bio_menu,MF_STRING, "Wallpapers visibility");
-		wallpaper_blur.AppendTo(bio_menu,MF_STRING, "Wallpapers blur");
+		wallpaper_visibility.AppendTo(bio_menu,MF_STRING, "壁纸显示");
+		wallpaper_blur.AppendTo(bio_menu,MF_STRING, "壁纸模糊");
 	} else if(main_panel_state.isEqual(4)){
-		lyrics_menu.AppendTo(skin_settings_menu,MF_STRING, "Panel layout");
-		nowplaying.AppendTo(lyrics_menu,MF_STRING, "Right playlist");
+		lyrics_menu.AppendTo(skin_settings_menu,MF_STRING, "面板布局");
+		nowplaying.AppendTo(lyrics_menu,MF_STRING, "右侧播放列表");
 		lyrics_menu.AppendMenuSeparator();
-		lyrics_menu.AppendMenuItem(MF_STRING, 4004, "Dark theme");
+		lyrics_menu.AppendMenuItem(MF_STRING, 4004, "深色主题");
 		lyrics_menu.CheckMenuItem(4004, properties.lyrics_dark_theme);
 	} else if(main_panel_state.isEqual(3)){
-		visu_menu.AppendTo(skin_settings_menu,MF_STRING, "Panel layout");
-		nowplaying.AppendTo(visu_menu,MF_STRING, "Right playlist");
+		visu_menu.AppendTo(skin_settings_menu,MF_STRING, "面板布局");
+		nowplaying.AppendTo(visu_menu,MF_STRING, "右侧播放列表");
 		visu_menu.AppendMenuSeparator();
-		visu_menu.AppendMenuItem(MF_STRING, 4003, "Dark theme");
+		visu_menu.AppendMenuItem(MF_STRING, 4003, "深色主题");
 		visu_menu.CheckMenuItem(4003, properties.visualization_dark_theme);
 	}
 
-	appearance_menu.AppendTo(skin_settings_menu, MF_STRING, "Global layout");
+	appearance_menu.AppendTo(skin_settings_menu, MF_STRING, "全局布局");
 	nowplayinglobal = window.CreatePopupMenu();
-	nowplayinglobal.AppendMenuItem(MF_STRING, 4072, "Hide");
-	nowplayinglobal.AppendMenuItem(MF_STRING, 4073, "Show");
+	nowplayinglobal.AppendMenuItem(MF_STRING, 4072, "隐藏");
+	nowplayinglobal.AppendMenuItem(MF_STRING, 4073, "显示");
 	nowplayinglobal.AppendMenuSeparator();
-	nowplayinglobal.AppendMenuItem(MF_STRING, 4030, "Increase width");
-	nowplayinglobal.AppendMenuItem(MF_STRING, 4031, "Decrease width");
-	nowplayinglobal.AppendMenuItem(MF_STRING, 4033, "Custom width...");
-	nowplayinglobal.AppendMenuItem(MF_STRING, 4032, "Reset");
-	nowplayinglobal.AppendTo(appearance_menu,MF_STRING, "Right playlist");
-	appearance_menu.AppendMenuItem(MF_STRING, 4046, "Enable resizable borders");
+	nowplayinglobal.AppendMenuItem(MF_STRING, 4030, "增大宽度");
+	nowplayinglobal.AppendMenuItem(MF_STRING, 4031, "减小宽度");
+	nowplayinglobal.AppendMenuItem(MF_STRING, 4033, "自定义宽度...");
+	nowplayinglobal.AppendMenuItem(MF_STRING, 4032, "重置");
+	nowplayinglobal.AppendTo(appearance_menu,MF_STRING, "右侧播放列表");
+	appearance_menu.AppendMenuItem(MF_STRING, 4046, "启用边框调整");
 	appearance_menu.CheckMenuItem(4046, globalProperties.enableResizableBorders);
 
 	wallpaper_visibility_global = window.CreatePopupMenu();
-	wallpaper_visibility_global.AppendMenuItem(MF_STRING, 40051, "Enable");
-	wallpaper_visibility_global.AppendMenuItem(MF_STRING, 40061, "Disable");
+	wallpaper_visibility_global.AppendMenuItem(MF_STRING, 40051, "启用");
+	wallpaper_visibility_global.AppendMenuItem(MF_STRING, 40061, "禁用");
 	wallpaper_blur_global = window.CreatePopupMenu();
-	wallpaper_blur_global.AppendMenuItem(MF_STRING, 40071, "Enable");
-	wallpaper_blur_global.AppendMenuItem(MF_STRING, 40081, "Disable");
+	wallpaper_blur_global.AppendMenuItem(MF_STRING, 40071, "启用");
+	wallpaper_blur_global.AppendMenuItem(MF_STRING, 40081, "禁用");
 	appearance_menu.AppendMenuSeparator();
-	wallpaper_visibility_global.AppendTo(appearance_menu,MF_STRING, "Wallpapers visibility");
-	wallpaper_blur_global.AppendTo(appearance_menu,MF_STRING, "Wallpapers blur");
+	wallpaper_visibility_global.AppendTo(appearance_menu,MF_STRING, "壁纸显示");
+	wallpaper_blur_global.AppendTo(appearance_menu,MF_STRING, "壁纸模糊");
 
 	font_size = window.CreatePopupMenu();
-	font_size.AppendTo(skin_settings_menu,MF_STRING, "Font size");
-	font_size.AppendMenuItem(MF_STRING, 4012, "Increase");
-	font_size.AppendMenuItem(MF_STRING, 4013, "Decrease");
-	font_size.AppendMenuItem(MF_STRING, 4014, "Reset");
+	font_size.AppendTo(skin_settings_menu,MF_STRING, "字体大小");
+	font_size.AppendMenuItem(MF_STRING, 4012, "增大");
+	font_size.AppendMenuItem(MF_STRING, 4013, "减小");
+	font_size.AppendMenuItem(MF_STRING, 4014, "重置");
 	font_size.AppendMenuSeparator();
-	font_size.AppendMenuItem(MF_DISABLED, 0, "Tip: Hold CTRL and use your");
-	font_size.AppendMenuItem(MF_DISABLED, 0, "mouse wheel over (almost) any panel!");
+	font_size.AppendMenuItem(MF_DISABLED, 0, "提示：按住 CTRL 在几乎所有");
+	font_size.AppendMenuItem(MF_DISABLED, 0, "面板任意位置滚动鼠标滚轮！");
 	var scalingMenu = window.CreatePopupMenu();
-	['Automatic (DPI)', '100%', '125%', '133%', '150%', '166%', '175%', '200%'].forEach(function (label, mode) {
+	['自动 (DPI)', '100%', '125%', '133%', '150%', '166%', '175%', '200%'].forEach(function (label, mode) {
 		scalingMenu.AppendMenuItem(MF_STRING, 4900 + mode, label);
 	});
 	scalingMenu.CheckMenuRadioItem(4900, 4907, 4900 + EoleScaling.getMode());
-	scalingMenu.AppendTo(skin_settings_menu, MF_STRING, 'Interface scaling');
+	scalingMenu.AppendTo(skin_settings_menu, MF_STRING, '界面缩放');
 
 	colors_menu = window.CreatePopupMenu();
-	colors_menu.AppendTo(skin_settings_menu,MF_STRING, "Colors");
+	colors_menu.AppendTo(skin_settings_menu,MF_STRING, "颜色");
 	main_panel = window.CreatePopupMenu();
-	main_panel.AppendTo(colors_menu,MF_STRING, "Main panel");
-	main_panel.AppendMenuItem(MF_STRING, 5001, "Pure white");
-	main_panel.AppendMenuItem(MF_STRING, 5002, "White and album art");
-	main_panel.AppendMenuItem(MF_STRING, 5003, "White and grey and album art");
+	main_panel.AppendTo(colors_menu,MF_STRING, "主面板");
+	main_panel.AppendMenuItem(MF_STRING, 5001, "纯白色");
+	main_panel.AppendMenuItem(MF_STRING, 5002, "白色与专辑封面");
+	main_panel.AppendMenuItem(MF_STRING, 5003, "白色、灰色与专辑封面");
 	main_panel.AppendMenuSeparator();
-	main_panel.AppendMenuItem(MF_STRING, 5011, "Pure Dark");
-	main_panel.AppendMenuItem(MF_STRING, 5012, "Dark and album art");
-	main_panel.AppendMenuItem(MF_STRING, 5013, "Dark and coal and album art");
+	main_panel.AppendMenuItem(MF_STRING, 5011, "纯黑色");
+	main_panel.AppendMenuItem(MF_STRING, 5012, "黑色与专辑封面");
+	main_panel.AppendMenuItem(MF_STRING, 5013, "黑色、炭黑与专辑封面");
 	if(layout_state.isEqual(0)) var checked_item = (properties.darklayout?10:0);
 	else var checked_item = (properties.library_dark_theme?10:0);
 	main_panel.CheckMenuItem(5001+globalProperties.colorsMainPanel+checked_item, true);
 
 	mini_player = window.CreatePopupMenu();
-	mini_player.AppendTo(colors_menu,MF_STRING, "Mini player");
-	mini_player.AppendMenuItem(MF_STRING, 5201, "Pure white");
-	mini_player.AppendMenuItem(MF_STRING, 5202, "White and album art");
+	mini_player.AppendTo(colors_menu,MF_STRING, "Mini 播放器");
+	mini_player.AppendMenuItem(MF_STRING, 5201, "纯白色");
+	mini_player.AppendMenuItem(MF_STRING, 5202, "白色与专辑封面");
 	mini_player.AppendMenuSeparator();
-	mini_player.AppendMenuItem(MF_STRING, 5203, "Pure Dark");
-	mini_player.AppendMenuItem(MF_STRING, 5204, "Dark and album art");
+	mini_player.AppendMenuItem(MF_STRING, 5203, "纯黑色");
+	mini_player.AppendMenuItem(MF_STRING, 5204, "黑色与专辑封面");
 	mini_player.CheckMenuItem(5201+globalProperties.colorsMiniPlayer+(properties.minimode_dark_theme?2:0), true);
 
 	control_bar = window.CreatePopupMenu();
-	control_bar.AppendTo(colors_menu,MF_STRING, "Control bar");
-	control_bar.AppendMenuItem(MF_STRING, 5101, "Pure white");
-	control_bar.AppendMenuItem(MF_STRING, 5102, "White and album art");
+	control_bar.AppendTo(colors_menu,MF_STRING, "控制栏");
+	control_bar.AppendMenuItem(MF_STRING, 5101, "纯白色");
+	control_bar.AppendMenuItem(MF_STRING, 5102, "白色与专辑封面");
 	control_bar.AppendMenuSeparator();
-	control_bar.AppendMenuItem(MF_STRING, 5103, "Pure Dark");
-	control_bar.AppendMenuItem(MF_STRING, 5104, "Dark and album art");
+	control_bar.AppendMenuItem(MF_STRING, 5103, "纯黑色");
+	control_bar.AppendMenuItem(MF_STRING, 5104, "黑色与专辑封面");
 	control_bar.AppendMenuSeparator();
-	control_bar.AppendMenuItem(MF_STRING, 5105, "Adapt colors to Main panel");
+	control_bar.AppendMenuItem(MF_STRING, 5105, "适应主面板颜色");
 	control_bar.CheckMenuItem(5101+globalProperties.colorsControls, true);
 
-	colors_menu.AppendMenuItem(MF_STRING, 5301, "Follow CUI dark/light mode");
+	colors_menu.AppendMenuItem(MF_STRING, 5301, "深浅色跟随 CUI 设置");
 	colors_menu.CheckMenuItem(5301, properties.darklayout_follow_cui);
 
 	/*appearance_menu.AppendMenuItem(MF_STRING, 4025, "Enable disk cover cache");
@@ -2089,36 +2089,36 @@ function draw_main_menu(x,y){
 	mem_solicitation.AppendMenuItem(MF_STRING, 4026, "Reset images cache");
 	mem_solicitation.AppendTo(skin_settings_menu, MF_STRING, "Covers && Memory usage");*/
 
-	skin_settings_menu.AppendMenuItem(MF_STRING, 4029, "Covers && Memory usage");
-	skin_settings_menu.AppendMenuItem(MF_STRING, 4026, "Reset images cache");
+	skin_settings_menu.AppendMenuItem(MF_STRING, 4029, "封面和内存使用率");
+	skin_settings_menu.AppendMenuItem(MF_STRING, 4026, "重置图像缓存");
 	skin_settings_menu.AppendMenuSeparator();
 
 	var ratingMenu = window.CreatePopupMenu();
-	ratingMenu.AppendMenuItem(MF_STRING, 4047, "Save to/Load from file tags");
-	ratingMenu.AppendMenuItem(MF_STRING, 4048, "Save to/Load from playback statistics database");
+	ratingMenu.AppendMenuItem(MF_STRING, 4047, "保存到/加载文件标签");
+	ratingMenu.AppendMenuItem(MF_STRING, 4048, "保存到/加载播放统计数据库");
 		checked_item=0;
 		if (globalProperties.use_ratings_file_tags)
 			checked_item = 4047;
 		else
 			checked_item = 4048;
 	ratingMenu.CheckMenuRadioItem(4047, 4048, checked_item);
-	ratingMenu.AppendTo(skin_settings_menu, MF_STRING, "Ratings");
+	ratingMenu.AppendTo(skin_settings_menu, MF_STRING, "评级");
 
 	var playCountMenu = window.CreatePopupMenu();
-	playCountMenu.AppendMenuItem(MF_STRING, 4049, "Playback Statistics");
-	playCountMenu.AppendMenuItem(foo_enhanced_playcount ? MF_STRING : MF_GRAYED, 4050, "Last.fm (Enhanced Playback Statistics)");
+	playCountMenu.AppendMenuItem(MF_STRING, 4049, "播放统计");
+	playCountMenu.AppendMenuItem(foo_enhanced_playcount ? MF_STRING : MF_GRAYED, 4050, "Last.fm（增强播放统计）");
 	playCountMenu.CheckMenuRadioItem(4049, 4050, (globalProperties.use_lastfm_play_count && foo_enhanced_playcount) ? 4050 : 4049);
-	playCountMenu.AppendTo(skin_settings_menu, MF_STRING, "Play counts");
+	playCountMenu.AppendTo(skin_settings_menu, MF_STRING, "播放统计");
 
 	var schedulerMenu = window.CreatePopupMenu();
-	schedulerMenu.AppendMenuItem(MF_STRING, 3018, "Do nothing");
+	schedulerMenu.AppendMenuItem(MF_STRING, 3018, "无操作");
 	schedulerMenu.AppendMenuSeparator();
-	schedulerMenu.AppendMenuItem(MF_STRING, 3019, "Stop after current");
-	schedulerMenu.AppendMenuItem(MF_STRING, 3020, "Hibernate after current");
-	schedulerMenu.AppendMenuItem(MF_STRING, 3021, "Shutdown after current");
+	schedulerMenu.AppendMenuItem(MF_STRING, 3019, "当前音轨结束后停止");
+	schedulerMenu.AppendMenuItem(MF_STRING, 3020, "当前音轨结束后休眠");
+	schedulerMenu.AppendMenuItem(MF_STRING, 3021, "当前音轨结束后关机");
 	schedulerMenu.AppendMenuSeparator();
-	schedulerMenu.AppendMenuItem(MF_STRING, 3022, "Hibernate after playlist");
-	schedulerMenu.AppendMenuItem(MF_STRING, 3023, "Shutdown after playlist");
+	schedulerMenu.AppendMenuItem(MF_STRING, 3022, "播放列表结束后休眠");
+	schedulerMenu.AppendMenuItem(MF_STRING, 3023, "播放列表结束后关机");
 		checked_item=0;
 		switch (true) {
 			case (scheduler.hibernate_after_current):
@@ -2141,21 +2141,21 @@ function draw_main_menu(x,y){
 				break;
 		}
 	schedulerMenu.CheckMenuRadioItem(3018, 3023, checked_item);
-	schedulerMenu.AppendTo(skin_settings_menu, MF_STRING, "Scheduler");
+	schedulerMenu.AppendTo(skin_settings_menu, MF_STRING, "计划任务");
 
 	if(layout_state.isEqual(0)) {
-		skin_settings_menu.AppendMenuItem(MF_STRING, 4010, "Compact player");
+		skin_settings_menu.AppendMenuItem(MF_STRING, 4010, "Mini 播放器");
 		if(g_uihacks.getFullscreenState())
-			skin_settings_menu.AppendMenuItem(MF_STRING, 4009, "Quit Fullscreen");
+			skin_settings_menu.AppendMenuItem(MF_STRING, 4009, "退出全屏");
 		else
-			skin_settings_menu.AppendMenuItem(MF_STRING, 4009, "Fullscreen");
+			skin_settings_menu.AppendMenuItem(MF_STRING, 4009, "全屏");
 	} else {
-		skin_settings_menu.AppendMenuItem(MF_STRING, 4011, "Main player");
+		skin_settings_menu.AppendMenuItem(MF_STRING, 4011, "主播放器");
 	}
 	skin_settings_menu.AppendMenuSeparator();
 	skin_settings_menu.AppendMenuItem(MF_GRAYED, 0, "Eole v"+globalProperties.theme_version);
 
-	skin_settings_menu.AppendTo(basemenu, MF_STRING, "Skin settings");
+	skin_settings_menu.AppendTo(basemenu, MF_STRING, "皮肤设置");
 
     menuman1.Init("file");
     menuman2.Init("edit");
@@ -2350,7 +2350,7 @@ function draw_main_menu(x,y){
 		delete_full_cache();
 		break;
 	case (idx == 4029):
-		chooseMemorySettings(" ", "<div class='titleBig'>Covers  &  Memory usage</div><div class='separator'></div><br/>In order to adapt the memory usage to the speed of your computer and size of your music library, please choose one of the covers & memory settings below.\n\nYou can decrease it later if you experience performances issues or out of memory errors. On the contrary, if everything is working fine, then you can increase it.",'<br/>Note: Eole uses a cover cache. The cover cache is built little by little: when a cover is displayed, if it isn\'t stored yet in the cache, it will be added to it, so on first display of any cover, it will be a little bit slow, but it will get a lot faster on the second display.<br/><br/>This cache is based on the %album artist% & %album% tags.<br/><br/>After updating a existing cover, you must manually refresh it in foobar, do a right click over the cover which need to be refreshed, and you will have a menu item for that.<br/><br/>','MemoryDialog','You can also reduce the width of the covers stocked in memory, below. Lower is this number, lower is the memory footprint of this skin. Note: the covers may look blurred if you decrease it too much. <u>Warning: changing this value will reset the cover cache.</u>');
+		chooseMemorySettings(" ", "<div class='titleBig'>封面和内存使用率</div><div class='separator'></div><br/>为了根据您计算机的速度和媒体库的大小来调整内存使用情况，请在下方选择一个封面与内存设置。\n\n如果之后遇到性能问题或内存不足错误，可以降低设置。相反，如果一切运行正常，则可以调高设置。",'<br/>注意：Eole 使用封面缓存。封面缓存是一点一点建立起来的：显示封面时，如果缓存中尚未存储该封面，就会将其添加到缓存，因此首次显示任意封面时会稍慢，但第二次显示时会快得多。<br/><br/>此缓存基于 %album artist% 和 %album% 标签。<br/><br/>更新现有封面后，必须在 foobar 中手动刷新：右键单击需要刷新的封面，会出现相应菜单项。<br/><br/>','MemoryDialog','您还可以在下方减小内存中保存的封面宽度。此数值越低，此皮肤的内存占用就越低。注意：如果降得太低，封面可能会显得模糊。<u>警告：更改此值将重置封面缓存。</u>');
 		break;
 	case (idx == 4027):
 		toggleNowPlayingState();
@@ -2370,7 +2370,7 @@ function draw_main_menu(x,y){
 		rightplaylist_width.setDefault();
 		break;
 	case (idx == 4033):
-		rightplaylist_width.userInputValue("Enter the desired width in pixel.\nDefault width is 270px.\nMinimum width: 100px. Maximum width: 900px", "Custom playlist width");
+		rightplaylist_width.userInputValue("请输入所需的宽度（像素）。\n默认宽度为 270px。\n最小宽度：100px。最大宽度：900px", "自定义播放列表宽度");
 		break;
 	case (idx == 4034):
 		libraryfilter_width.increment(10);
@@ -2382,7 +2382,7 @@ function draw_main_menu(x,y){
 		libraryfilter_width.setDefault();
 		break;
 	case (idx == 4037):
-		libraryfilter_width.userInputValue("Enter the desired width in pixel.\nDefault width is 210px.\nMinimum width: 100px. Maximum width: 900px", "Custom left menu width");
+		libraryfilter_width.userInputValue("输入所需的宽度（像素）。\n默认宽度为 210px。\n最小宽度：100px。最大宽度：900px", "自定义左侧菜单宽度");
 		break;
 	case (idx == 4038):
 		playlistpanel_width.increment(10);
@@ -2394,7 +2394,7 @@ function draw_main_menu(x,y){
 		playlistpanel_width.setDefault();
 		break;
 	case (idx == 4041):
-		playlistpanel_width.userInputValue("Enter the desired width in pixel.\nDefault width is 180px.\nMinimum width: 100px. Maximum width: 900px", "Custom left menu width");
+		playlistpanel_width.userInputValue("请输入所需的宽度（像素）。\n默认宽度为 180px。\n最小宽度：100px。最大宽度：900px", "自定义左侧菜单宽度");
 		break;
 	case (idx == 4042):
 		setMemoryUsageGlobally(0);
@@ -2778,11 +2778,11 @@ oSearch = function() {
 		var gb;
         var button_size = titlePx(18);
 		this.images.search_icon = gdi.LoadSVG(theme_img_path + "\\icons\\"+colors.icons_folder+"\\search_icon.svg",EoleScaling.scale(24));			
-		this.search_bt = new button(this.images.search_icon, this.images.search_icon, this.images.search_icon,"search_bt","Search whole library");
+		this.search_bt = new button(this.images.search_icon, this.images.search_icon, this.images.search_icon,"search_bt","搜索全部媒体库");
 
 		this.images.search_history_icon = gdi.LoadSVG(theme_img_path  + "\\icons\\"+colors.icons_folder+"\\arrow_down.svg",EoleScaling.scale(12));
 		this.images.search_history_hover_icon = gdi.LoadSVG(theme_img_path  + "\\icons\\"+colors.icons_folder+"\\arrow_down_hover.svg",EoleScaling.scale(12));
-		this.search_history_bt = new button(this.images.search_history_icon, this.images.search_history_hover_icon, this.images.search_history_hover_icon,"search_history_bt","Search history");
+		this.search_history_bt = new button(this.images.search_history_icon, this.images.search_history_hover_icon, this.images.search_history_hover_icon,"search_history_bt","搜索历史");
 
         this.images.resetIcon_off = gdi.CreateImage(button_size, button_size);
         gb = this.images.resetIcon_off.GetGraphics();
@@ -2811,7 +2811,7 @@ oSearch = function() {
             gb.SetSmoothingMode(0);
         this.images.resetIcon_dn.ReleaseGraphics(gb);
 
-        this.reset_bt = new button(this.images.resetIcon_off, this.images.resetIcon_ov, this.images.resetIcon_dn,"reset_bt","Reset search");
+        this.reset_bt = new button(this.images.resetIcon_off, this.images.resetIcon_ov, this.images.resetIcon_dn,"reset_bt","重置搜索");
 	};
 	this.getImages();
     this.reset_colors = function() {
@@ -3050,7 +3050,7 @@ oSearch = function() {
 		}
 	};
 	this.on_init = function() {
-		this.inputbox = new oInputbox(this.w, this.h, "", "Search...", colors.search_txt , 0, 0, colors.selected_bg, g_launchSearch, "g_searchbox", undefined, "titleFonts.min1");
+		this.inputbox = new oInputbox(this.w, this.h, "", "搜索...", colors.search_txt , 0, 0, colors.selected_bg, g_launchSearch, "g_searchbox", undefined, "titleFonts.min1");
         this.inputbox.autovalidation = properties.autosearch;
 		this.adapt_look_to_layout();
     };
@@ -3147,19 +3147,19 @@ function draw_searchHistory_menu(x, y) {
 	if (typeof x == "undefined") x=ww;
 	if (typeof y == "undefined") y=30;
 
-    basemenu.AppendMenuItem(MF_GRAYED, 0, "Search history :");
+    basemenu.AppendMenuItem(MF_GRAYED, 0, "搜索历史：");
 	basemenu.AppendMenuSeparator();
 
 	for (var i = g_searchHistory.historyList.length-1; i >=0; i--) {
 		basemenu.AppendMenuItem(MF_STRING, i+1, g_searchHistory.historyList[i][0].replace("&","&&"));
 	}
 	if(g_searchHistory.historyList.length==0) {
-		basemenu.AppendMenuItem(MF_GRAYED, 0, "The search history is empty");
+		basemenu.AppendMenuItem(MF_GRAYED, 0, "搜索历史为空");
 	} else {
 		basemenu.AppendMenuSeparator();
-		basemenu.AppendMenuItem(MF_STRING, properties.searchHistory_max_items+10, "Clear history");
+		basemenu.AppendMenuItem(MF_STRING, properties.searchHistory_max_items+10, "清除历史记录");
 	}
-	basemenu.AppendMenuItem(MF_STRING, 1000, "Search as you type");
+	basemenu.AppendMenuItem(MF_STRING, 1000, "输入的同时搜索");
 	basemenu.CheckMenuItem(1000, properties.autosearch);
 	
     idx = 0;
@@ -3239,10 +3239,10 @@ function on_init(){
 	if(settings_file_not_found){
 		var welcome_msg_timer = setTimeout(function(){
 			chooseMemorySettings(" ",
-			"<div class='titleBig'>Looks like you just installed this theme?</div><div class='separator'></div><br/>Please read this popup fully, especially the text at the bottom, in order to understand how Eole image cache works.\n\nThe settings below influence the performances, the resolution of covers, and the memory footprint of this skin.\n\nYou can decrease it later by going to Foobar > Skin settings > Cover & memory usage\nif you experience performances issues or out of memory errors. On the contrary, if everything is working fine, then you can increase it. If you don't understand all this, keep the default settings.",
-			'<br/>Useful tip: most panels have a settings menu available with a right-click.<br/><br/>Note: Eole uses a cover cache. The cover cache is built little by little: when a cover is displayed, if it isn\'t stored yet in the cache, it will be added to it, so on first display of any cover, it will be a little bit slow, but it will get a lot faster on the second display.<br/>This cache is based on the %album artist% & %album% tags.<br/><strong>If you update a existing cover, you need to trigger a cache refresh. Do a right click over the cover which need to be refreshed, and you will have a menu item for that.</strong><br/><br/><br/><br/>',
+			"<div class='titleBig'>看起来您刚刚安装了此主题？</div><div class='separator'></div><br/>请完整阅读此弹窗，尤其是底部文字，以了解 Eole 图像缓存的工作方式。\n\n下方设置会影响性能、封面分辨率以及此皮肤的内存占用。\n\n如果之后遇到性能问题或内存不足错误，可以前往 Foobar > 皮肤设置 > 封面和内存使用率\n将其调低。相反，如果一切运行正常，则可以调高。如果您不完全理解这些内容，请保留默认设置。",
+			'<br/>实用提示：大多数面板都可右键单击打开设置菜单。<br/><br/>注意：Eole 使用封面缓存。封面缓存是一点一点建立起来的：显示封面时，如果缓存中尚未存储该封面，就会将其添加到缓存，因此首次显示任意封面时会稍慢，但第二次显示时会快得多。<br/>此缓存基于 %album artist% 和 %album% 标签。<br/><strong>如果更新现有封面，需要触发缓存刷新：右键单击需要刷新的封面，会出现相应菜单项。</strong><br/><br/><br/><br/>',
 			'MemoryDialog',
-			'You can reduce the width of the covers stocked in memory, below. Lower is this number, lower is the memory footprint of this skin. Note: the covers will looks blurred if you decrease it too much.');
+			'您可以在下方减小内存中保存的封面宽度。此数值越低，此皮肤的内存占用就越低。注意：如果降得太低，封面会显得模糊。');
 			theme_version.setValue(globalProperties.theme_version);
 			clearTimeout(welcome_msg_timer);
 			welcome_msg_timer=false;
@@ -3250,7 +3250,7 @@ function on_init(){
 		RefreshLayout();
 	} else if(versionCompare(theme_version.getValue(),globalProperties.lastest_breaking_version)<0) {
 		var welcome_msg_timer = setTimeout(function(){
-			NoticeBox(" ","<div class='titleBig'>Import fcl file, Eole v"+(globalProperties.lastest_breaking_version)+" and after</div><div class='separator'></div><br/>Looks like your column UI configuration file is out of date, you need to import the new configuration file. You may loose some of the customizations you did to this theme, but you'll be able to set them back quickly.<br/><br/>On the preferences page (Foobar > File > Preferences), go to<br/>Display > column UI > Main tab > Import configuration...<br/><br/>And then import this file: [YOUR_FOOBAR_DIRECTORY]/themes/eole/columnsUI_eole.fcl", "Got it, open the preferences","Not now",'fb.RunMainMenuCommand("File/Preferences")');
+			NoticeBox(" ","<div class='titleBig'>导入 fcl 文件，Eole v"+(globalProperties.lastest_breaking_version)+" 及更高版本</div><div class='separator'></div><br/>看起来您的分栏用户界面配置文件已过时，需要导入新的配置文件。您可能会丢失对此主题所做的一些自定义，但之后可以快速恢复。<br/><br/>在参数选项页面（Foobar > 文件 > 参数选项）中，前往<br/>显示 > 分栏用户界面 > 主选项卡 > 导入配置...<br/><br/>然后导入此文件：[YOUR_FOOBAR_DIRECTORY]/themes/eole/columnsUI_eole.fcl", "知道了，打开参数选项","以后再说",'fb.RunMainMenuCommand("文件/参数选项")');
 			clearTimeout(welcome_msg_timer);
 			welcome_msg_timer=false;
 		}, 200);

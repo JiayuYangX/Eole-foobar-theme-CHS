@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html>
     <head>
         <meta http-equiv="x-ua-compatible" content="IE=8"/>
@@ -37,7 +37,6 @@
 			.button_ok_and_reset_cache, .button_ok_and_reset_cache:hover { position: absolute; left: 15px; bottom: 8px; width: auto; padding-left:10px; padding-right:10px; } 
 			.titleBig {
 				font-size:130%;
-				font-style: italic;
 				text-align:center;
 				padding-bottom:0px;
 			}
@@ -50,8 +49,8 @@
         <div id="input_container">			
 		</div>			
         <div id="bottom_msg" class="container"></div>		
-		<button id="btn_cancel" class="button_cancel">Cancel</button>		
-        <button class="button_ok" id="btn_ok">Validate</button>		
+		<button id="btn_cancel" class="button_cancel">取消</button>		
+        <button class="button_ok" id="btn_ok">确定</button>		
         <script>   
             // helpers
             function close_window() {
@@ -72,8 +71,7 @@
 				
 				window.div_text.insertAdjacentHTML('beforeend',parsed_args[1]);
 				
-                var labelInnerHtml = window.btn_cancel.innerHTML;
-                window.btn_cancel.innerHTML = labelInnerHtml.replace(/Cancel/g, parsed_args[2]);
+                window.btn_cancel.innerHTML = parsed_args[2];
                 callback_fn = parsed_args[3];
 				
 				var input_labels = parsed_args[5];

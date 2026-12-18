@@ -1,4 +1,4 @@
-var colors = {};
+﻿var colors = {};
 var properties = {
 	panelName: 'WSHcoverpanel',
     enableDiskCache: window.GetProperty("COVER Disk Cache", true),
@@ -195,19 +195,19 @@ function startAnimation(){
 function setTooltipDoubleClicText(){
 	switch(true){
 		case (properties.dble_click_action==0):
-			tooltipDoubleClicText = "pause playback";
+			tooltipDoubleClicText = "暂停播放";
 		break;
 		case (properties.dble_click_action==1):
-			tooltipDoubleClicText = "show on all panels";
+			tooltipDoubleClicText = "在所有面板上显示";
 		break;
 		case (properties.dble_click_action==2):
-			tooltipDoubleClicText = "open cover in its full/original size";
+			tooltipDoubleClicText = "打开完整/原始尺寸的封面";
 		break;
 		case (properties.dble_click_action==3):
-			tooltipDoubleClicText = "open containing folder";
+			tooltipDoubleClicText = "打开所在文件夹";
 		break;
 		case (properties.dble_click_action==4):
-			tooltipDoubleClicText = "activate/quit mini player";
+			tooltipDoubleClicText = "激活/退出 Mini 播放器";
 		break;
 	}
 }
@@ -431,7 +431,7 @@ function on_mouse_lbtn_dblclk(x, y) {
 				if(!g_cover.isFiller()) openCoverFullscreen(fb.GetNowPlaying());
 			break;
 			case (properties.dble_click_action==3):
-				fb.RunContextCommandWithMetadb("Open containing folder", fb.GetNowPlaying(), 8);
+				fb.RunContextCommandWithMetadb("打开所在文件夹", fb.GetNowPlaying(), 8);
 			break;
 			case (properties.dble_click_action==4):
 				window.NotifyOthers('toggleLayoutMode',true);
@@ -445,11 +445,11 @@ function on_mouse_move(x, y, m) {
 	g_cursor.onMouse("move", x, y, m);
 	g_cover.onMouse("move", x, y, m);
     if(!fb.IsPlaying) {
-        tooltip_text = "Play randomly"
+        tooltip_text = "随机播放"
     } else if(!fb.IsPaused) {
-        tooltip_text = "Show now playing\nDouble-click : "+tooltipDoubleClicText;
+        tooltip_text = "显示当前播放\n双击："+tooltipDoubleClicText;
     } else {
-		tooltip_text = "Resume playback"
+		tooltip_text = "恢复播放"
 	}
 	g_tooltip.ActivateDelay(tooltip_text, x+coverPx(10), y+coverPx(20), globalProperties.tooltip_delay, 1200, false, 'track_title');
 }
@@ -485,8 +485,8 @@ function on_drag_over(action, x, y, mask) {
     if(x == g_dragndrop_x && y == g_dragndrop_y) return true;
 
 	try{
-		if(fb.IsPlaying || fb.IsPaused) action.Text = "Play next";
-		else action.Text = "Play";
+		if(fb.IsPlaying || fb.IsPaused) action.Text = "下一首";
+		else action.Text = "播放";
 	} catch(e){}
 
     g_dragndrop_x = x;
@@ -984,32 +984,32 @@ function on_mouse_rbtn_up(x, y) {
 	const Context = fb.CreateContextMenuManager();
   let now_playing_track;
 
-	main_menu.AppendMenuItem(MF_STRING, 35, "Settings...");
+	main_menu.AppendMenuItem(MF_STRING, 35, "设置...");
 	main_menu.AppendMenuSeparator();
 
 	if(fb.IsPlaying){
 		now_playing_track = fb.GetNowPlaying();
-		main_menu.AppendMenuItem(MF_STRING, 1, "Open cover in its full/original size");
-		main_menu.AppendMenuItem(MF_STRING, 9, "Show now playing on all panels");
-		main_menu.AppendMenuItem(MF_STRING, 6, "Open containing folder");
-		main_menu.AppendMenuItem(MF_STRING, 8, "Refresh this image");
+		main_menu.AppendMenuItem(MF_STRING, 1, "打开完整/原始尺寸的封面");
+		main_menu.AppendMenuItem(MF_STRING, 9, "在所有面板上显示当前播放");
+		main_menu.AppendMenuItem(MF_STRING, 6, "打开所在文件夹");
+		main_menu.AppendMenuItem(MF_STRING, 8, "刷新此图像");
 
 		const quickSearchMenu = window.CreatePopupMenu();
-		quickSearchMenu.AppendMenuItem(MF_STRING, 34,"Same title");
-		quickSearchMenu.AppendMenuItem(MF_STRING, 30,"Same artist");
-		quickSearchMenu.AppendMenuItem(MF_STRING, 31,"Same album");
-		quickSearchMenu.AppendMenuItem(MF_STRING, 32,"Same genre");
-		quickSearchMenu.AppendMenuItem(MF_STRING, 33,"Same date");
-		quickSearchMenu.AppendTo(main_menu, MF_STRING, "Quick search for...");
+		quickSearchMenu.AppendMenuItem(MF_STRING, 34,"相同标题");
+		quickSearchMenu.AppendMenuItem(MF_STRING, 30,"相同艺术家");
+		quickSearchMenu.AppendMenuItem(MF_STRING, 31,"相同专辑");
+		quickSearchMenu.AppendMenuItem(MF_STRING, 32,"相同流派");
+		quickSearchMenu.AppendMenuItem(MF_STRING, 33,"相同日期");
+		quickSearchMenu.AppendTo(main_menu, MF_STRING, "快速搜索...");
 		main_menu.AppendMenuSeparator();
 	} else {
 		let checked_item_menu = 3;
-		main_menu.AppendMenuItem(MF_DISABLED, 0, "Play randomly :");
+		main_menu.AppendMenuItem(MF_DISABLED, 0, "随机播放：");
 		main_menu.AppendMenuSeparator();
-		main_menu.AppendMenuItem(MF_STRING, 3, "Tracks");
-		main_menu.AppendMenuItem(MF_STRING, 2, "Albums");
-		main_menu.AppendMenuItem(MF_STRING, 5, "Artist");
-    main_menu.AppendMenuItem(MF_STRING, 4, "Genre");
+		main_menu.AppendMenuItem(MF_STRING, 3, "音轨");
+		main_menu.AppendMenuItem(MF_STRING, 2, "专辑");
+		main_menu.AppendMenuItem(MF_STRING, 5, "艺术家");
+    main_menu.AppendMenuItem(MF_STRING, 4, "流派");
 
     properties.random_function === '200_tracks' && (checked_item_menu = 3);
     properties.random_function === '20_albums' && (checked_item_menu = 2);
@@ -1022,17 +1022,17 @@ function on_mouse_rbtn_up(x, y) {
 
 		let genrePopupMenu = window.CreatePopupMenu();
 		createGenrePopupMenu(false, -1, genrePopupMenu);
-		genrePopupMenu.AppendTo(main_menu, MF_STRING, "A specific genre");
+		genrePopupMenu.AppendTo(main_menu, MF_STRING, "指定流派");
 	}
 	
-	fb.IsPlaying && main_menu.AppendMenuItem(MF_STRING, 200, "Properties");
+	fb.IsPlaying && main_menu.AppendMenuItem(MF_STRING, 200, "属性");
 
 	if(utils.IsKeyPressed(VK_SHIFT)) {
 		main_menu.AppendMenuSeparator();
-		main_menu.AppendMenuItem(MF_STRING, 100, "Properties ");
-		main_menu.AppendMenuItem(MF_STRING, 101, "Configure...");
+		main_menu.AppendMenuItem(MF_STRING, 100, "属性 ");
+		main_menu.AppendMenuItem(MF_STRING, 101, "配置...");
 		main_menu.AppendMenuSeparator();
-		main_menu.AppendMenuItem(MF_STRING, 102, "Reload");
+		main_menu.AppendMenuItem(MF_STRING, 102, "重新加载");
 	}
 
 	let idx = main_menu.TrackPopupMenu(x, y, 0x0020);
@@ -1087,7 +1087,7 @@ function on_mouse_rbtn_up(x, y) {
         play_random(properties.random_function);
         break;
       case 6:
-        fb.RunContextCommandWithMetadb("Open containing folder", now_playing_track, 8);
+        fb.RunContextCommandWithMetadb("打开所在文件夹", now_playing_track, 8);
         break;
       case 8:
         g_cover.refresh(now_playing_track, true);
@@ -1130,7 +1130,7 @@ function on_mouse_rbtn_up(x, y) {
         draw_settings_menu(x,y);
         break;
       case 200:
-        fb.RunContextCommandWithMetadb("Properties", fb.GetNowPlaying());
+        fb.RunContextCommandWithMetadb("属性", fb.GetNowPlaying());
       break;
 	  case (idx >= 100 && idx < 800):
 		Context.ExecuteByID(idx - 100);
@@ -1150,25 +1150,25 @@ function draw_settings_menu(x,y) {
   var idx;
 
   var _dble_click_menu = window.CreatePopupMenu();
-  _dble_click_menu.AppendMenuItem(MF_STRING, 3, "Pause playback");
-  _dble_click_menu.AppendMenuItem(MF_STRING, 4, "Show now playing on all panels");
-  _dble_click_menu.AppendMenuItem(MF_STRING, 5, "Open cover in its full/original size");
-  _dble_click_menu.AppendMenuItem(MF_STRING, 6, "Open containing folder");
-  _dble_click_menu.AppendMenuItem(MF_STRING, 7, "Activate/quit mini player");
+  _dble_click_menu.AppendMenuItem(MF_STRING, 3, "暂停播放");
+  _dble_click_menu.AppendMenuItem(MF_STRING, 4, "在所有面板上显示当前播放");
+  _dble_click_menu.AppendMenuItem(MF_STRING, 5, "打开完整/原始尺寸的封面");
+  _dble_click_menu.AppendMenuItem(MF_STRING, 6, "打开所在文件夹");
+  _dble_click_menu.AppendMenuItem(MF_STRING, 7, "激活/退出 Mini 播放器");
   _dble_click_menu.CheckMenuRadioItem(3, 7, 3+properties.dble_click_action);
-  _dble_click_menu.AppendTo(_menu, MF_STRING, "Double click action");
+  _dble_click_menu.AppendTo(_menu, MF_STRING, "双击操作");
   _menu.AppendMenuSeparator();
 
   var _visu_menu = window.CreatePopupMenu();
-  _visu_menu.AppendMenuItem(MF_STRING, 8, "Always show");
+  _visu_menu.AppendMenuItem(MF_STRING, 8, "始终显示");
   _visu_menu.CheckMenuItem(8,properties.showVisualization==2);
-  _visu_menu.AppendMenuItem(MF_STRING, 10, "Never");
+  _visu_menu.AppendMenuItem(MF_STRING, 10, "从不");
   _visu_menu.CheckMenuItem(10,properties.showVisualization==0);
   
-  _menu.AppendMenuItem(MF_STRING, 8, "Animation on playback");
+  _menu.AppendMenuItem(MF_STRING, 8, "播放时显示动画");
   _menu.CheckMenuItem(8,properties.showVisualization==2);
 
-  _menu.AppendMenuItem(MF_STRING, 2, "Show now playing artwork");
+  _menu.AppendMenuItem(MF_STRING, 2, "显示当前播放封面");
   _menu.CheckMenuItem(2, (layout_state.isEqual(0)?coverpanel_state_big.isActive():coverpanel_state_mini.isActive()));
 
   idx = _menu.TrackPopupMenu(x,y,0x0020);

@@ -1,5 +1,6 @@
-// Local CUI typography; shared fonts and tooltip keep their original sizes.
+﻿// Local CUI typography; shared fonts and tooltip keep their original sizes.
 var treeFonts = {}, treeFontSize = 12, treeTextDirty = true;
+var treeEmptyText = {};
 function updateTreeFonts() {
     get_font();
     var dpi = Number(window.DPI), ratio = 1, source = null;
@@ -13,6 +14,7 @@ function updateTreeFonts() {
     });
     treeFontSize = Math.max(1, g_fsize * ratio);
     treeTextDirty = true;
+    treeEmptyText = {};
 }
 function measureTreeItems() {
     var image = gdi.CreateImage(1, 1), gr = image.GetGraphics();
@@ -172,25 +174,25 @@ oTagSwitcherBar = function() {
 		);
 		this.items_width = new Array(0, 0, 0, 0);
 		this.items_x = new Array(0, 0, 0, 0);
-		this.items_txt = new Array("Library Tree","Albums", "Artists", "Genres");
-		this.items_tooltips = new Array("Library tree","Album filter", "Artist filter", "Genre filter");
+		this.items_txt = new Array("媒体库树","专辑", "艺术家", "流派");
+		this.items_tooltips = new Array("媒体库树","专辑过滤", "艺术家过滤", "流派过滤");
 		properties.album_label = this.items_txt[1];
 		properties.artist_label = this.items_txt[2];
 		properties.genre_label = this.items_txt[3];		
 		if(properties.album_customGroup_label != this.items_txt[1] && properties.album_customGroup_label!=""){
 			properties.album_label = properties.album_customGroup_label;			
 			this.items_txt[1] = properties.album_customGroup_label;
-			this.items_tooltips[1] = properties.album_customGroup_label+" filter";
+			this.items_tooltips[1] = properties.album_customGroup_label+" 过滤";
 		}
 		if(properties.artist_customGroup_label != this.items_txt[2] && properties.artist_customGroup_label!=""){
 			properties.artist_label = properties.artist_customGroup_label;			
 			this.items_txt[2] = properties.artist_customGroup_label;
-			this.items_tooltips[2] = properties.artist_customGroup_label+" filter";
+			this.items_tooltips[2] = properties.artist_customGroup_label+" 过滤";
 		}
 		if(properties.genre_customGroup_label != this.items_txt[3] && properties.genre_customGroup_label!=""){
 			properties.genre_label = properties.genre_customGroup_label;			
 			this.items_txt[3] = properties.genre_customGroup_label;
-			this.items_tooltips[3] = properties.genre_customGroup_label+" filter";
+			this.items_tooltips[3] = properties.genre_customGroup_label+" 过滤";
 		}
 		if(!properties.showLibraryTreeSwitch){
 			this.items_txt.shift();
@@ -229,7 +231,7 @@ oTagSwitcherBar = function() {
 			gb.FillPolygon(colors.normal_txt, 0, xpts3);
 			gb.FillPolygon(colors.normal_txt, 0, xpts4);
 		this.hide_bt_ov.ReleaseGraphics(gb);
-		this.hide_bt = new button(this.hide_bt_off, this.hide_bt_ov, this.hide_bt_ov,"hide_filters", "Hide this menu");
+		this.hide_bt = new button(this.hide_bt_off, this.hide_bt_ov, this.hide_bt_ov,"hide_filters", "隐藏此菜单");
 	}
     this.getImages = function() {
 		if(properties.darklayout) icon_theme_subfolder = "\\white";
@@ -238,7 +240,7 @@ oTagSwitcherBar = function() {
 		size = EoleScaling.scale(12); 
 		this.images.search_history_icon = gdi.LoadSVG(theme_img_path  + "\\icons"+icon_theme_subfolder+"\\arrow_down.svg",size);
 		this.images.search_history_hover_icon = gdi.LoadSVG(theme_img_path  + "\\icons"+icon_theme_subfolder+"\\arrow_down_hover.svg",size);
-		this.search_history_bt = new button(this.images.search_history_icon, this.images.search_history_hover_icon, this.images.search_history_hover_icon,"search_history_bt","Change grouping");		
+		this.search_history_bt = new button(this.images.search_history_icon, this.images.search_history_hover_icon, this.images.search_history_hover_icon,"search_history_bt","更改分组");		
 	};
 	this.getImages();
 	this.on_init = function() {
@@ -297,7 +299,7 @@ oTagSwitcherBar = function() {
 		
 		this.search_history_bt.changeState(ButtonStates.normal);
 		
-		basemenu.AppendMenuItem(MF_GRAYED, 0, "Group by:");
+		basemenu.AppendMenuItem(MF_GRAYED, 0, "分组依据：");
 		basemenu.AppendMenuSeparator();
 		
 		for(i = this.items_txt.length-1; i >= 0; i--) {
@@ -576,23 +578,23 @@ oPlaylistManager = function(name) {
             // draw flashing top bar item on lbtn_up after a drag'n drop
             if(cPlaylistManager.blink_counter > -1) {
                 if(cPlaylistManager.blink_row == 0) {
-					gr.GdiDrawText("+ Sent to a new Playlist" , treeFonts.boldplus1, txt_color, cx + bg_margin_left + txt_margin, this.y + cPlaylistManager.topbarHeight - 30, cw - bg_margin_left*2 - txt_margin*2 - this.tw - this.scr_w, ch, DT_LEFT | DT_CALCRECT | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
+					gr.GdiDrawText("+ 已发送到新播放列表" , treeFonts.boldplus1, txt_color, cx + bg_margin_left + txt_margin, this.y + cPlaylistManager.topbarHeight - 30, cw - bg_margin_left*2 - txt_margin*2 - this.tw - this.scr_w, ch, DT_LEFT | DT_CALCRECT | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
                     if(cPlaylistManager.blink_counter <= 6 && Math.floor(cPlaylistManager.blink_counter / 2) == Math.ceil(cPlaylistManager.blink_counter / 2)) {
 						gr.FillSolidRect(cx + bg_margin_left, this.y +(cPlaylistManager.topbarHeight-31), cw - bg_margin_left*2 - this.scr_w, ch+1, colors.pm_blink);
 						gr.DrawRect(cx + bg_margin_left, this.y +(cPlaylistManager.topbarHeight-31), cw - bg_margin_left*2 - this.scr_w - 1, ch, 1.0, colors.pm_blink_rectline);
                     };
                 } else {
-                    gr.GdiDrawText("Send to ..." , treeFonts.normal, txt_color, cx + bg_margin_left + txt_margin, this.y + cPlaylistManager.topbarHeight - 30, cw - bg_margin_left*2 - txt_margin*2 - this.tw - this.scr_w, ch, DT_LEFT | DT_CALCRECT | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
+                    gr.GdiDrawText("发送到..." , treeFonts.normal, txt_color, cx + bg_margin_left + txt_margin, this.y + cPlaylistManager.topbarHeight - 30, cw - bg_margin_left*2 - txt_margin*2 - this.tw - this.scr_w, ch, DT_LEFT | DT_CALCRECT | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
                 };
             } else {
                 if(this.activeRow == 0) {
-                    gr.GdiDrawText("+ Send to a new Playlist" , treeFonts.boldplus1, txt_color, cx + bg_margin_left + txt_margin, this.y + cPlaylistManager.topbarHeight - 30, cw - bg_margin_left*2 - txt_margin*2 - this.tw - this.scr_w, ch, DT_LEFT | DT_CALCRECT | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
+                    gr.GdiDrawText("+ 发送到新播放列表" , treeFonts.boldplus1, txt_color, cx + bg_margin_left + txt_margin, this.y + cPlaylistManager.topbarHeight - 30, cw - bg_margin_left*2 - txt_margin*2 - this.tw - this.scr_w, ch, DT_LEFT | DT_CALCRECT | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
 
 					gr.FillSolidRect(cx + bg_margin_left, this.y +(cPlaylistManager.topbarHeight-31), cw - bg_margin_left*2 - this.scr_w, ch+1, colors.pm_blink);
 					gr.DrawRect(cx + bg_margin_left, this.y +(cPlaylistManager.topbarHeight-31), cw - bg_margin_left*2 - this.scr_w - 1, ch, 1.0, colors.pm_blink_rectline);
 
                 } else {
-                    gr.GdiDrawText("Send to ..." , treeFonts.normal, txt_color, cx + bg_margin_left + txt_margin, this.y + cPlaylistManager.topbarHeight - 30, cw - bg_margin_left*2 - txt_margin*2 - this.tw - this.scr_w, ch, DT_LEFT | DT_CALCRECT | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
+                    gr.GdiDrawText("发送到..." , treeFonts.normal, txt_color, cx + bg_margin_left + txt_margin, this.y + cPlaylistManager.topbarHeight - 30, cw - bg_margin_left*2 - txt_margin*2 - this.tw - this.scr_w, ch, DT_LEFT | DT_CALCRECT | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX);
                 };
             };
 
@@ -693,7 +695,7 @@ oPlaylistManager = function(name) {
                         if(this.activeRow == 0) {
                             // send to a new playlist
                             this.drop_done = true;
-                            fb.RunMainMenuCommand("File/New playlist");
+                            fb.RunMainMenuCommand("文件/新建播放列表");
                             plman.InsertPlaylistItems(plman.PlaylistCount-1, 0, this.metadblist_selection, false);
                         } else {
                             // send to selected (hover) playlist
@@ -1242,32 +1244,58 @@ function scrollbar() {
 
 function panel_operations() {
 	ViewIsInited = window.GetProperty("View: View Is Inited", false);
+// 兼容英文旧配置：仅迁移已知英文默认视图名/筛选名，用户自定义名称和查询表达式保持不变。
+if (window.GetProperty("View Filter 01: Name // Query", "") == "No // Query Not Configurable") window.SetProperty("View Filter 01: Name // Query", "无 // 查询不可配置");
+if (window.GetProperty("View by Folder Structure: Name // Pattern", "") == "View by Folder Structure // Pattern Not Configurable") window.SetProperty("View by Folder Structure: Name // Pattern", "按文件夹结构查看 // 模式不可配置");
+var legacyViewPrefixes = [
+	["View 01: Name // Pattern", "View by Artist", "按艺术家查看"],
+	["View 02: Name // Pattern", "View by Album Artist", "按专辑艺术家查看"],
+	["View 03: Name // Pattern", "View by Album Artist - Album", "按专辑艺术家 - 专辑查看"],
+	["View 04: Name // Pattern", "View by Album", "按专辑查看"],
+	["View 05: Name // Pattern", "View by Genre", "按流派查看"],
+	["View 06: Name // Pattern", "View by Year", "按年份查看"],
+	["View Filter 02: Name // Query", "Lossless", "无损"],
+	["View Filter 03: Name // Query", "Lossy", "有损"],
+	["View Filter 04: Name // Query", "Missing Replaygain", "无播放增益"],
+	["View Filter 05: Name // Query", "Never Played", "从未播放"],
+	["View Filter 06: Name // Query", "Played Often", "经常播放"],
+	["View Filter 07: Name // Query", "Recently Added", "最近添加"],
+	["View Filter 08: Name // Query", "Recently Played", "最近播放"],
+	["View Filter 09: Name // Query", "Top Rated", "评级最高"]
+];
+for (var legacyIdx = 0; legacyIdx < legacyViewPrefixes.length; legacyIdx++) {
+	var legacyEntry = legacyViewPrefixes[legacyIdx];
+	var legacyValue = window.GetProperty(legacyEntry[0], "");
+	if (legacyValue.indexOf(legacyEntry[1] + " // ") === 0) {
+		window.SetProperty(legacyEntry[0], legacyEntry[2] + legacyValue.substring(legacyEntry[1].length));
+	}
+}
 	if(!ViewIsInited)
 	{
-		window.SetProperty("View by Folder Structure: Name // Pattern", "View by Folder Structure // Pattern Not Configurable");
+		window.SetProperty("View by Folder Structure: Name // Pattern", "按文件夹结构查看 // 模式不可配置");
 		
-		window.SetProperty("View 01: Name // Pattern", "View by Artist // %artist%|%album%|[[%discnumber%.]%tracknumber%. ][%track artist% - ]%title%");
-		window.SetProperty("View 02: Name // Pattern", "View by Album Artist // %album artist%|%album%|[[%discnumber%.]%tracknumber%. ][%track artist% - ]%title%");
-		window.SetProperty("View 03: Name // Pattern", "View by Album Artist - Album // [%album artist% - ]['['%date%']' ]%album%|[[%discnumber%.]%tracknumber%. ][%track artist% - ]%title%");
-		window.SetProperty("View 04: Name // Pattern", "View by Album // %album%[ '['%album artist%']']|[[%discnumber%.]%tracknumber%. ][%track artist% - ]%title%");
-		window.SetProperty("View 05: Name // Pattern", "View by Genre // %genre%|[%album artist% - ][(%date%) ]%album%|[[%discnumber%.]%tracknumber%. ][%track artist% - ]%title%");
-		window.SetProperty("View 06: Name // Pattern", "View by Year // %date%|[%album artist% - ]%album%|[[%discnumber%.]%tracknumber%. ][%track artist% - ]%title%");
+		window.SetProperty("View 01: Name // Pattern", "按艺术家查看 // %artist%|%album%|[[%discnumber%.]%tracknumber%. ][%track artist% - ]%title%");
+		window.SetProperty("View 02: Name // Pattern", "按专辑艺术家查看 // %album artist%|%album%|[[%discnumber%.]%tracknumber%. ][%track artist% - ]%title%");
+		window.SetProperty("View 03: Name // Pattern", "按专辑艺术家 - 专辑查看 // [%album artist% - ]['['%date%']' ]%album%|[[%discnumber%.]%tracknumber%. ][%track artist% - ]%title%");
+		window.SetProperty("View 04: Name // Pattern", "按专辑查看 // %album%[ '['%album artist%']']|[[%discnumber%.]%tracknumber%. ][%track artist% - ]%title%");
+		window.SetProperty("View 05: Name // Pattern", "按流派查看 // %genre%|[%album artist% - ][(%date%) ]%album%|[[%discnumber%.]%tracknumber%. ][%track artist% - ]%title%");
+		window.SetProperty("View 06: Name // Pattern", "按年份查看 // %date%|[%album artist% - ]%album%|[[%discnumber%.]%tracknumber%. ][%track artist% - ]%title%");
 		
-		window.SetProperty("View Filter 01: Name // Query", "No // Query Not Configurable");
-		window.SetProperty("View Filter 02: Name // Query", "Lossless // \"$info(encoding)\" IS lossless");
-		window.SetProperty("View Filter 03: Name // Query", "Lossy // \"$info(encoding)\" IS lossy");
-		window.SetProperty("View Filter 04: Name // Query", "Missing Replaygain // %replaygain_track_gain% MISSING");
-		window.SetProperty("View Filter 05: Name // Query", "Never Played // %play_count% MISSING");
-		window.SetProperty("View Filter 06: Name // Query", "Played Often // %play_count% GREATER 9");
-		window.SetProperty("View Filter 07: Name // Query", "Recently Added // %added% DURING LAST 2 WEEKS");
-		window.SetProperty("View Filter 08: Name // Query", "Recently Played // %last_played% DURING LAST 2 WEEKS");
-		window.SetProperty("View Filter 09: Name // Query", "Top Rated // " + (globalProperties.use_ratings_file_tags ? "$meta(rating)" : "%rating%") + " GREATER 3");
+		window.SetProperty("View Filter 01: Name // Query", "无 // 查询不可配置");
+		window.SetProperty("View Filter 02: Name // Query", "无损 // \"$info(encoding)\" IS lossless");
+		window.SetProperty("View Filter 03: Name // Query", "有损 // \"$info(encoding)\" IS lossy");
+		window.SetProperty("View Filter 04: Name // Query", "无播放增益 // %replaygain_track_gain% MISSING");
+		window.SetProperty("View Filter 05: Name // Query", "从未播放 // %play_count% MISSING");
+		window.SetProperty("View Filter 06: Name // Query", "经常播放 // %play_count% GREATER 9");
+		window.SetProperty("View Filter 07: Name // Query", "最近添加 // %added% DURING LAST 2 WEEKS");
+		window.SetProperty("View Filter 08: Name // Query", "最近播放 // %last_played% DURING LAST 2 WEEKS");
+		window.SetProperty("View Filter 09: Name // Query", "评级最高 // " + (globalProperties.use_ratings_file_tags ? "$meta(rating)" : "%rating%") + " GREATER 3");
 		
 		window.SetProperty("View: View Is Inited", true);
 	}
 	
 	
-    var def_ppt = window.GetProperty("View by Folder Structure: Name // Pattern", "View by Folder Structure // Pattern Not Configurable");
+    var def_ppt = window.GetProperty("View by Folder Structure: Name // Pattern", "按文件夹结构查看 // 模式不可配置");
     var DT_LEFT = 0x00000000,
         DT_CENTER = 0x00000001,
         DT_RIGHT = 0x00000002,
@@ -1280,12 +1308,12 @@ function panel_operations() {
         i = 0,
         sort = "";
     var view_ppt = [
-        window.GetProperty("View 01: Name // Pattern", "View by Artist // %artist%|%album%|[[%discnumber%.]%tracknumber%. ][%track artist% - ]%title%"),
-        window.GetProperty("View 02: Name // Pattern", "View by Album Artist // %album artist%|%album%|[[%discnumber%.]%tracknumber%. ][%track artist% - ]%title%"),
-        window.GetProperty("View 03: Name // Pattern", "View by Album Artist - Album // [%album artist% - ]['['%date%']' ]%album%|[[%discnumber%.]%tracknumber%. ][%track artist% - ]%title%"),
-        window.GetProperty("View 04: Name // Pattern", "View by Album // %album%[ '['%album artist%']']|[[%discnumber%.]%tracknumber%. ][%track artist% - ]%title%"),
-        window.GetProperty("View 05: Name // Pattern", "View by Genre // %genre%|[%album artist% - ][(%date%) ]%album%|[[%discnumber%.]%tracknumber%. ][%track artist% - ]%title%"),
-        window.GetProperty("View 06: Name // Pattern", "View by Year // %date%|[%album artist% - ]%album%|[[%discnumber%.]%tracknumber%. ][%track artist% - ]%title%")
+        window.GetProperty("View 01: Name // Pattern", "按艺术家查看 // %artist%|%album%|[[%discnumber%.]%tracknumber%. ][%track artist% - ]%title%"),
+        window.GetProperty("View 02: Name // Pattern", "按专辑艺术家查看 // %album artist%|%album%|[[%discnumber%.]%tracknumber%. ][%track artist% - ]%title%"),
+        window.GetProperty("View 03: Name // Pattern", "按专辑艺术家 - 专辑查看 // [%album artist% - ]['['%date%']' ]%album%|[[%discnumber%.]%tracknumber%. ][%track artist% - ]%title%"),
+        window.GetProperty("View 04: Name // Pattern", "按专辑查看 // %album%[ '['%album artist%']']|[[%discnumber%.]%tracknumber%. ][%track artist% - ]%title%"),
+        window.GetProperty("View 05: Name // Pattern", "按流派查看 // %genre%|[%album artist% - ][(%date%) ]%album%|[[%discnumber%.]%tracknumber%. ][%track artist% - ]%title%"),
+        window.GetProperty("View 06: Name // Pattern", "按年份查看 // %date%|[%album artist% - ]%album%|[[%discnumber%.]%tracknumber%. ][%track artist% - ]%title%")
     ];
     var nm = "",
         ppt_l = view_ppt.length + 1;
@@ -1295,15 +1323,15 @@ function panel_operations() {
     }
 
     var filter_ppt = [
-        window.GetProperty("View Filter 01: Name // Query", "No // Query Not Configurable"),
-        window.GetProperty("View Filter 02: Name // Query", "Lossless // \"$info(encoding)\" IS lossless"),
-        window.GetProperty("View Filter 03: Name // Query", "Lossy // \"$info(encoding)\" IS lossy"),
-        window.GetProperty("View Filter 04: Name // Query", "Missing Replaygain // %replaygain_track_gain% MISSING"),
-        window.GetProperty("View Filter 05: Name // Query", "Never Played // %play_count% MISSING"),
-        window.GetProperty("View Filter 06: Name // Query", "Played Often // %play_count% GREATER 9"),
-        window.GetProperty("View Filter 07: Name // Query", "Recently Added // %added% DURING LAST 2 WEEKS"),
-        window.GetProperty("View Filter 08: Name // Query", "Recently Played // %last_played% DURING LAST 2 WEEKS"),
-        window.GetProperty("View Filter 09: Name // Query", "Top Rated // " + (globalProperties.use_ratings_file_tags ? "$meta(rating)" : "%rating%") + " GREATER 3")
+        window.GetProperty("View Filter 01: Name // Query", "无 // 查询不可配置"),
+        window.GetProperty("View Filter 02: Name // Query", "无损 // \"$info(encoding)\" IS lossless"),
+        window.GetProperty("View Filter 03: Name // Query", "有损 // \"$info(encoding)\" IS lossy"),
+        window.GetProperty("View Filter 04: Name // Query", "无播放增益 // %replaygain_track_gain% MISSING"),
+        window.GetProperty("View Filter 05: Name // Query", "从未播放 // %play_count% MISSING"),
+        window.GetProperty("View Filter 06: Name // Query", "经常播放 // %play_count% GREATER 9"),
+        window.GetProperty("View Filter 07: Name // Query", "最近添加 // %added% DURING LAST 2 WEEKS"),
+        window.GetProperty("View Filter 08: Name // Query", "最近播放 // %last_played% DURING LAST 2 WEEKS"),
+        window.GetProperty("View Filter 09: Name // Query", "评级最高 // " + (globalProperties.use_ratings_file_tags ? "$meta(rating)" : "%rating%") + " GREATER 3")
     ];
     var filt_l = filter_ppt.length + 1;
     for (i = filt_l; i < filt_l + 90; i++) {
@@ -1466,9 +1494,9 @@ function panel_operations() {
         for (i = 0; i < this.filt.length; i++) {
             this.f_menu.push(this.filt[i].name);
         }
-		this.menu.splice(this.menu.length, 0, "Panel Properties");
-        if (this.syncType) this.menu.splice(this.menu.length, 0, "Refresh");
-        this.menu.splice(this.menu.length, 0, "Configure...");
+		this.menu.splice(this.menu.length, 0, "面板属性");
+        if (this.syncType) this.menu.splice(this.menu.length, 0, "刷新");
+        this.menu.splice(this.menu.length, 0, "配置...");
         this.calc_text();
     }
     this.fields(this.view_by, this.filter_by);
@@ -1666,7 +1694,7 @@ function library_manager() {
             pop.tree = [];
             pop.line_l = 0;
             sbar.set_rows(0);
-            this.none = "Nothing found";
+            this.none = "未找到项目";
             p.tree_paint();
             return;
         }
@@ -1768,7 +1796,7 @@ function library_manager() {
                 pop.tree = [];
                 pop.line_l = 0;
                 sbar.set_rows(0);
-                this.none = "Nothing found";
+                this.none = "未找到项目";
                 p.tree_paint();
                 return;
             }
@@ -1801,7 +1829,7 @@ function library_manager() {
             }
 			if(pop.show_aggregate_item && this.root.length>1){
 				all_elems = {
-					name: "All ("+this.root.length+" elements)",
+					name: "所有 ("+this.root.length+" 项目)",
 					sel: false,
 					totop: true,
 					child: [],
@@ -1812,7 +1840,7 @@ function library_manager() {
 			}
         } else {
             this.root[0] = {
-                name: "All Music",
+                name: "所有音乐",
                 sel: false,
                 child: [],
                 item: []
@@ -1968,7 +1996,7 @@ function populate() {
     this.sel_items = [];
     this.tree = [];
     this.setCursor = IDC_ARROW;
-    if (!window.GetProperty("SYSTEM.Playlist Checked", false)) fb.ShowPopupMessage("Library Tree uses the following playlist by default:\n\nLibrary Selection\n\nIf you wish to use a different playlist, change the one used by Library Tree in panel properties.", "Library Tree");
+    if (!window.GetProperty("SYSTEM.Playlist Checked", false)) fb.ShowPopupMessage("媒体库树默认使用以下播放列表：\n\n媒体库选择\n\n如需使用其他播放列表，请在面板属性中更改媒体库树所使用的播放列表。", "媒体库树");
     window.SetProperty("SYSTEM.Playlist Checked", true);
     var arr_index = function(arr, item) {
         var n = -1;
@@ -2436,7 +2464,7 @@ function populate() {
             if (np_item != -1 && pid == -1 && items.Count < 5000) {
                 if (ui.dui) plman.SetActivePlaylistContext();
                 for (i = 0; i < 20; i++) {
-                    fb.RunMainMenuCommand("Edit/Undo");
+                    fb.RunMainMenuCommand("编辑/撤消");
                     var np = plman.GetPlayingItemLocation();
                     if (np.IsValid && lib_playlist == plman.GetPlaylistName(np.PlaylistIndex)) {
                         pid = np.PlaylistItemIndex;
@@ -2488,28 +2516,31 @@ function populate() {
     this.draw = function(gr) {
 
         if (!pop.tree.length) { // no track, tree is empty
-			if(p.s_txt.length>0){
-				var px = 0;
-				var line_width = Math.min(130,Math.round(ui.w-40));
-				var py = p.s_h + Math.round((ui.h-p.s_h)  / 2)-1;
-				var text1 = "No items";
-				var text2 = "matching";
-				gr.GdiDrawText(text1, treeFonts.plus5, colors.normal_txt, px, py - 40, ui.w, 36, DT_CENTER | DT_BOTTOM | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
-				gr.FillSolidRect(px+Math.round(ui.w/2-line_width/2),py, line_width, 1, colors.border);
-				gr.GdiDrawText(text2, treeFonts.italicplus1, colors.faded_txt, px, py + 6, ui.w, 20, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
-				return;
-				//return gr.GdiDrawText(lib.none, ui.font, ui.textcol, ui.margin, p.s_h, ui.w - p.r_mg, ui.row_h * (lib.none.length > 14 ? 5 : 1), 0x00000004 | 0x00000400);
-			} else {
-				var px = 0;
-				var line_width = Math.min(130,Math.round(ui.w-40));
-				var py = p.s_h + Math.round((ui.h-p.s_h)  / 2)-1;
-				gr.GdiDrawText("Loading...", treeFonts.plus3, colors.normal_txt, px, py - 40, ui.w, 36, DT_CENTER | DT_BOTTOM | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
-				gr.FillSolidRect(px+Math.round(ui.w/2-line_width/2),py, line_width, 1, colors.border);
-				gr.GdiDrawText("library tree", treeFonts.italicplus1, colors.faded_txt, px, py + 6, ui.w, 20, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
-				return;
-				//return gr.GdiDrawText(lib.none, ui.font, ui.textcol, ui.margin, p.s_h, ui.w - p.r_mg, ui.row_h * (lib.none.length > 14 ? 5 : 1), 0x00000004 | 0x00000400);
-			}
-		}
+            var px = 0;
+            var line_width = Math.min(130, Math.round(ui.w - 40));
+            var py = p.s_h + Math.round((ui.h - p.s_h) / 2) - 1;
+            var text1, text2;
+            if (p.s_txt.length > 0) {
+                text1 = "无项目";
+                text2 = "匹配";
+            } else {
+                text1 = "加载中...";
+                text2 = "媒体库树";
+            }
+            if (treeEmptyText.title !== text1) {
+                treeEmptyText.title = text1;
+                treeEmptyText.titleHeight = Math.max(1, Math.ceil(gr.CalcTextHeight(text1, treeFonts.plus5)));
+            }
+            if (treeEmptyText.subtitle !== text2) {
+                treeEmptyText.subtitle = text2;
+                treeEmptyText.subtitleHeight = Math.max(1, Math.ceil(gr.CalcTextHeight(text2, treeFonts.italicplus1)));
+            }
+            var emptyTitleHeight = Math.max(36, treeEmptyText.titleHeight);
+            gr.GdiDrawText(text1, treeFonts.plus5, colors.normal_txt, px, py - 4 - emptyTitleHeight, ui.w, emptyTitleHeight, DT_CENTER | DT_BOTTOM | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+            gr.FillSolidRect(px + Math.round(ui.w / 2 - line_width / 2), py, line_width, 1, colors.border);
+            gr.GdiDrawText(text2, treeFonts.italicplus1, colors.faded_txt, px, py + 6, ui.w, Math.max(20, treeEmptyText.subtitleHeight), DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+            return;
+        }
         var item_x = 0,
             item_y = 0,
             item_w = 0,
@@ -2778,7 +2809,7 @@ function populate() {
 				var items = p.items();
 				for (var i = 0; i < list.length; i++) items.Add(p.list[list[i]]);
 
-				if(pop.sel_group_count>1) var drag_text = pop.sel_group_count+" selected nodes";
+				if(pop.sel_group_count>1) var drag_text = pop.sel_group_count+" 选中节点";
 				else {
 					var drag_text = pop.tree[last_sel].name;
 				}
@@ -2787,7 +2818,7 @@ function populate() {
 					show_text : false,
 					use_album_art : false,
 					use_theming : false,
-					custom_image : createDragText(drag_text, items.Count+" tracks", 220),
+					custom_image : createDragText(drag_text, items.Count+" 音轨", 220),
 				}
 				var effect = fb.DoDragDrop(window.ID, items, g_drop_effect.copy | g_drop_effect.move | g_drop_effect.link, options); // effects can be combined
 				// nothing happens here until the mouse button is released
@@ -2812,9 +2843,9 @@ function populate() {
                 var row = Math.round((y - p.s_h - ui.row_h * 0.5) / ui.row_h);
                 this.activate_tooltip(ix, row, x, y);
             } else if(hover_node){
-				if(g_tooltip.getActiveZone()!='Toggle node'+ix){
+				if(g_tooltip.getActiveZone()!='切换节点'+ix){
 					g_tooltip.Deactivate();
-					g_tooltip.ActivateDelay((this.tree[ix].child.length < 1?"Open node":"Close node"), x+10, y+20, globalProperties.tooltip_button_delay, 1200, false, "Toggle node"+ix);
+					g_tooltip.ActivateDelay((this.tree[ix].child.length < 1?"展开节点":"折叠节点"), x+10, y+20, globalProperties.tooltip_button_delay, 1200, false, "切换节点"+ix);
 				}
 			}
         } else get_pos = this.get_ix(x, y, true, false);
@@ -3384,7 +3415,7 @@ function searchLibrary() {
             this.drawsel(gr);
             get_offset(gr);
             gr.GdiDrawText(p.s_txt.substr(offset), ui.font, colors.normal_txt, p.s_x, this.y, p.s_w2, p.s_sp, p.l);
-        } else if(!(p.s_search)) gr.GdiDrawText("Filter...", treeFonts.plus1, colors.normal_txt, p.s_x, this.y, p.s_w2-5, p.s_sp-1, p.l | DT_END_ELLIPSIS);
+        } else if(!(p.s_search)) gr.GdiDrawText("过滤...", treeFonts.plus1, colors.normal_txt, p.s_x, this.y, p.s_w2-5, p.s_sp-1, p.l | DT_END_ELLIPSIS);
         sL.drawcursor(gr);
 
         if (p.s_show > 1) {
@@ -3539,7 +3570,7 @@ function button_manager() {
     this.b = null;
 	this.cursor = IDC_ARROW;
     var browser = function(c) {
-        if (!run(c)) fb.ShowPopupMessage("Unable to launch your default browser.", "Library Tree");
+        if (!run(c)) fb.ShowPopupMessage("无法启动您的默认浏览器。", "媒体库树");
     }
     var run = function(c) {
         try {
@@ -3713,26 +3744,26 @@ function button_manager() {
                 hover: images.search_icon
             }, function() {
 				sL.activate(0,0);
-            }, "", "Filter tree");
+            }, "", "过滤树");
             this.btns.cross1 = new btn(qx, qy-2, qh, qh, 3, "", "", "", {
                 normal: images.resetIcon_off,
                 hover: images.resetIcon_ov
             }, "", function() {
                 if(!sL.lbtn_down) sL.clear();
-            }, "Reset filter");
+            }, "重置过滤");
             this.btns.cross2 = new btn(qx+2, qy-2, qh, qh, 3, "", "", "", {
                 normal: images.resetIcon_off,
                 hover: images.resetIcon_ov
             }, "", function() {
                 if(!sL.lbtn_down) sL.clear();
-            }, "Reset filter");
+            }, "重置过滤");
             this.btns.filter = new btn(p.f_x1 - treePx(12), sL.y, fw, p.s_sp, 5, ui.font, "", "", {
                 normal: images.settings_off,
                 hover: images.settings_hover
             }, "", function() {
                 if(!sL.lbtn_down) men.button(p.f_x1, p.s_h);
                 but.refresh(true)
-            }, "Settings...");
+            }, "设置...");
         }
 
     }
@@ -3758,9 +3789,9 @@ function menu_object() {
     }
     this.PlaylistTypeMenu = function(Menu, StartIndex) {
         var Index = StartIndex,
-            n = ["Send to Current Playlist", "Insert in Current Playlist", "Add to Current Playlist"];
+            n = ["发送到当前播放列表", "插入到当前播放列表", "添加到当前播放列表"];
         for (i = 0; i < 3; i++) {
-            this.NewMenuItem(Index, "Playlist", i + 1);
+            this.NewMenuItem(Index, "播放列表", i + 1);
             Menu.AppendMenuItem(MF_STRING, Index, n[i]);
             Index++;
         }
@@ -3770,91 +3801,91 @@ function menu_object() {
         var Index = StartIndex,
             mt = p.syncType ? 1 : 0;
 		if(!reduced){
-			Menu.AppendMenuItem(MF_STRING, 7000, "Switch to filters");
+			Menu.AppendMenuItem(MF_STRING, 7000, "切换到过滤器");
 			Menu.AppendMenuItem(MF_SEPARATOR, 0, 0);
 
 			var menuDisplay = window.CreatePopupMenu();
 
-			menuDisplay.AppendMenuItem(MF_STRING, 7017, "Tag switcher bar");
+			menuDisplay.AppendMenuItem(MF_STRING, 7017, "标签切换栏");
 			menuDisplay.CheckMenuItem(7017,p.tag_switcherbar)
-			menuDisplay.AppendMenuItem(MF_STRING, 7018, "Hide menu button");
+			menuDisplay.AppendMenuItem(MF_STRING, 7018, "隐藏菜单按钮");
 			menuDisplay.CheckMenuItem(7018,p.showFiltersTogglerBtn)
 			var searchbar = window.CreatePopupMenu();
-			searchbar.AppendMenuItem(MF_STRING, 7005, "Hide");
-			searchbar.AppendMenuItem(MF_STRING, 7006, "Search bar only");
-			searchbar.AppendMenuItem(MF_STRING, 7007, "Search bar + settings button");
+			searchbar.AppendMenuItem(MF_STRING, 7005, "隐藏");
+			searchbar.AppendMenuItem(MF_STRING, 7006, "仅搜索栏");
+			searchbar.AppendMenuItem(MF_STRING, 7007, "搜索栏 + 设置按钮");
 			searchbar.CheckMenuRadioItem(7005, 7007, (p.s_show==0) ? 7005 : (p.s_show==1) ? 7006 : 7007);
-			searchbar.AppendTo(menuDisplay, MF_STRING, "Search bar");
+			searchbar.AppendTo(menuDisplay, MF_STRING, "搜索栏");
 
 			menuDisplay.AppendMenuItem(MF_SEPARATOR, 0, 0);
 
 			var nodeStyle = window.CreatePopupMenu();
-			nodeStyle.AppendMenuItem(MF_STRING, 7010, "+/- nodes");
-			nodeStyle.AppendMenuItem(MF_STRING, 7011, "Squares nodes");
-			nodeStyle.AppendMenuItem(MF_STRING, 7012, "Triangles nodes");
+			nodeStyle.AppendMenuItem(MF_STRING, 7010, "+/- 节点");
+			nodeStyle.AppendMenuItem(MF_STRING, 7011, "方形节点");
+			nodeStyle.AppendMenuItem(MF_STRING, 7012, "三角形节点");
 			nodeStyle.CheckMenuRadioItem(7010, 7012, (ui.node_style==0) ? 7010 : (ui.node_style==1) ? 7011 : 7012);
-			nodeStyle.AppendTo(menuDisplay, MF_STRING, "Node style");
+			nodeStyle.AppendTo(menuDisplay, MF_STRING, "节点样式");
 
 			var lineStyle = window.CreatePopupMenu();
-			lineStyle.AppendMenuItem(MF_STRING, 7030, "No lines");
-			lineStyle.AppendMenuItem(MF_STRING, 7031, "lines on tracks");
-			lineStyle.AppendMenuItem(MF_STRING, 7032, "lines everywhere");
+			lineStyle.AppendMenuItem(MF_STRING, 7030, "不显示线");
+			lineStyle.AppendMenuItem(MF_STRING, 7031, "音轨上显示线");
+			lineStyle.AppendMenuItem(MF_STRING, 7032, "显示所有线");
 			lineStyle.CheckMenuRadioItem(7030, 7032, (ui.linestyle==0) ? 7030 : (ui.linestyle==1) ? 7032 : 7031);
-			lineStyle.AppendTo(menuDisplay, MF_STRING, "Lines style");
+			lineStyle.AppendTo(menuDisplay, MF_STRING, "线样式");
 
-			menuDisplay.AppendMenuItem(MF_STRING, 7009, "Aggregate item");
+			menuDisplay.AppendMenuItem(MF_STRING, 7009, "汇总项");
 			menuDisplay.CheckMenuItem(7009,pop.show_aggregate_item)
-			menuDisplay.AppendMenuItem(MF_STRING, 7008, "Show items count");
+			menuDisplay.AppendMenuItem(MF_STRING, 7008, "显示项目计数");
 			menuDisplay.CheckMenuItem(7008,pop.show_counts)
-			menuDisplay.AppendMenuItem(MF_STRING, 7016, "Show Tooltips");
+			menuDisplay.AppendMenuItem(MF_STRING, 7016, "显示工具提示");
 			menuDisplay.CheckMenuItem(7016,p.tooltip)
 
-			menuDisplay.AppendTo(Menu,MF_STRING, "Display");
+			menuDisplay.AppendTo(Menu,MF_STRING, "显示");
 
 			var rowPadding = window.CreatePopupMenu();
-			rowPadding.AppendMenuItem(MF_STRING, 7020, "Increase");
-			rowPadding.AppendMenuItem(MF_STRING, 7021, "Decrease");
+			rowPadding.AppendMenuItem(MF_STRING, 7020, "增大");
+			rowPadding.AppendMenuItem(MF_STRING, 7021, "减小");
 			rowPadding.AppendMenuItem(MF_SEPARATOR, 0, 0);
-			rowPadding.AppendMenuItem(MF_DISABLED, 0, "Tip: Hold SHIFT and use your");
-			rowPadding.AppendMenuItem(MF_DISABLED, 0, "mouse wheel over the panel!");
-			rowPadding.AppendTo(Menu, MF_STRING, "Row height");
+			rowPadding.AppendMenuItem(MF_DISABLED, 0, "提示：按住 SHIFT 在面板");
+			rowPadding.AppendMenuItem(MF_DISABLED, 0, "任意位置滚动鼠标滚轮！");
+			rowPadding.AppendTo(Menu, MF_STRING, "行高");
 
 			var _panelWidth = window.CreatePopupMenu();
-			_panelWidth.AppendMenuItem(MF_STRING, 1030, "Increase width");
-			_panelWidth.AppendMenuItem(MF_STRING, 1031, "Decrease width");
-			_panelWidth.AppendMenuItem(MF_STRING, 1033, "Custom width...");
-			_panelWidth.AppendMenuItem(MF_STRING, 1032, "Reset");
+			_panelWidth.AppendMenuItem(MF_STRING, 1030, "增大宽度");
+			_panelWidth.AppendMenuItem(MF_STRING, 1031, "减小宽度");
+			_panelWidth.AppendMenuItem(MF_STRING, 1033, "自定义宽度...");
+			_panelWidth.AppendMenuItem(MF_STRING, 1032, "重置");
 
-			_panelWidth.AppendTo(Menu,MF_STRING, "Panel width");
+			_panelWidth.AppendTo(Menu,MF_STRING, "面板宽度");
 
 			var wallpaper = window.CreatePopupMenu();
-			wallpaper.AppendMenuItem(MF_STRING, 9000, "Enable");
+			wallpaper.AppendMenuItem(MF_STRING, 9000, "启用");
 			wallpaper.CheckMenuItem(9000, properties.showwallpaper);
-			wallpaper.AppendMenuItem(MF_STRING, 9020, "Blur");
+			wallpaper.AppendMenuItem(MF_STRING, 9020, "模糊");
 			wallpaper.CheckMenuItem(9020, properties.wallpaperblurred);
 			var wallpaper2 = window.CreatePopupMenu();
-			wallpaper2.AppendMenuItem(MF_STRING, 9021, "Filling");
+			wallpaper2.AppendMenuItem(MF_STRING, 9021, "填充");
 			wallpaper2.CheckMenuItem(9021, properties.wallpaperdisplay==0);
-			wallpaper2.AppendMenuItem(MF_STRING, 9022, "Adjust");
+			wallpaper2.AppendMenuItem(MF_STRING, 9022, "适合");
 			wallpaper2.CheckMenuItem(9022, properties.wallpaperdisplay==1);
-			wallpaper2.AppendMenuItem(MF_STRING, 9023, "Stretch");
+			wallpaper2.AppendMenuItem(MF_STRING, 9023, "拉伸");
 			wallpaper2.CheckMenuItem(9023, properties.wallpaperdisplay==2);
-			wallpaper2.AppendTo(wallpaper,MF_STRING, "Wallpaper size");
-			wallpaper.AppendTo(Menu,MF_STRING, "Background Wallpaper");
+			wallpaper2.AppendTo(wallpaper,MF_STRING, "壁纸大小");
+			wallpaper.AppendTo(Menu,MF_STRING, "壁纸背景");
 
 			Menu.AppendMenuItem(MF_SEPARATOR, 0, 0);
 
-			Menu.AppendMenuItem(MF_STRING, 7015, "Auto collapse");
+			Menu.AppendMenuItem(MF_STRING, 7015, "自动折叠");
 			Menu.CheckMenuItem(7015,pop.auto);
-			Menu.AppendMenuItem(MF_STRING, 7023, "Auto expand only children");
+			Menu.AppendMenuItem(MF_STRING, 7023, "自动展开唯一子项");
 			Menu.CheckMenuItem(7023,pop.autoExpandSingleChild);
 		} else {
-			Menu.AppendMenuItem(MF_STRING, 7024, "Settings...");
+			Menu.AppendMenuItem(MF_STRING, 7024, "设置...");
 		}
 		Menu.AppendMenuItem(MF_SEPARATOR, 0, 0);
         for (i = 0; i < p.menu.length; i++) {
-			if(p.menu[i]!="Panel Properties" && p.menu[i]!="Configure..."){
-				this.NewMenuItem(Index, "Options", i + 1);
+			if(p.menu[i]!="面板属性" && p.menu[i]!="配置..." && p.menu[i]!="Panel Properties" && p.menu[i]!="Configure..."){
+				this.NewMenuItem(Index, "选项", i + 1);
 				if (i < p.menu.length - 1 || i == p.menu.length - 1 && v.k(0)) Menu.AppendMenuItem(MF_STRING, Index, p.menu[i]);
 				if (i < p.menu.length - 2 - mt) Menu.CheckMenuItem(Index++, p.view_by == i);
 				else Index++;
@@ -3874,8 +3905,8 @@ function menu_object() {
     this.FilterMenu = function(Menu, StartIndex) {
         var Index = StartIndex;
         for (i = 0; i < p.f_menu.length; i++) {
-            this.NewMenuItem(Index, "Filter", i + 1);
-            Menu.AppendMenuItem(MF_STRING, Index, i != p.f_menu.length ? (!i ? "No Filter" : ""+ p.f_menu[i]) : "Reset Scroll");
+            this.NewMenuItem(Index, "过滤", i + 1);
+            Menu.AppendMenuItem(MF_STRING, Index, i != p.f_menu.length ? (!i ? "不过滤" : ""+ p.f_menu[i]) : "重置滚动");
 			if(i==0) Menu.AppendMenuItem(MF_SEPARATOR, 0, 0);
             Menu.CheckMenuItem(Index++, i < p.f_menu.length ? i == p.filter_by : p.reset);
             //if (i == p.f_menu.length - 1) Menu.AppendMenuItem(MF_SEPARATOR, 0, 0);
@@ -3889,9 +3920,9 @@ function menu_object() {
 
     this.search = function(Menu, StartIndex, s, e, paste) {
         var Index = StartIndex,
-            n = ["Copy", "Cut", "Paste"];
+            n = ["复制", "剪切", "粘贴"];
         for (i = 0; i < 3; i++) {
-            this.NewMenuItem(Index, "Search", i + 1);
+            this.NewMenuItem(Index, "搜索", i + 1);
             Menu.AppendMenuItem(s == e && i < 2 || i == 2 && !paste ? MF_GRAYED : MF_STRING, Index, n[i]);
             Index++;
             if (i == 1) Menu.AppendMenuItem(MF_SEPARATOR, 0, 0);
@@ -3933,9 +3964,9 @@ function menu_object() {
 			show_open_folder = false;
             ix = Math.round((y + sbar.delta - p.s_h - ui.row_h * 0.5) / ui.row_h);
         if (y > p.s_h && pop.tree.length > ix && ix >= 0 && pop.check_ix(pop.tree[ix], x, y, false)) {
-            menu.AppendMenuItem(MF_STRING, 7004, "Settings...");
+            menu.AppendMenuItem(MF_STRING, 7004, "设置...");
             menu.AppendMenuSeparator();
-            menu.AppendMenuItem(MF_STRING, 7006, "Locate now playing group");
+            menu.AppendMenuItem(MF_STRING, 7006, "定位当前播放的分组");
             menu.AppendMenuSeparator();
 
 			var show_collapse = false
@@ -3946,7 +3977,7 @@ function menu_object() {
 			}
 
 			if(ui.show_collapse_rclick && !pop.auto){
-				menu.AppendMenuItem(MF_STRING, 7005, "Collapse all");
+				menu.AppendMenuItem(MF_STRING, 7005, "全部折叠");
 				menu.AppendMenuSeparator();
 			}
             if (!pop.tree[ix].sel) {
@@ -3969,8 +4000,8 @@ function menu_object() {
 				var items = p.items();
 				for (var i = 0; i < list.length; i++) items.Add(p.list[list[i]]);
 				this.metadblist_selection = items;
-				sendTo.AppendTo(menu, MF_STRING, "Send to...");
-				sendTo.AppendMenuItem(MF_STRING, 10000, "A new playlist...");
+				sendTo.AppendTo(menu, MF_STRING, "发送到...");
+				sendTo.AppendMenuItem(MF_STRING, 10000, "新建播放列表...");
 				var pl_count = plman.PlaylistCount;
 				if(pl_count > 1) {
 					sendTo.AppendMenuItem(MF_SEPARATOR, 0, "");
@@ -3994,16 +4025,16 @@ function menu_object() {
             Context.BuildMenu(menu, 5000, -1);
 			if(show_open_folder && p.view_by == p.folder_view) {
 				menu.AppendMenuSeparator();
-				menu.AppendMenuItem(MF_STRING, 9999, "Open Folder");
+				menu.AppendMenuItem(MF_STRING, 9999, "打开文件夹");
 			}
         } else showOptionsMenu(x,y,false);
 
 		if(utils.IsKeyPressed(VK_SHIFT)) {
 			menu.AppendMenuSeparator();
-			menu.AppendMenuItem(MF_STRING, 7001, "Properties");
-			menu.AppendMenuItem(MF_STRING, 7002, "Configure...");
+			menu.AppendMenuItem(MF_STRING, 7001, "属性");
+			menu.AppendMenuItem(MF_STRING, 7002, "配置...");
 			menu.AppendMenuSeparator();
-			menu.AppendMenuItem(MF_STRING, 7003, "Reload");
+			menu.AppendMenuItem(MF_STRING, 7003, "重新加载");
 		}
 
         idx = menu.TrackPopupMenu(x, y);
@@ -4024,7 +4055,7 @@ function menu_object() {
 			if(pop.show_aggregate_item && ix==0) openFolder(first_item,-1);
 			else openFolder(first_item,pop.tree[ix].tr);
         } else if (idx == 10000) {
-			fb.RunMainMenuCommand("File/New playlist");
+			fb.RunMainMenuCommand("文件/新建播放列表");
 			plman.InsertPlaylistItems(plman.PlaylistCount-1, 0, this.metadblist_selection, false);
         } else if (idx >= 10000) {
 			var insert_index = plman.PlaylistItemCount(idx-10001);
@@ -4100,91 +4131,91 @@ function openFolder(item,level){
 	try {
 		WshShell.Run("\"" + final_path + "\"", 1);
 	} catch(e) {
-		fb.ShowPopupMessage("Folder not found.","Error");
+		fb.ShowPopupMessage("找不到文件夹。","错误");
 	}
 }
 function showSettingsMenu(x,y){
 	var menu = window.CreatePopupMenu();
 
-	menu.AppendMenuItem(MF_STRING, 7000, "Switch to filters");
+	menu.AppendMenuItem(MF_STRING, 7000, "切换到过滤器");
 	menu.AppendMenuItem(MF_SEPARATOR, 0, 0);
 
 	var menuDisplay = window.CreatePopupMenu();
 
-	menuDisplay.AppendMenuItem(MF_STRING, 7017, "Tag switcher bar");
+	menuDisplay.AppendMenuItem(MF_STRING, 7017, "标签切换栏");
 	menuDisplay.CheckMenuItem(7017,p.tag_switcherbar)
-	menuDisplay.AppendMenuItem(MF_STRING, 7018, "Hide menu button");
+	menuDisplay.AppendMenuItem(MF_STRING, 7018, "隐藏菜单按钮");
 	menuDisplay.CheckMenuItem(7018,p.showFiltersTogglerBtn)
 	var searchbar = window.CreatePopupMenu();
-	searchbar.AppendMenuItem(MF_STRING, 7005, "Hide");
-	searchbar.AppendMenuItem(MF_STRING, 7006, "Search bar only");
-	searchbar.AppendMenuItem(MF_STRING, 7007, "Search bar + settings button");
+	searchbar.AppendMenuItem(MF_STRING, 7005, "隐藏");
+	searchbar.AppendMenuItem(MF_STRING, 7006, "仅搜索栏");
+	searchbar.AppendMenuItem(MF_STRING, 7007, "搜索栏 + 设置按钮");
 	searchbar.CheckMenuRadioItem(7005, 7007, (p.s_show==0) ? 7005 : (p.s_show==1) ? 7006 : 7007);
-	searchbar.AppendTo(menuDisplay, MF_STRING, "Search bar");
+	searchbar.AppendTo(menuDisplay, MF_STRING, "搜索栏");
 
 	menuDisplay.AppendMenuItem(MF_SEPARATOR, 0, 0);
 
 	var nodeStyle = window.CreatePopupMenu();
-	nodeStyle.AppendMenuItem(MF_STRING, 7010, "+/- nodes");
-	nodeStyle.AppendMenuItem(MF_STRING, 7011, "Squares nodes");
-	nodeStyle.AppendMenuItem(MF_STRING, 7012, "Triangles nodes");
+	nodeStyle.AppendMenuItem(MF_STRING, 7010, "+/- 节点");
+	nodeStyle.AppendMenuItem(MF_STRING, 7011, "方形节点");
+	nodeStyle.AppendMenuItem(MF_STRING, 7012, "三角形节点");
 	nodeStyle.CheckMenuRadioItem(7010, 7012, (ui.node_style==0) ? 7010 : (ui.node_style==1) ? 7011 : 7012);
-	nodeStyle.AppendTo(menuDisplay, MF_STRING, "Node style");
+	nodeStyle.AppendTo(menuDisplay, MF_STRING, "节点样式");
 
 	var lineStyle = window.CreatePopupMenu();
-	lineStyle.AppendMenuItem(MF_STRING, 7030, "No lines");
-	lineStyle.AppendMenuItem(MF_STRING, 7031, "lines on tracks");
-	lineStyle.AppendMenuItem(MF_STRING, 7032, "lines everywhere");
+	lineStyle.AppendMenuItem(MF_STRING, 7030, "不显示线");
+	lineStyle.AppendMenuItem(MF_STRING, 7031, "音轨上显示线");
+	lineStyle.AppendMenuItem(MF_STRING, 7032, "显示所有线");
 	lineStyle.CheckMenuRadioItem(7030, 7032, (ui.linestyle==0) ? 7030 : (ui.linestyle==1) ? 7032 : 7031);
-	lineStyle.AppendTo(menuDisplay, MF_STRING, "Lines style");
+	lineStyle.AppendTo(menuDisplay, MF_STRING, "线样式");
 
-	menuDisplay.AppendMenuItem(MF_STRING, 7009, "Aggregate item");
+	menuDisplay.AppendMenuItem(MF_STRING, 7009, "汇总项");
 	menuDisplay.CheckMenuItem(7009,pop.show_aggregate_item)
-	menuDisplay.AppendMenuItem(MF_STRING, 7008, "Show items count");
+	menuDisplay.AppendMenuItem(MF_STRING, 7008, "显示项目计数");
 	menuDisplay.CheckMenuItem(7008,pop.show_counts)
-	menuDisplay.AppendMenuItem(MF_STRING, 7016, "Show Tooltips");
+	menuDisplay.AppendMenuItem(MF_STRING, 7016, "显示工具提示");
 	menuDisplay.CheckMenuItem(7016,p.tooltip)
 
 	menuDisplay.AppendMenuItem(MF_SEPARATOR, 0, 0);
 
-	menuDisplay.AppendTo(menu,MF_STRING, "Display");
+	menuDisplay.AppendTo(menu,MF_STRING, "显示");
 
 	var rowPadding = window.CreatePopupMenu();
-	rowPadding.AppendMenuItem(MF_STRING, 7020, "Increase");
-	rowPadding.AppendMenuItem(MF_STRING, 7021, "Decrease");
+	rowPadding.AppendMenuItem(MF_STRING, 7020, "增大");
+	rowPadding.AppendMenuItem(MF_STRING, 7021, "减小");
 	rowPadding.AppendMenuItem(MF_SEPARATOR, 0, 0);
-	rowPadding.AppendMenuItem(MF_DISABLED, 0, "Tip: Hold SHIFT and use your");
-	rowPadding.AppendMenuItem(MF_DISABLED, 0, "mouse wheel over the panel!");
-	rowPadding.AppendTo(menu, MF_STRING, "Row height");
+	rowPadding.AppendMenuItem(MF_DISABLED, 0, "提示：按住 SHIFT 在面板");
+	rowPadding.AppendMenuItem(MF_DISABLED, 0, "任意位置滚动鼠标滚轮！");
+	rowPadding.AppendTo(menu, MF_STRING, "行高");
 
 	var _panelWidth = window.CreatePopupMenu();
-	_panelWidth.AppendMenuItem(MF_STRING, 1030, "Increase width");
-	_panelWidth.AppendMenuItem(MF_STRING, 1031, "Decrease width");
-	_panelWidth.AppendMenuItem(MF_STRING, 1033, "Custom width...");
-	_panelWidth.AppendMenuItem(MF_STRING, 1032, "Reset");
-	_panelWidth.AppendTo(menu,MF_STRING, "Panel width");
+	_panelWidth.AppendMenuItem(MF_STRING, 1030, "增大宽度");
+	_panelWidth.AppendMenuItem(MF_STRING, 1031, "减小宽度");
+	_panelWidth.AppendMenuItem(MF_STRING, 1033, "自定义宽度...");
+	_panelWidth.AppendMenuItem(MF_STRING, 1032, "重置");
+	_panelWidth.AppendTo(menu,MF_STRING, "面板宽度");
 
 	var wallpaper = window.CreatePopupMenu();
-	wallpaper.AppendMenuItem(MF_STRING, 9000, "Enable");
+	wallpaper.AppendMenuItem(MF_STRING, 9000, "启用");
 	wallpaper.CheckMenuItem(9000, properties.showwallpaper);
-	wallpaper.AppendMenuItem(MF_STRING, 9020, "Blur");
+	wallpaper.AppendMenuItem(MF_STRING, 9020, "模糊");
 	wallpaper.CheckMenuItem(9020, properties.wallpaperblurred);
 
 	var wallpaper2 = window.CreatePopupMenu();
-	wallpaper2.AppendMenuItem(MF_STRING, 9021, "Filling");
+	wallpaper2.AppendMenuItem(MF_STRING, 9021, "填充");
 	wallpaper2.CheckMenuItem(9021, properties.wallpaperdisplay==0);
-	wallpaper2.AppendMenuItem(MF_STRING, 9022, "Adjust");
+	wallpaper2.AppendMenuItem(MF_STRING, 9022, "适合");
 	wallpaper2.CheckMenuItem(9022, properties.wallpaperdisplay==1);
-	wallpaper2.AppendMenuItem(MF_STRING, 9023, "Stretch");
+	wallpaper2.AppendMenuItem(MF_STRING, 9023, "拉伸");
 	wallpaper2.CheckMenuItem(9023, properties.wallpaperdisplay==2);
-	wallpaper2.AppendTo(wallpaper,MF_STRING, "Wallpaper size");
-	wallpaper.AppendTo(menu,MF_STRING, "Background Wallpaper");
+	wallpaper2.AppendTo(wallpaper,MF_STRING, "壁纸大小");
+	wallpaper.AppendTo(menu,MF_STRING, "壁纸背景");
 
 	menu.AppendMenuItem(MF_SEPARATOR, 0, 0);
 
-	menu.AppendMenuItem(MF_STRING, 7015, "Auto collapse");
+	menu.AppendMenuItem(MF_STRING, 7015, "自动折叠");
 	menu.CheckMenuItem(7015,pop.auto);
-	menu.AppendMenuItem(MF_STRING, 7023, "Auto expand only children");
+	menu.AppendMenuItem(MF_STRING, 7023, "自动展开唯一子项");
 	menu.CheckMenuItem(7023,pop.autoExpandSingleChild);
 
 	idx = menu.TrackPopupMenu(x, y);
@@ -4282,7 +4313,7 @@ function showSettingsMenu(x,y){
 	} else if(idx==1032){
 		libraryfilter_width.setDefault();
 	} else if(idx==1033){
-		libraryfilter_width.userInputValue("Enter the desired width in pixel.\nDefault width is 210px.\nMinimum width: 100px. Maximum width: 900px", "Custom left menu width");
+		libraryfilter_width.userInputValue("输入所需的宽度（像素）。\n默认宽度为 210px。\n最小宽度：100px。最大宽度：900px", "自定义左侧菜单宽度");
 	} else if(idx==9000){
 		toggleWallpaper();
 	} else if(idx==9020){
@@ -4326,14 +4357,14 @@ function showOptionsMenu(x,y,reduced){
 
 	menu.AppendMenuSeparator();
 	FilterEndIndex = men.FilterMenu(menuFilter, FilterStartIndex);
-	menuFilter.AppendTo(menu, (p.filter_by==0)?MF_STRING:MF_CHECKED, "Filter by");
+	menuFilter.AppendTo(menu, (p.filter_by==0)?MF_STRING:MF_CHECKED, "过滤依据");
 
 	if(utils.IsKeyPressed(VK_SHIFT)) {
 		menu.AppendMenuSeparator();
-		menu.AppendMenuItem(MF_STRING, 7001, "Properties");
-		menu.AppendMenuItem(MF_STRING, 7002, "Configure...");
+		menu.AppendMenuItem(MF_STRING, 7001, "属性");
+		menu.AppendMenuItem(MF_STRING, 7002, "配置...");
 		menu.AppendMenuSeparator();
-		menu.AppendMenuItem(MF_STRING, 7003, "Reload");
+		menu.AppendMenuItem(MF_STRING, 7003, "重新加载");
 	}
 
 	idx = menu.TrackPopupMenu(x, y);
@@ -4460,7 +4491,7 @@ function showOptionsMenu(x,y,reduced){
 	} else if(idx==1032){
 		libraryfilter_width.setDefault();
 	} else if(idx==1033){
-		libraryfilter_width.userInputValue("Enter the desired width in pixel.\nDefault width is 210px.\nMinimum width: 100px. Maximum width: 900px", "Custom left menu width");
+		libraryfilter_width.userInputValue("输入所需的宽度（像素）。\n默认宽度为 210px。\n最小宽度：100px。最大宽度：900px", "自定义左侧菜单宽度");
 	} else if(idx==9000){
 		toggleWallpaper();
 	} else if(idx==9020){
@@ -4682,8 +4713,8 @@ function on_mouse_rbtn_down(x, y, mask) {
 	if(pman.state == 1) {
 		pman.on_mouse("right", x, y);
 	};
-    if (y < p.s_h && x > p.s_x && x < p.s_x + p.s_w2) {
-        if (p.s_show) sL.rbtn_down(x, y);
+    if (p.s_show && y < p.s_h && x > p.s_x && x < p.s_x + p.s_w2) {
+        sL.rbtn_down(x, y);
         return true;
     } else {
         men.rbtn_down(x, y);
@@ -4694,7 +4725,7 @@ function on_mouse_rbtn_down(x, y, mask) {
 	};
 };
 function on_mouse_rbtn_up(x, y) {
-
+    return true;
 }
 
 function on_mouse_lbtn_up(x, y, m) {
@@ -4954,7 +4985,7 @@ function get_images() {
 	images.resetIcon_dn.ReleaseGraphics(gb);
 
 	["search_icon", "settings_off", "settings_hover", "resetIcon_off", "resetIcon_ov", "resetIcon_dn"].forEach(function (key) { images[key] = treeImage(images[key]); });
-	reset_bt = new button(images.resetIcon_off, images.resetIcon_ov, images.resetIcon_dn,"reset_bt", "Reset filter");
+	reset_bt = new button(images.resetIcon_off, images.resetIcon_ov, images.resetIcon_dn,"reset_bt", "重置过滤");
 };
 function on_notify_data(name, info) {
     if (name === "side_panels_resized") { repaintSideResize(); return; }

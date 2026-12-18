@@ -1,4 +1,4 @@
-function measureNowPlayingTooltipRows(gr, infos, rows) {
+﻿function measureNowPlayingTooltipRows(gr, infos, rows) {
     infos.line1_width = infos.line2_width = infos.line3_width = -1;
     infos.tooltip_line1 = infos.tooltip_line2 = infos.tooltip_line3 = false;
     infos.tooltipRows = rows.map(function(row,index) {
@@ -232,12 +232,12 @@ function setCustominfos(){
 setCustominfos();
 function setButtons(){
 	buttons = {
-		Pause: new SimpleButton(ww/2-images.pause_img.Width/2,wh/2-images.pause_img.Height/2, images.pause_img.Width, 74, "Pause", "Resume Playback", function () {
+		Pause: new SimpleButton(ww/2-images.pause_img.Width/2,wh/2-images.pause_img.Height/2, images.pause_img.Width, 74, "Pause", "恢复播放", function () {
 			fb.PlayOrPause();
 		},function () {
 			fb.Pause();
 		},images.pause_img,images.pause_img),
-		Play: new SimpleButton(ww/2-images.pause_img.Width/2,wh/2-images.pause_img.Height/2, images.pause_img.Width, 74, "Play", "Play from there", function () {
+		Play: new SimpleButton(ww/2-images.pause_img.Width/2,wh/2-images.pause_img.Height/2, images.pause_img.Width, 74, "Play", "从此处播放", function () {
 			if(g_infos.tracklist){ 
 				sendandplayPlaybackPlaylist(g_infos.tracklist);
 			} else {
@@ -246,17 +246,17 @@ function setButtons(){
 				plman.ActivePlaylist = g_cover.playlistIndex;		
 				if(fb.IsPaused) fb.Stop();
 				plman.FlushPlaybackQueue();
-				fb.RunContextCommandWithMetadb("Add to playback queue", g_cover.metadb);
+				fb.RunContextCommandWithMetadb("添加到播放队列", g_cover.metadb);
 				fb.Play();
 			}
 		},function () {},images.play_img,images.play_img),
-		NowPlaying: new SimpleButton(ww/2-images.pause_img.Width/2,wh/2-images.pause_img.Height/2, images.pause_img.Width, 74, "NowPlaying", "Show now playing", function () {
+		NowPlaying: new SimpleButton(ww/2-images.pause_img.Width/2,wh/2-images.pause_img.Height/2, images.pause_img.Width, 74, "NowPlaying", "显示当前播放", function () {
 			window.NotifyOthers("FocusOnNowPlaying",fb.GetNowPlaying());
 			on_notify_data("FocusOnNowPlaying",fb.GetNowPlaying())
 		},function () {
 			showNowPlaying(true);
 		},images.nowplaying_img,images.nowplaying_img),
-		Random: new SimpleButton( ww/2-images.pause_img.Width/2, wh/2-images.pause_img.Height/2, 74, 74, "Random", "Play randomly", function () {
+		Random: new SimpleButton( ww/2-images.pause_img.Width/2, wh/2-images.pause_img.Height/2, 74, 74, "Random", "随机播放", function () {
 			play_random(properties.random_function);
 		},null,images.random_img_mini,images.random_img_mini)
 	}
@@ -329,7 +329,7 @@ function SimpleButton(x, y, w, h, text, tooltip_text, fonClick, fonDbleClick, N_
                 this.state = ButtonStates.hide;return;
             } else this.state = ButtonStates.normal;
         } else if(this.text=='Pause'){
-			this.tooltip_text = fb.IsPaused?"Resume Playback":"Pause playback";
+			this.tooltip_text = fb.IsPaused?"恢复播放":"暂停播放";
 			var play_pause = (fb.IsPaused || (g_cover.isPlaying() && g_cover.isHover));
             if(!play_pause || Randomsetfocus || !g_cover.isPlaying() || properties.single_click_action!=0){
                 this.state = ButtonStates.hide;
@@ -535,14 +535,14 @@ function on_mouse_lbtn_dblclk(x, y) {
 				if(!g_cover.isFiller()) openCoverFullscreen(g_cover.metadb);
 			break;
 			case (properties.dble_click_action==3):
-				fb.RunContextCommandWithMetadb("Open containing folder", fb.GetNowPlaying(), 8);
+				fb.RunContextCommandWithMetadb("打开所在文件夹", fb.GetNowPlaying(), 8);
 			break;
 			case (properties.dble_click_action==4):
 				window.NotifyOthers('toggleLayoutMode',true);
 			break;
 			case (properties.dble_click_action==5):
 				if (g_infos.metadb && TextBtn_info.isXYInButton(x, y)) {
-					fb.RunContextCommandWithMetadb("Properties", g_infos.metadb);
+					fb.RunContextCommandWithMetadb("属性", g_infos.metadb);
 				}
 			break;
 		}
@@ -634,8 +634,8 @@ function on_drag_over(action, x, y, mask) {
     if(x == g_dragndrop_x && y == g_dragndrop_y) return true;
 
 	try{
-		if(fb.IsPlaying || fb.IsPaused) action.Text = "Play next";
-		else action.Text = "Play";
+		if(fb.IsPlaying || fb.IsPaused) action.Text = "下一首";
+		else action.Text = "播放";
 	} catch(e){}
 
     g_dragndrop_x = x;590
@@ -1592,7 +1592,7 @@ function oInfos() {
 			var row1 = defaultinfos[1];
 			var row2 = defaultinfos[2];
 			var _playcount = defaultinfos[4];
-			if(foo_playcount) var row3 = defaultinfos[3] + " | " + _playcount + (_playcount > 1 ? " plays" : " play");
+			if(foo_playcount) var row3 = defaultinfos[3] + " | " + _playcount + (_playcount > 1 ? " 次播放" : " 次播放");
 			else var row3 = defaultinfos[3];
 			this.show_info = true;
 			this.updateInfos(row1, row2, row3, this.metadb, false, this.rating);
@@ -1728,37 +1728,37 @@ function on_mouse_rbtn_up(x, y){
 	var main_menu = window.CreatePopupMenu();
 	var idx;
 
-	main_menu.AppendMenuItem(MF_STRING, 35, "Settings...");
+	main_menu.AppendMenuItem(MF_STRING, 35, "设置...");
 	main_menu.AppendMenuSeparator();
 	if(g_cover.isValid()){
 		var now_playing_track = fb.GetNowPlaying();
-		main_menu.AppendMenuItem(MF_STRING, 1, "Open cover in its full/original size");
-		main_menu.AppendMenuItem(MF_STRING, 6, "Open containing folder");
-		main_menu.AppendMenuItem(MF_STRING, 8, "Refresh this image");
+		main_menu.AppendMenuItem(MF_STRING, 1, "打开完整/原始尺寸的封面");
+		main_menu.AppendMenuItem(MF_STRING, 6, "打开所在文件夹");
+		main_menu.AppendMenuItem(MF_STRING, 8, "刷新此图像");
 		var quickSearchMenu = window.CreatePopupMenu();
-		quickSearchMenu.AppendMenuItem(MF_STRING, 34,"Same title");
-		quickSearchMenu.AppendMenuItem(MF_STRING, 30,"Same artist");
-		quickSearchMenu.AppendMenuItem(MF_STRING, 31,"Same album");
-		quickSearchMenu.AppendMenuItem(MF_STRING, 32,"Same genre");
-		quickSearchMenu.AppendMenuItem(MF_STRING, 33,"Same date");
-		quickSearchMenu.AppendTo(main_menu, MF_STRING, "Quick search for...");
+		quickSearchMenu.AppendMenuItem(MF_STRING, 34,"相同标题");
+		quickSearchMenu.AppendMenuItem(MF_STRING, 30,"相同艺术家");
+		quickSearchMenu.AppendMenuItem(MF_STRING, 31,"相同专辑");
+		quickSearchMenu.AppendMenuItem(MF_STRING, 32,"相同流派");
+		quickSearchMenu.AppendMenuItem(MF_STRING, 33,"相同日期");
+		quickSearchMenu.AppendTo(main_menu, MF_STRING, "快速搜索...");
 	}
 	
 	main_menu.AppendMenuSeparator();
-	main_menu.AppendMenuItem(MF_STRING, 9, "Show now playing");
+	main_menu.AppendMenuItem(MF_STRING, 9, "显示当前播放");
 	main_menu.AppendMenuSeparator();
-	main_menu.AppendMenuItem(MF_STRING, 2, "Properties");
+	main_menu.AppendMenuItem(MF_STRING, 2, "属性");
 	if(utils.IsKeyPressed(VK_SHIFT)) {
 		main_menu.AppendMenuSeparator();
-		main_menu.AppendMenuItem(MF_STRING, 100, "Properties ");
-		main_menu.AppendMenuItem(MF_STRING, 101, "Configure...");
+		main_menu.AppendMenuItem(MF_STRING, 100, "属性 ");
+		main_menu.AppendMenuItem(MF_STRING, 101, "配置...");
 		main_menu.AppendMenuSeparator();
-		main_menu.AppendMenuItem(MF_STRING, 102, "Reload");
+		main_menu.AppendMenuItem(MF_STRING, 102, "重新加载");
 	}
 	idx = main_menu.TrackPopupMenu(x,y);
 	switch(true) {
 		case (idx == 2):
-			fb.RunContextCommandWithMetadb("Properties", fb.GetNowPlaying());
+			fb.RunContextCommandWithMetadb("属性", fb.GetNowPlaying());
 		break;
 		case (idx == 11):
 			properties.circleMode = !properties.circleMode;
@@ -1825,7 +1825,7 @@ function on_mouse_rbtn_up(x, y){
 			play_random(properties.random_function);
 			break;
 		case (idx == 6):
-			fb.RunContextCommandWithMetadb("Open containing folder", now_playing_track, 8);
+			fb.RunContextCommandWithMetadb("打开所在文件夹", now_playing_track, 8);
 			break;
 		case (idx == 8):
 			window.NotifyOthers("RefreshImageCover",g_cover.metadb);
@@ -1869,55 +1869,55 @@ function draw_settings_menu(x,y){
 		var wallpapper_menub = window.CreatePopupMenu();
         var idx;
 
-		_menu.AppendMenuItem(MF_STRING, 10, "Cover always follow cursor");
+		_menu.AppendMenuItem(MF_STRING, 10, "封面始终跟随光标");
 		_menu.CheckMenuItem(10,properties.follow_cursor);
-		_menu.AppendMenuItem(MF_STRING, 11, "Circle artwork");
+		_menu.AppendMenuItem(MF_STRING, 11, "圆形封面");
 		_menu.CheckMenuItem(11,properties.circleMode);
-		_menu.AppendMenuItem(MF_STRING, 12, "Keep proportion")
+		_menu.AppendMenuItem(MF_STRING, 12, "保持比例")
 		_menu.CheckMenuItem(12,globalProperties.keepProportion);
-		_menu.AppendMenuItem(MF_STRING, 13, "Fill the whole space");
-		_menu.AppendMenuItem(MF_STRING, 20, "Disable cover cache for this artwork");
+		_menu.AppendMenuItem(MF_STRING, 13, "填满整个空间");
+		_menu.AppendMenuItem(MF_STRING, 20, "对此封面禁用封面缓存");
 		_menu.CheckMenuItem(20,properties.disableCoverCache);		
 		_menu.CheckMenuItem(13,!trackinfostext_state.isActive() && properties.coverNoPadding);				
 		_menu.AppendMenuSeparator();
-		_menu.AppendMenuItem(MF_STRING, 18, "Show track details");
+		_menu.AppendMenuItem(MF_STRING, 18, "显示音轨详情");
 		_menu.CheckMenuItem(18, trackinfostext_state.isActive());		
-		_menu.AppendMenuItem(trackinfostext_state.isActive()?MF_STRING:MF_GRAYED, 17, "Show details on 2 rows");
+		_menu.AppendMenuItem(trackinfostext_state.isActive()?MF_STRING:MF_GRAYED, 17, "分两行显示详情");
 		_menu.CheckMenuItem(17, properties.doubleRowText);
-		_menu.AppendMenuItem(trackinfostext_state.isActive()?MF_STRING:MF_GRAYED, 19, "Edit displayed infos");	
+		_menu.AppendMenuItem(trackinfostext_state.isActive()?MF_STRING:MF_GRAYED, 19, "编辑显示信息");	
 		_menu.CheckMenuItem(19, properties.customInfos!="");
-		_menu.AppendMenuItem(trackinfostext_state.isActive()?MF_STRING:MF_GRAYED, 16, "Show rating");
+		_menu.AppendMenuItem(trackinfostext_state.isActive()?MF_STRING:MF_GRAYED, 16, "显示评级");
 		_menu.CheckMenuItem(16,properties.showRating);		
 		_menu.AppendMenuSeparator();
 
 		var _single_click_menu = window.CreatePopupMenu();
-		_single_click_menu.AppendMenuItem(MF_STRING, 14, "Play / pause");
-		_single_click_menu.AppendMenuItem(MF_STRING, 15, "Show now playing");
+		_single_click_menu.AppendMenuItem(MF_STRING, 14, "播放 / 暂停");
+		_single_click_menu.AppendMenuItem(MF_STRING, 15, "显示当前播放");
 		_single_click_menu.CheckMenuRadioItem(14, 15, 14+properties.single_click_action);
-		_single_click_menu.AppendTo(_menu, MF_STRING, "Single click action");
+		_single_click_menu.AppendTo(_menu, MF_STRING, "封面按钮");
 
 		var _dble_click_menu = window.CreatePopupMenu();
-		_dble_click_menu.AppendMenuItem(MF_STRING, 3, "Pause playback");
-		_dble_click_menu.AppendMenuItem(MF_STRING, 4, "Show now playing on all panels");
-		_dble_click_menu.AppendMenuItem(MF_STRING, 5, "Open cover in its full/original size");
-		_dble_click_menu.AppendMenuItem(MF_STRING, 6, "Open containing folder");
-		_dble_click_menu.AppendMenuItem(MF_STRING, 7, "Activate/quit mini player");
-		_dble_click_menu.AppendMenuItem(MF_STRING, 8, "Edit track properties");		
+		_dble_click_menu.AppendMenuItem(MF_STRING, 3, "暂停播放");
+		_dble_click_menu.AppendMenuItem(MF_STRING, 4, "在所有面板上显示当前播放");
+		_dble_click_menu.AppendMenuItem(MF_STRING, 5, "打开完整/原始尺寸的封面");
+		_dble_click_menu.AppendMenuItem(MF_STRING, 6, "打开所在文件夹");
+		_dble_click_menu.AppendMenuItem(MF_STRING, 7, "激活/退出 Mini 播放器");
+		_dble_click_menu.AppendMenuItem(MF_STRING, 8, "编辑音轨属性");		
 		_dble_click_menu.CheckMenuRadioItem(3, 8, 3+properties.dble_click_action);
-		_dble_click_menu.AppendTo(_menu, MF_STRING, "Double click action");
+		_dble_click_menu.AppendTo(_menu, MF_STRING, "双击操作");
 
-		wallpapper_menu.AppendMenuItem(MF_STRING, 200, "Enable");
+		wallpapper_menu.AppendMenuItem(MF_STRING, 200, "启用");
 		wallpapper_menu.CheckMenuItem(200, properties.showwallpaper);
-		wallpapper_menu.AppendMenuItem(MF_STRING, 220, "Blur");
+		wallpapper_menu.AppendMenuItem(MF_STRING, 220, "模糊");
 		wallpapper_menu.CheckMenuItem(220, properties.wallpaperblurred);
-		wallpapper_menub.AppendMenuItem(MF_STRING, 221, "Filling");
+		wallpapper_menub.AppendMenuItem(MF_STRING, 221, "填充");
 		wallpapper_menub.CheckMenuItem(221, properties.wallpaperdisplay==0);
-		wallpapper_menub.AppendMenuItem(MF_STRING, 222, "Adjust");
+		wallpapper_menub.AppendMenuItem(MF_STRING, 222, "适合");
 		wallpapper_menub.CheckMenuItem(222, properties.wallpaperdisplay==1);
-		wallpapper_menub.AppendMenuItem(MF_STRING, 223, "Stretch");
+		wallpapper_menub.AppendMenuItem(MF_STRING, 223, "拉伸");
 		wallpapper_menub.CheckMenuItem(223, properties.wallpaperdisplay==2);
-		wallpapper_menub.AppendTo(wallpapper_menu,MF_STRING, "Wallpaper size");
-		wallpapper_menu.AppendTo(_menu,MF_STRING, "Background Wallpaper");
+		wallpapper_menub.AppendTo(wallpapper_menu,MF_STRING, "壁纸大小");
+		wallpapper_menu.AppendTo(_menu,MF_STRING, "壁纸背景");
 
         idx = _menu.TrackPopupMenu(x,y);
         switch(true) {
@@ -2016,10 +2016,10 @@ function draw_settings_menu(x,y){
 			case (idx == 19): 
 					var customInfos_splitted = properties.customInfos.split(" ^^ ");
 					if(typeof customInfos_splitted[1] === "undefined") customInfos_splitted[1] = "";
-					customNowPlayingInfos("Edit displayed infos"
-										,"<div class='titleBig'>Edit displayed infos</div><div class='separator'></div><br/>Enter a title formatting script for each line of informations displayed. Leave both lines empty for default informations. Default informations are:\n\n     Line 1: %artist%  |  %album% (%date%)\n     Line 2: %codec% | %codec_profile% | %bitrate%K | %play_count%\n\nYou can use the full foobar2000 title formatting syntax here.<br/><a href=\"http://tinyurl.com/lwhay6f\" target=\"_blank\">Click here</a> for informations about foobar title formatting. (http://tinyurl.com/lwhay6f)<br/>"
+					customNowPlayingInfos("编辑显示信息"
+										,"<div class='titleBig'>编辑显示的信息</div><div class='separator'></div><br/>为每一行显示的信息输入标题格式化脚本。将两行都留空以使用默认信息。默认信息为：\n\n     第一行：%artist%  |  %album% (%date%)\n     第二行：%codec% | %codec_profile% | %bitrate%K | %play_count%\n\n此处可使用完整的 foobar2000 标题格式化语法。<br/><a href=\"http://tinyurl.com/lwhay6f\" target=\"_blank\">点击此处</a>了解 foobar 标题格式化的信息。(http://tinyurl.com/lwhay6f)<br/>"
 										,''
-										,'First line:##Second line:'
+										,'第一行：##第二行：'
 										,customInfos_splitted[0]+'##'+customInfos_splitted[1]);
 		
 				window.Repaint();

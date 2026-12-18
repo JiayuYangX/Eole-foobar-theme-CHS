@@ -1,4 +1,4 @@
-function playlistManagerHeaderBounds(gr, width, box, counter) {
+﻿function playlistManagerHeaderBounds(gr, width, box, counter) {
     var x = cFilterBox.x + managerPx(Math.round(22*g_zoom_percent/100)) + managerPx(7);
     var end = Math.max(x,width-managerPx(12)), available = end-x, gap=managerPx(8);
     var titleWidth = gr.CalcTextWidth(box.empty_text,box.font_empty);
@@ -85,13 +85,13 @@ var properties = {
     filtred_playlist_idx: window.GetProperty("_PROPERTY: filtred playlist idx", -1),	
 	panelFontAdjustement: -1,
 	emphasisOnActive: false,
-	newly_added : "Newly Added",
-	history : "History",
-	top_rated : "Top Rated",
-	radios : "Radios",
-	most_played : "Most Played",
-	podcasts : "Podcasts",
-	external_files : "External Files",
+	newly_added : "最近添加",
+	history : "历史记录",
+	top_rated : "评级最高",
+	radios : "网络电台",
+	most_played : "播放最多",
+	podcasts : "播客",
+	external_files : "外部文件",
 };
 
 var g_wallpaperImg = null;
@@ -188,10 +188,10 @@ function renamePlaylist() {
 
 function CreateAutoPlaylist(pl_place, pl_name, query) {
 	try {
-		result = utils.InputBox(window.ID, "Give your playlist a name.", "Create New Autoplaylist", "New Autoplaylist", true);
+		result = utils.InputBox(window.ID, "命名播放列表。", "创建新自动播放列表", "新建自动播放列表", true);
 		if (result){
 			if (result == "") {
-				plman.CreateAutoPlaylist(pl_place, "New Autoplaylist", query);
+				plman.CreateAutoPlaylist(pl_place, "新建自动播放列表", query);
 			} else plman.CreateAutoPlaylist(pl_place, result, query);
 			on_playlist_switch();
 			plman.ShowAutoPlaylistUI(plman.PlaylistCount-1);
@@ -238,7 +238,7 @@ function DeletePlaylist(delete_pid) {
 	};
 
 	parsed_tabname = plman.GetPlaylistName(delete_pid);
-	HtmlDialog("Delete this playlist", "Delete the playlist '"+parsed_tabname+"' ?", 'Yes', 'No', delete_confirmation);
+	HtmlDialog("删除播放列表", "删除播放列表 '"+parsed_tabname+"'吗？", '是', '否', delete_confirmation);
 }
 /*
 ===================================================================================================
@@ -307,9 +307,9 @@ oFilterBox = function() {
 		}
 		size = EoleScaling.scale(24); 
 		this.images.search_icon = gdi.LoadSVG(theme_img_path + "\\icons"+icon_theme_subfolder+"\\search_icon.svg",size);		
-		this.search_bt = new button(this.images.search_icon, this.images.search_icon, this.images.search_icon,"search_bt", "Filter groups"+(properties.filterBox_filter_tracks?" & tracks":''));
+		this.search_bt = new button(this.images.search_icon, this.images.search_icon, this.images.search_icon,"search_bt", "过滤分组"+(properties.filterBox_filter_tracks?"和音轨":''));
 		
-		this.search_bt = new button(this.images.search_icon, this.images.search_icon, this.images.search_icon,"search_bt", "Filter playlists");
+		this.search_bt = new button(this.images.search_icon, this.images.search_icon, this.images.search_icon,"search_bt", "过滤播放列表");
 
         this.images.resetIcon_off = gdi.CreateImage(w, w);
         gb = this.images.resetIcon_off.GetGraphics();
@@ -336,11 +336,11 @@ oFilterBox = function() {
         this.images.resetIcon_dn.ReleaseGraphics(gb);
 
         ["resetIcon_off", "resetIcon_ov", "resetIcon_dn"].forEach(function(key) { this.images[key] = managerImage(this.images[key]); }, this);
-        this.reset_bt = new button(this.images.resetIcon_off, this.images.resetIcon_ov, this.images.resetIcon_dn,"reset_bt","Reset filter");
+        this.reset_bt = new button(this.images.resetIcon_off, this.images.resetIcon_ov, this.images.resetIcon_dn,"reset_bt","重置过滤");
 	};
 	this.getImages();
 	this.on_init = function() {
-		this.inputbox = new oInputbox(cFilterBox.w, cFilterBox.h, "", "Playlists...", colors.normal_txt, 0, 0, colors.selected_bg, g_sendResponse, "brw", undefined, "managerFonts.plus1");
+		this.inputbox = new oInputbox(cFilterBox.w, cFilterBox.h, "", "播放列表...", colors.normal_txt, 0, 0, colors.selected_bg, g_sendResponse, "brw", undefined, "managerFonts.plus1");
         this.inputbox.autovalidation = true;
     };
 	this.on_init();
@@ -1260,11 +1260,11 @@ oBrowser = function(name) {
 						var line_width = Math.min(150,Math.round(this.w-40));
 						var py = this.y + properties.rowHeight + Math.round(this.h  / 2)-1 - wh * 0.1;
 						if(g_filterbox.inputbox.text!='') {
-							var text1 = "No items";
-							var text2 = "matching";
+							var text1 = "无项目";
+							var text2 = "匹配";
 						} else {
 							var text1 = "";
-							var text2 = "Nothing seleted";
+							var text2 = "未选择任何项";
 						}
 						if(text1!='') {
 							gr.GdiDrawText(text1, managerFonts.plus5, colors.normal_txt, this.x, py - 40, this.w, 36, DT_CENTER | DT_BOTTOM | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
@@ -1277,9 +1277,9 @@ oBrowser = function(name) {
 						var px = 0;
 						var line_width = Math.min(150,Math.round(this.w-40));
 						var py = this.y + Math.round(this.h  / 2)-1;
-						gr.GdiDrawText("Loading...", managerFonts.plus5, colors.normal_txt, this.x, py - 40, this.w, 36, DT_CENTER | DT_BOTTOM | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+						gr.GdiDrawText("加载中...", managerFonts.plus5, colors.normal_txt, this.x, py - 40, this.w, 36, DT_CENTER | DT_BOTTOM | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 						gr.FillSolidRect(this.x+Math.round(this.w/2-line_width/2),py, line_width, 1, colors.border);
-						gr.GdiDrawText("Playlists manager", managerFonts.italicplus1, colors.faded_txt, this.x, py + 6, this.w, 20, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+						gr.GdiDrawText("播放列表管理器", managerFonts.italicplus1, colors.faded_txt, this.x, py + 6, this.w, 20, DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
 				}
 			}
 			// draw bottom gradient
@@ -1289,7 +1289,7 @@ oBrowser = function(name) {
             // draw header
             if(properties.showHeaderBar) {
                 if(globalProperties.fontAdjustement>=globalProperties.fontAdjustement_max-2) var boxText = this.rows.length;
-				else var boxText = this.rows.length+" playlist"+(this.rows.length>1?"s":"");
+				else var boxText = this.rows.length+" 播放列表";
 
                 gr.FillSolidRect(this.x, 0, this.w - this.x -1, properties.headerBarHeight, colors.headerbar_bg);
                 gr.FillSolidRect(this.x, properties.headerBarHeight, this.w - this.x -1, 1, colors.headerbar_line);
@@ -1727,25 +1727,25 @@ oBrowser = function(name) {
         var add_mode = (id == null || id < 0 || (this.rows[id] && this.rows[id].idx<0));
         var total = plman.PlaylistCount;
 
-		_menu.AppendMenuItem(MF_STRING, 1, "Settings...");
+		_menu.AppendMenuItem(MF_STRING, 1, "设置...");
 		_menu.AppendMenuSeparator();
 
         if(!add_mode) {
             var pl_idx = this.rows[id].idx;
-            _newplaylist.AppendTo(_menu, (g_filterbox.inputbox.text.length > 0 ? MF_GRAYED | MF_DISABLED : MF_STRING), "Insert ...");
+            _newplaylist.AppendTo(_menu, (g_filterbox.inputbox.text.length > 0 ? MF_GRAYED | MF_DISABLED : MF_STRING), "插入...");
         } else {
             id = this.rowsCount;
             var pl_idx = total;
-            _newplaylist.AppendTo(_menu, (g_filterbox.inputbox.text.length > 0 ? MF_GRAYED | MF_DISABLED : MF_STRING), "Add ...");
+            _newplaylist.AppendTo(_menu, (g_filterbox.inputbox.text.length > 0 ? MF_GRAYED | MF_DISABLED : MF_STRING), "添加...");
         };
-        _newplaylist.AppendMenuItem(MF_STRING, 100, "New Playlist");
-        _newplaylist.AppendMenuItem(MF_STRING, 101, "New Autoplaylist");
-        _autoplaylist.AppendTo(_newplaylist, MF_STRING, "Preset Playlists");
+        _newplaylist.AppendMenuItem(MF_STRING, 100, "新建播放列表");
+        _newplaylist.AppendMenuItem(MF_STRING, 101, "新建自动播放列表");
+        _autoplaylist.AppendTo(_newplaylist, MF_STRING, "预设播放列表");
         //_autoplaylist.AppendMenuItem(MF_STRING, 200, "Media Library (full)");
-        _autoplaylist.AppendMenuItem(MF_STRING, 205, "History (tracks played in the last weeks)");
-        _autoplaylist.AppendMenuItem(MF_STRING, 206, "Most Played tracks");
-        _autoplaylist.AppendMenuItem(MF_STRING, 207, "Top Rated tracks");
-        _autoplaylist.AppendMenuItem(MF_STRING, 210, "Newly added tracks");
+        _autoplaylist.AppendMenuItem(MF_STRING, 205, "历史记录（最近几周播放的音轨）");
+        _autoplaylist.AppendMenuItem(MF_STRING, 206, "播放最多的音轨");
+        _autoplaylist.AppendMenuItem(MF_STRING, 207, "评级最高的音轨");
+        _autoplaylist.AppendMenuItem(MF_STRING, 210, "最近添加的音轨");
 		_autoplaylist.AppendMenuItem(MF_SEPARATOR, 0, "");
         _autoplaylist.AppendMenuItem(MF_STRING, 211, properties.radios);
         _autoplaylist.AppendMenuItem(MF_STRING, 212, properties.external_files);
@@ -1753,20 +1753,20 @@ oBrowser = function(name) {
         //_autoplaylist.AppendMenuItem(MF_SEPARATOR, 0, "");
         //_autoplaylist.AppendMenuItem(MF_STRING, 250, "Loved Tracks");
         _menu.AppendMenuItem(MF_SEPARATOR, 0, "");
-        _menu.AppendMenuItem(MF_STRING, 2, "Load a Playlist");
+        _menu.AppendMenuItem(MF_STRING, 2, "载入播放列表");
         if(!add_mode) {
-            _menu.AppendMenuItem(MF_STRING, 4, "Save this Playlist");
+            _menu.AppendMenuItem(MF_STRING, 4, "保存播放列表");
             _menu.AppendMenuItem(MF_SEPARATOR, 0, "");
-            _menu.AppendMenuItem(MF_STRING, 5, "Duplicate this playlist");
+            _menu.AppendMenuItem(MF_STRING, 5, "复制播放列表");
 
-            _menu.AppendMenuItem(MF_STRING, 3, "Rename this playlist");
-            _menu.AppendMenuItem(MF_STRING, 8, "Delete this playlist");
+            _menu.AppendMenuItem(MF_STRING, 3, "重命名播放列表");
+            _menu.AppendMenuItem(MF_STRING, 8, "删除播放列表");
 
 
             if(plman.IsAutoPlaylist(this.rows[id].idx)) {
                 _menu.AppendMenuItem(MF_SEPARATOR, 0, "");
-                _menu.AppendMenuItem(MF_STRING, 6, "Autoplaylist properties...");
-                _menu.AppendMenuItem(MF_STRING, 7, "Convert to a normal playlist");
+                _menu.AppendMenuItem(MF_STRING, 6, "自动播放列表属性...");
+                _menu.AppendMenuItem(MF_STRING, 7, "转换为普通播放列表");
             };
 
         };
@@ -1795,7 +1795,7 @@ oBrowser = function(name) {
 			plman.RemovePlaylist(total);
             g_avoid_on_playlists_changed = false;
 
-			if(CreateAutoPlaylist(total, new_label, "enter your query here")){
+			if(CreateAutoPlaylist(total, new_label, "在此输入查询")){
 				plman.MovePlaylist(total, pl_idx);
 				plman.ActivePlaylist = pl_idx;
 			}
@@ -1803,11 +1803,11 @@ oBrowser = function(name) {
             this.repaint();
             break;
         case (idx==2):
-            fb.RunMainMenuCommand("File/Load Playlist...");
+            fb.RunMainMenuCommand("文件/载入播放列表...");
             break;
         case (idx==3):
 			try {
-				playlistname = utils.InputBox(window.ID, "Rename the playlist: "+plman.GetPlaylistName(pl_idx), "Rename a playlist", plman.GetPlaylistName(pl_idx), true);
+				playlistname = utils.InputBox(window.ID, "重命名播放列表："+plman.GetPlaylistName(pl_idx), "重命名播放列表", plman.GetPlaylistName(pl_idx), true);
 				if(!playlistname || playlistname == "") playlistname = plman.GetPlaylistName(pl_idx);
 				if (playlistname.length > 1 || (playlistname.length == 1 && (playlistname >= "a" && playlistname <= "z") || (playlistname >= "A" && playlistname <= "Z") || (playlistname >= "0" && playlistname <= "9"))) {
 					plman.RenamePlaylist(pl_idx, playlistname);
@@ -1818,10 +1818,10 @@ oBrowser = function(name) {
             this.repaint();
             break;
         case (idx==4):
-            fb.RunMainMenuCommand("File/Save Playlist...");
+            fb.RunMainMenuCommand("文件/保存播放列表...");
             break;
         case (idx==5):
-            plman.DuplicatePlaylist(pl_idx, "Copy of " + plman.GetPlaylistName(pl_idx));
+            plman.DuplicatePlaylist(pl_idx, "副本 - " + plman.GetPlaylistName(pl_idx));
             plman.ActivePlaylist = pl_idx + 1;
             break;
         case (idx==6):
@@ -1920,7 +1920,7 @@ oBrowser = function(name) {
         case (idx==250):
             var total = plman.PlaylistCount;
             //p.playlistManager.inputboxID = -1;
-            plman.CreateAutoPlaylist(total, "Loved Tracks", "%mood% GREATER 0", "%album artist% | $if(%album%,%date%,'9999') | %album% | %discnumber% | %tracknumber% | %title%", 0);
+            plman.CreateAutoPlaylist(total, "喜爱的音轨", "%mood% GREATER 0", "%album artist% | $if(%album%,%date%,'9999') | %album% | %discnumber% | %tracknumber% | %title%", 0);
             plman.MovePlaylist(total, pl_idx);
             plman.ActivePlaylist = pl_idx;
             break;
@@ -1943,18 +1943,18 @@ oBrowser = function(name) {
 
         var idx;
 
-        _menu.AppendMenuItem(MF_GRAYED, 0, "Display :");
+        _menu.AppendMenuItem(MF_GRAYED, 0, "显示：");
         _menu.AppendMenuSeparator();
 
-        _menu.AppendMenuItem(MF_STRING, 910, "Search bar");
+        _menu.AppendMenuItem(MF_STRING, 910, "搜索栏");
         _menu.CheckMenuItem(910, properties.showHeaderBar);
-        _menu.AppendMenuItem(MF_STRING, 911, "Create Playlist Button");
+        _menu.AppendMenuItem(MF_STRING, 911, "创建播放列表按钮");
         _menu.CheckMenuItem(911, properties.showNewPlaylistButton);
 
-		_menu.AppendMenuItem(MF_STRING, 912, "Items count");
+		_menu.AppendMenuItem(MF_STRING, 912, "项目计数");
 		_menu.CheckMenuItem(912, properties.drawItemsCounter);
 
-		_menu.AppendMenuItem(MF_STRING, 913, "Playlists Icons");
+		_menu.AppendMenuItem(MF_STRING, 913, "播放列表图标");
 		_menu.CheckMenuItem(913, properties.showPlaylistIcons);
 		
 		//_menu.AppendMenuItem(MF_STRING, 914, "Sort playlists alphabetically");
@@ -1962,38 +1962,38 @@ oBrowser = function(name) {
 		
 		_menu.AppendMenuSeparator();
 
-		_rowHeight.AppendMenuItem(MF_STRING, 1000, "Increase");
-		_rowHeight.AppendMenuItem(MF_STRING, 1001, "Decrease");
+		_rowHeight.AppendMenuItem(MF_STRING, 1000, "增大");
+		_rowHeight.AppendMenuItem(MF_STRING, 1001, "减小");
 		_rowHeight.AppendMenuSeparator();
-		_rowHeight.AppendMenuItem(MF_DISABLED, 0, "Tip: Hold SHIFT and use your");
-		_rowHeight.AppendMenuItem(MF_DISABLED, 0, "mouse wheel over the panel!");
-		_rowHeight.AppendTo(_menu,MF_STRING, "Row height");
+		_rowHeight.AppendMenuItem(MF_DISABLED, 0, "提示：按住 SHIFT 在面板");
+		_rowHeight.AppendMenuItem(MF_DISABLED, 0, "任意位置滚动鼠标滚轮！");
+		_rowHeight.AppendTo(_menu,MF_STRING, "行高");
 
 		var _panelWidth = window.CreatePopupMenu();
-		_panelWidth.AppendMenuItem(MF_STRING, 1030, "Increase width");
-		_panelWidth.AppendMenuItem(MF_STRING, 1031, "Decrease width");
-		_panelWidth.AppendMenuItem(MF_STRING, 1033, "Custom width...");
-		_panelWidth.AppendMenuItem(MF_STRING, 1032, "Reset");
-		_panelWidth.AppendTo(_menu,MF_STRING, "Panel width");
+		_panelWidth.AppendMenuItem(MF_STRING, 1030, "增大宽度");
+		_panelWidth.AppendMenuItem(MF_STRING, 1031, "减小宽度");
+		_panelWidth.AppendMenuItem(MF_STRING, 1033, "自定义宽度...");
+		_panelWidth.AppendMenuItem(MF_STRING, 1032, "重置");
+		_panelWidth.AppendTo(_menu,MF_STRING, "面板宽度");
 
-		_menu2.AppendMenuItem(MF_STRING, 200, "Enable");
+		_menu2.AppendMenuItem(MF_STRING, 200, "启用");
 		_menu2.CheckMenuItem(200, properties.showwallpaper);
-		_menu2.AppendMenuItem(MF_STRING, 220, "Blur");
+		_menu2.AppendMenuItem(MF_STRING, 220, "模糊");
 		_menu2.CheckMenuItem(220, properties.wallpaperblurred);
 
-		_menu2A.AppendMenuItem(MF_STRING, 221, "Filling");
+		_menu2A.AppendMenuItem(MF_STRING, 221, "填充");
 		_menu2A.CheckMenuItem(221, properties.wallpaperdisplay==0);
-		_menu2A.AppendMenuItem(MF_STRING, 222, "Adjust");
+		_menu2A.AppendMenuItem(MF_STRING, 222, "适合");
 		_menu2A.CheckMenuItem(222, properties.wallpaperdisplay==1);
-		_menu2A.AppendMenuItem(MF_STRING, 223, "Stretch");
+		_menu2A.AppendMenuItem(MF_STRING, 223, "拉伸");
 		_menu2A.CheckMenuItem(223, properties.wallpaperdisplay==2);
-		_menu2A.AppendTo(_menu2,MF_STRING, "Wallpaper size");
+		_menu2A.AppendTo(_menu2,MF_STRING, "壁纸大小");
 		//_menu2.AppendMenuSeparator();
 		//_menu2.AppendMenuItem((!properties.showwallpaper ? MF_GRAYED | MF_DISABLED : MF_STRING), 210, "Default");
 		//_menu2.AppendMenuItem((!properties.showwallpaper ? MF_GRAYED | MF_DISABLED : MF_STRING), 211, "Playing Album Cover");
 		//_menu2.CheckMenuRadioItem(210, 211, properties.wallpapermode == 0 ? 211 : 210);
 
-		_menu2.AppendTo(_menu,MF_STRING, "Background Wallpaper");
+		_menu2.AppendTo(_menu,MF_STRING, "壁纸背景");
 
         //_menu.AppendMenuSeparator();
         //_menu.AppendMenuItem(MF_STRING, 991, "Panel Properties");
@@ -2096,7 +2096,7 @@ oBrowser = function(name) {
 				playlistpanel_width.setDefault();
 				break;
 			case (idx == 1033):
-				playlistpanel_width.userInputValue("Enter the desired width in pixel.\nDefault width is 180px.\nMinimum width: 100px. Maximum width: 900px", "Custom left menu width");
+				playlistpanel_width.userInputValue("请输入所需的宽度（像素）。\n默认宽度为 180px。\n最小宽度：100px。最大宽度：900px", "自定义左侧菜单宽度");
 				break;
         };
         _menu2 = undefined;
@@ -2372,7 +2372,7 @@ function on_mouse_rbtn_up(x, y){
     g_rbtn_click = false;
 
     if(!utils.IsKeyPressed(VK_SHIFT)) {
-        return;
+        return true;
     };
 };
 
@@ -2696,7 +2696,7 @@ function on_key_down(vkey) {
                     var rowId = brw.selectedRow;
 					
 					try {
-						playlistname = utils.InputBox(window.ID, "Rename the playlist: "+plman.GetPlaylistName(brw.rows[rowId].idx), "Rename a playlist", plman.GetPlaylistName(brw.rows[rowId].idx), true);
+						playlistname = utils.InputBox(window.ID, "重命名播放列表："+plman.GetPlaylistName(brw.rows[rowId].idx), "重命名播放列表", plman.GetPlaylistName(brw.rows[rowId].idx), true);
 						if(!playlistname || playlistname == "") playlistname = plman.GetPlaylistName(brw.rows[rowId].idx);
 						if (playlistname.length > 1 || (playlistname.length == 1 && (playlistname >= "a" && playlistname <= "z") || (playlistname >= "A" && playlistname <= "Z") || (playlistname >= "0" && playlistname <= "9"))) {
 							plman.RenamePlaylist(brw.rows[rowId].idx, playlistname);
@@ -2854,22 +2854,22 @@ function on_key_down(vkey) {
 
                         };
                         if(vkey==70) { // CTRL+F
-                            fb.RunMainMenuCommand("Edit/Search");
+                            fb.RunMainMenuCommand("编辑/搜索");
                         };
                         if(vkey==73) { // CTRL+I
 
                         };
                         if(vkey==78) { // CTRL+N
-                            fb.RunMainMenuCommand("File/New playlist");
+                            fb.RunMainMenuCommand("文件/新建播放列表");
                         };
                         if(vkey==79) { // CTRL+O
-                            fb.RunMainMenuCommand("File/Open...");
+                            fb.RunMainMenuCommand("文件/打开...");
                         };
                         if(vkey==80) { // CTRL+P
-                            fb.RunMainMenuCommand("File/Preferences");
+                            fb.RunMainMenuCommand("文件/参数选项");
                         };
                         if(vkey==83) { // CTRL+S
-                            fb.RunMainMenuCommand("File/Save playlist...");
+                            fb.RunMainMenuCommand("文件/保存播放列表...");
                         };
                         if(vkey==84) { // CTRL+T
                             properties.showHeaderBar = !properties.showHeaderBar;
@@ -2895,7 +2895,7 @@ function on_key_down(vkey) {
                     case KMask.alt:
                         switch(vkey) {
                         case 65: // ALT+A
-                            fb.RunMainMenuCommand("View/Always on Top");
+                            fb.RunMainMenuCommand("视图/总在最上面");
                             break;
                         case VK_ALT: // ALT key alone
                             break;
@@ -3174,9 +3174,9 @@ function on_drag_over(action, x, y, mask) {
 			//action.Effect = 0;
 			return;
 		} else if(g_dragndrop_targetPlaylistId > -1 && brw.rows[g_dragndrop_targetPlaylistId].idx>-1) {
-			action.Text = "Insert";
+			action.Text = "插入";
 		} else {
-			action.Text = "New playlist";
+			action.Text = "新建播放列表";
 		}
 	} catch(e){}
 
@@ -3192,7 +3192,7 @@ function on_drag_drop(action, x, y, mask) {
             drop_done = true;
 			if(g_dragndrop_targetPlaylistId > -1 && brw.rows[g_dragndrop_targetPlaylistId].isAutoPlaylist) {
 				action.Effect = 0;
-				HtmlMsg("Error", "'"+plman.GetPlaylistName(g_dragndrop_targetPlaylistId)+"' is an playlist generated automatically (autoplaylist).\nYou can't manually add tracks into an autoplaylist", "Ok");
+				HtmlMsg("错误", "'"+plman.GetPlaylistName(g_dragndrop_targetPlaylistId)+" 是自动生成的播放列表（自动播放列表）。\n无法手动添加音轨到自动播放列表中", "确定");
             } else if(g_dragndrop_targetPlaylistId > -1 && brw.rows[g_dragndrop_targetPlaylistId].idx>-1) {
                 action.Effect = 1;
                 action.Playlist = brw.rows[g_dragndrop_targetPlaylistId].idx;
@@ -3201,7 +3201,7 @@ function on_drag_drop(action, x, y, mask) {
             } else {
 				drop_done = true;
 				var total_pl = plman.PlaylistCount;
-				plman.CreatePlaylist(total_pl, "Dropped Items");
+				plman.CreatePlaylist(total_pl, "拖放项目");
 				action.Effect = 1;
 				action.Playlist = total_pl;
 				action.ToSelect = false;
@@ -3210,7 +3210,7 @@ function on_drag_drop(action, x, y, mask) {
         } else {
             drop_done = true;
             var total_pl = plman.PlaylistCount;
-            plman.CreatePlaylist(total_pl, "Dropped Items");
+            plman.CreatePlaylist(total_pl, "拖放项目");
             action.Effect = 1;
             action.Playlist = total_pl;
             action.ToSelect = false;
@@ -3218,7 +3218,7 @@ function on_drag_drop(action, x, y, mask) {
         };
 		if(rename_playlist){
 			try {
-				playlistname = utils.InputBox(window.ID, "Give your playlist a name ?", "Rename a playlist", plman.GetPlaylistName(total_pl), true);
+				playlistname = utils.InputBox(window.ID, "命名播放列表？", "重命名播放列表", plman.GetPlaylistName(total_pl), true);
 				if(!playlistname || playlistname == "") playlistname = plman.GetPlaylistName(total_pl);
 				if (playlistname.length > 1 || (playlistname.length == 1 && (playlistname >= "a" && playlistname <= "z") || (playlistname >= "A" && playlistname <= "Z") || (playlistname >= "0" && playlistname <= "9"))) {
 					plman.RenamePlaylist(total_pl, playlistname);

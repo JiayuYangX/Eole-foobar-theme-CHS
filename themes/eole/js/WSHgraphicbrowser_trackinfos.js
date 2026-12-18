@@ -1,4 +1,4 @@
-// Typography is opt-in for this panel; common fonts and tooltip remain untouched.
+﻿// Typography is opt-in for this panel; common fonts and tooltip remain untouched.
 var browserEmptyText = {};
 var browserFonts = {}, browserFontSize = 12, browserDateFont = null;
 function updateBrowserFonts() {
@@ -194,18 +194,18 @@ var properties = {
     SortDescending: window.GetProperty("MAINPANEL sort descending", false),
     SingleMultiDisc: window.GetProperty("_SYSTEM: Display one thumbnail for multi discs", false),
     TFgrouping: window.GetProperty("MAINPANEL Library Group TitleFormat", ""),
-    TFgrouping_default_filterbox: "%album artist% ^^ %album%$ifgreater(%totaldiscs%,1,[' - Disc '%discnumber%],) ^^ %genre% ^^ %date% ^^ %title%",
-    TFgrouping_default: "%album artist% ^^ %album%$ifgreater(%totaldiscs%,1,[' - Disc '%discnumber%],)",
+    TFgrouping_default_filterbox: "%album artist% ^^ %album%$ifgreater(%totaldiscs%,1,[' - 碟片 '%discnumber%],) ^^ %genre% ^^ %date% ^^ %title%",
+    TFgrouping_default: "%album artist% ^^ %album%$ifgreater(%totaldiscs%,1,[' - 碟片 '%discnumber%],)",
     TFgrouping_singlemultidisc_filterbox: "%album artist% ^^ %album% ^^ %genre% ^^ %date% ^^ %title%",
     TFgrouping_singlemultidisc: "%album artist% ^^ %album%",
     TFgrouping_populate: "%album artist% ^^ %album%",
     TFsorting: "",
     TFsorting_default: window.GetProperty("MAINPANEL Library Default Sort TitleFormat", ""),
-    TFtitle: "%artist% ^^ [%discnumber%.] ^^ %tracknumber% ^^ %title% ^^ $if2(" + (globalProperties.use_ratings_file_tags ? "$meta(rating)" : "%rating%") + ",0) ^^ $if(%length%,%length_seconds%,'ON AIR')",
+    TFtitle: "%artist% ^^ [%discnumber%.] ^^ %tracknumber% ^^ %title% ^^ $if2(" + (globalProperties.use_ratings_file_tags ? "$meta(rating)" : "%rating%") + ",0) ^^ $if(%length%,%length_seconds%,'广播')",
     TFbitrate: "$if2(%bitrate% kbit,'')",
     TFcodec: "$if2(%codec%,'')",
-    TFplaycount: "$if2(%play_counter%,$if2(" + tf_play_count + ",0)) plays",
-    TFshowlist: "%album artist% ^^ %album% ^^ $ifgreater(%totaldiscs%,1,[' - Disc '%discnumber%],) ^^ %date% ^^ %genre%",
+    TFplaycount: "$if2(%play_counter%,$if2(" + tf_play_count + ",0)) 次播放",
+    TFshowlist: "%album artist% ^^ %album% ^^ $ifgreater(%totaldiscs%,1,[' - 碟片 '%discnumber%],) ^^ %date% ^^ %genre%",
 	TFshowlistReduced: "[%discnumber%]",
     TFgroupinfos: "%genre% ^^ %date% ^^ %discnumber%",
     TFgroupinfoscustom: "%album artist% ^^ %album% ^^ %genre% ^^ %date% ^^ %discnumber%",
@@ -293,7 +293,7 @@ var TF = {
 	showlist: fb.TitleFormat(properties.TFshowlistReduced),
 	showlistReduced: fb.TitleFormat(properties.TFshowlistReduced),
 	playback_time_seconds: fb.TitleFormat("%playback_time_seconds%"),
-	meta_changed: fb.TitleFormat("$if2(%album artist%,'Unknown artist(s)') ^^ $if2(%album%,'Single(s)')")
+	meta_changed: fb.TitleFormat("$if2(%album artist%,'未知艺术家') ^^ $if2(%album%,'单曲')")
 }
 
 cFilterBox = {
@@ -400,7 +400,7 @@ oPlaylistHistory = function() {
 		if (previous_playlist !== undefined){
 			if(properties.fullPlaylistHistory) {
 				if(previous_playlist == brw.SourcePlaylistIdx && brw.SourcePlaylistIdx!=plman.PlayingPlaylist){
-					fb.RunMainMenuCommand('Edit/Undo');
+					fb.RunMainMenuCommand('编辑/撤消');
 				} else plman.ActivePlaylist = previous_playlist;
 			} else plman.ActivePlaylist = previous_playlist;
 		} else {
@@ -460,7 +460,7 @@ oFilterBox = function() {
 
 		size = EoleScaling.scale(24); 
 		this.images.search_icon = gdi.LoadSVG(theme_img_path + "\\icons"+icon_theme_subfolder+"\\search_icon.svg",size);		
-		this.search_bt = new button(this.images.search_icon, this.images.search_icon, this.images.search_icon,"search_bt", "Filter groups"+(properties.filterBox_filter_tracks?" & tracks":''));
+		this.search_bt = new button(this.images.search_icon, this.images.search_icon, this.images.search_icon,"search_bt", "过滤分组"+(properties.filterBox_filter_tracks?"和音轨":''));
 
 		this.images.resetIcon_off = gdi.CreateImage(w, w);
 		gb = this.images.resetIcon_off.GetGraphics();
@@ -490,7 +490,7 @@ oFilterBox = function() {
         this.images.resetIcon_dn = browserImage(this.images.resetIcon_dn);
 
 		if(typeof(this.reset_bt) == "undefined") {
-			this.reset_bt = new button(this.images.resetIcon_off, this.images.resetIcon_ov, this.images.resetIcon_dn,"reset_bt", "Reset filter");
+			this.reset_bt = new button(this.images.resetIcon_off, this.images.resetIcon_ov, this.images.resetIcon_dn,"reset_bt", "重置过滤");
 		} else {
 			this.reset_bt.img[0] = this.images.resetIcon_off;
 			this.reset_bt.img[1] = this.images.resetIcon_ov;
@@ -504,7 +504,7 @@ oFilterBox = function() {
 		if(typeof this.inbutbox != 'undefined') var old_x = this.inputbox.x;
 		var old_y = 0;
 		if(typeof this.inbutbox != 'undefined') var old_y = this.inputbox.y;
-		this.inputbox = new oInputbox(cFilterBox.w, cFilterBox.h, "", "Filter groups below ...", colors.normal_txt, 0, 0, colors.selected_bg, g_sendResponse, "brw", undefined, "browserFonts.italicplus2");
+		this.inputbox = new oInputbox(cFilterBox.w, cFilterBox.h, "", "过滤下列分组...", colors.normal_txt, 0, 0, colors.selected_bg, g_sendResponse, "brw", undefined, "browserFonts.italicplus2");
 		g_headerbar.RightTextLength = -1;
 				this.inputbox.autovalidation = true;
 		this.inputbox.visible = true;
@@ -526,7 +526,7 @@ oFilterBox = function() {
 		this.x = x;
 		this.y = y;
 
-		this.btn_left_margin = (brw.playlistName !== globalProperties.whole_library && !libraryfilter_state.isActive())
+		this.btn_left_margin = (brw.finishLoading && brw.playlistName !== globalProperties.whole_library)
 			? 0
 			: -7;
 
@@ -720,9 +720,9 @@ oPlaylistManager = function (parentObjName) {
         gr.DrawLine(this.x+20, this.y + this.headerHeight-6, this.x+this.w-25, this.y+this.headerHeight-6, 1.0, colors.pm_item_separator_line);
 
 		if(this.ishoverHeader)
-			gr.GdiDrawText("Create New Playlist", browserFonts.normal, colors.normal_txt, this.x+20, this.y+17, this.w-20, this.headerHeight, DT_VCENTER | DT_NOPREFIX);
+			gr.GdiDrawText("创建新播放列表", browserFonts.normal, colors.normal_txt, this.x+20, this.y+17, this.w-20, this.headerHeight, DT_VCENTER | DT_NOPREFIX);
 		else
-			gr.GdiDrawText("Send to ...", browserFonts.italicplus1, colors.normal_txt, this.x+20, this.y+17, this.w-20, this.headerHeight, DT_VCENTER | DT_NOPREFIX);
+			gr.GdiDrawText("发送到...", browserFonts.italicplus1, colors.normal_txt, this.x+20, this.y+17, this.w-20, this.headerHeight, DT_VCENTER | DT_NOPREFIX);
 
         // if drag over playlist header => add items to a new playlist
          if((g_dragA || g_dragR) && this.ishoverHeader) {
@@ -965,7 +965,7 @@ oRow = function(metadb,itemIndex) {
 		Tags = TagsString.replace(/\r?\n/gm, ' ').split(" ^^ ");
 		
 		this.artist = Tags[0];
-		if(this.artist=="?") this.artist="Unknown artist";
+		if(this.artist=="?") this.artist="未知艺术家";
 		this.discnumber = Tags[1];
 		this.tracknumber = Tags[2];
 		this.tracknumber = parseInt(this.tracknumber, 10);
@@ -980,7 +980,7 @@ oRow = function(metadb,itemIndex) {
 
 		if(Tags[6]) this.playcount = Tags[6];
 		else this.playcount = ""
-		if(!properties.show2lines && properties.showPlaycount) this.playcount = this.playcount.replace(" plays","");
+		if(!properties.show2lines && properties.showPlaycount) this.playcount = this.playcount.replace(" 次播放","");
 	}
 	this.getTags();
 	this.repaint = () => {
@@ -998,7 +998,7 @@ oRow = function(metadb,itemIndex) {
 		var text_height = properties.show2lines ? Math.ceil(this.h/2) : this.h;
 		var text_y = properties.show2lines ? this.y+3 : this.y;
 			
-		if((properties.showArtistName || (properties.TFgrouping!="" && properties.TFgrouping.indexOf("artist%")==-1) || (this.artist!=brw.groups[g_showlist.idx].artist && this.artist!="Unknown artist"))) this.artist_text = this.artist;
+		if((properties.showArtistName || (properties.TFgrouping!="" && properties.TFgrouping.indexOf("artist%")==-1) || (this.artist!=brw.groups[g_showlist.idx].artist && this.artist!="未知艺术家"))) this.artist_text = this.artist;
 		else this.artist_text = "";
 
 		var duration = this.length;
@@ -1022,7 +1022,7 @@ oRow = function(metadb,itemIndex) {
 			var ratio = elapsed_seconds/this.length_seconds;
 			if(this.length=="ON AIR") {
 				var current_size = track_gradient_size+total_size;
-				duration = 'ON AIR';
+				duration = '广播';
 			} else var current_size = track_gradient_size+Math.round(total_size*ratio);
 			if(isNaN(current_size) || current_size<0) current_size = track_gradient_size+total_size;
 		}
@@ -1279,7 +1279,7 @@ oRow = function(metadb,itemIndex) {
 						plman.SetPlaylistFocusItemByHandle(plman.ActivePlaylist, this.metadb);
 						if(fb.IsPaused) fb.Stop();
 						plman.FlushPlaybackQueue();
-						fb.RunContextCommandWithMetadb("Add to playback queue", this.metadb);
+						fb.RunContextCommandWithMetadb("添加到播放队列", this.metadb);
 						fb.Play();
 					} else {
 						var PlaybackPlaylist = brw.getPlaybackPlaylist();
@@ -1291,7 +1291,7 @@ oRow = function(metadb,itemIndex) {
 						plman.FlushPlaybackQueue();
 						plman.AddPlaylistItemToPlaybackQueue(PlaybackPlaylist, this.itemIndex)
 						fb.Play();
-						//fb.RunContextCommandWithMetadb("Add to playback queue", this.metadb);
+						//fb.RunContextCommandWithMetadb("添加到播放队列", this.metadb);
 						//fb.Play();
 					}
                 }
@@ -1439,15 +1439,15 @@ oShowList = function(parentPanelName) {
 	this.cover_x = -1;
 	this.cover_y = -1;
 	this.links = {
-		album : new SimpleButton(0, 0, 0, 0, "albumLink", "Show this album", function () {
+		album : new SimpleButton(0, 0, 0, 0, "albumLink", "显示此专辑", function () {
 			scroll = scroll_ = 0;
 			quickSearch(g_showlist.pl[0],"album");
 		},false,false,false,ButtonStates.normal,255),
-		artist : new SimpleButton(0, 0, 0, 0, "artistLink", "Show all of this artist", function () {
+		artist : new SimpleButton(0, 0, 0, 0, "artistLink", "显示此艺术家的所有内容", function () {
 			scroll = scroll_ = 0;
 			quickSearch(g_showlist.pl[0],"artist");
 		},false,false,false,ButtonStates.normal,255),
-		genre : new SimpleButton(0, 0, 0, 0, "genreLink", "Show all of this genre", function () {
+		genre : new SimpleButton(0, 0, 0, 0, "genreLink", "显示此流派的所有内容", function () {
 			scroll = scroll_ = 0;
 			quickSearch(g_showlist.pl[0],"genre");
 		},false,false,false,ButtonStates.normal,255),
@@ -1604,7 +1604,7 @@ oShowList = function(parentPanelName) {
 				gb.SetSmoothingMode(0);
 			this.play_img.ReleaseGraphics(gb);
 			if(typeof(this.play_bt) == "undefined") {
-				this.play_bt = new button(this.play_img, this.play_img, this.play_img,"showlist_play","Play album");
+				this.play_bt = new button(this.play_img, this.play_img, this.play_img,"showlist_play","播放专辑");
 			} else {
 				this.play_bt.img[0] = this.closeTracklist_off;
 				this.play_bt.img[1] = this.closeTracklist_ov;
@@ -1649,7 +1649,7 @@ oShowList = function(parentPanelName) {
 			this.closeTracklist_ov.ReleaseGraphics(gb);
 
 			if(typeof(this.close_bt) == "undefined") {
-				this.close_bt = new button(this.closeTracklist_off, this.closeTracklist_ov, this.closeTracklist_ov,"showlist_close","Close tracklist");
+				this.close_bt = new button(this.closeTracklist_off, this.closeTracklist_ov, this.closeTracklist_ov,"showlist_close","关闭音轨列表");
 			} else {
 				this.close_bt.img[0] = this.closeTracklist_off;
 				this.close_bt.img[1] = this.closeTracklist_ov;
@@ -1716,7 +1716,7 @@ oShowList = function(parentPanelName) {
 			this.prevColumn_ov.ReleaseGraphics(gb);
 
 			if(typeof(this.prev_bt) == "undefined") {
-				this.prev_bt = new button(this.prevColumn_off, this.prevColumn_ov, this.prevColumn_ov,"showlist_prev","Show previous tracks");
+				this.prev_bt = new button(this.prevColumn_off, this.prevColumn_ov, this.prevColumn_ov,"showlist_prev","显示前面的音轨");
 			} else {
 				this.prev_bt.img[0] = this.prevColumn_off;
 				this.prev_bt.img[1] = this.prevColumn_ov;
@@ -1724,7 +1724,7 @@ oShowList = function(parentPanelName) {
 			}
 
 			if(typeof(this.next_bt) == "undefined") {
-				this.next_bt = new button(this.nextColumn_off, this.nextColumn_ov, this.nextColumn_ov,"showlist_next","Show next tracks");
+				this.next_bt = new button(this.nextColumn_off, this.nextColumn_ov, this.nextColumn_ov,"showlist_next","显示后面的音轨");
 			} else {
 				this.next_bt.img[0] = this.nextColumn_off;
 				this.next_bt.img[1] = this.nextColumn_ov;
@@ -1859,7 +1859,7 @@ oShowList = function(parentPanelName) {
 			this.discnumber = Tags[2];
 			this.date = Tags[3];
 			this.genre = Tags[4];
-			this.total_tracks = pl_count+(pl_count>1?" tracks":" track");
+			this.total_tracks = pl_count+(pl_count>1?" 音轨":" 音轨");
 		} else {
 			//TagsString = TF.showlistReduced.EvalWithMetadb(this.pl[0]);
 			//Tags = TagsString.split(" ^^ ");
@@ -1870,7 +1870,7 @@ oShowList = function(parentPanelName) {
 			if(brw.groups[this.idx].date!="?" && !brw.custom_groupby) this.date = ' ('+brw.groups[this.idx].date+')';
 			else this.date = '';
 			this.genre = brw.groups[this.idx].genre;
-			this.total_tracks = pl_count+(pl_count>1?" tracks":" track");
+			this.total_tracks = pl_count+(pl_count>1?" 音轨":" 音轨");
 		}
 
 		this.firstRow = this.album+this.discnumber+this.date;
@@ -2077,7 +2077,7 @@ oShowList = function(parentPanelName) {
 			time = brw.groups[this.idx].length;
 
 			if(time>0) this.length = brw.FormatTime(time);
-			else this.length = 'ON AIR';
+			else this.length = '广播';
 
 			this.getHeaderInfos(false);
 		}
@@ -2621,7 +2621,7 @@ oHeaderBar = function(name) {
 		
 
 		if(typeof(this.hide_filters_bt) == "undefined") {
-			this.hide_filters_bt = new button(this.hide_bt_off, this.hide_bt_ov, this.hide_bt_ov,"hide_filters", "Show left menu");
+			this.hide_filters_bt = new button(this.hide_bt_off, this.hide_bt_ov, this.hide_bt_ov,"hide_filters", "显示左侧菜单");
 		} else {
 			this.hide_filters_bt.update(this.hide_bt_off, this.hide_bt_ov, this.hide_bt_ov);
 		}
@@ -2656,7 +2656,7 @@ oHeaderBar = function(name) {
 		this.full_library_hover = gdi.LoadSVG(theme_img_path + "\\icons"+icon_theme_subfolder+"\\full_library_hover.svg",size);	
 		
 		if(typeof(this.FullLibraryButton) == "undefined") {
-			this.FullLibraryButton = new button(this.full_library_off, this.full_library_hover, this.full_library_off,"fulllibrary","Show whole library");
+			this.FullLibraryButton = new button(this.full_library_off, this.full_library_hover, this.full_library_off,"fulllibrary","显示全部媒体库");
 		} else {
 			this.FullLibraryButton.img[0] = this.full_library_off;
 			this.FullLibraryButton.img[1] = this.full_library_hover;
@@ -2726,11 +2726,11 @@ oHeaderBar = function(name) {
 
 		if(typeof(this.GridModeButton) == "undefined") {
 			if(properties.CoverGridNoText)
-				this.GridModeButton = new button(this.grid_mode_on, this.grid_mode_on_hover, this.grid_mode_on,"gridmode","Display mode");
+				this.GridModeButton = new button(this.grid_mode_on, this.grid_mode_on_hover, this.grid_mode_on,"gridmode","显示模式");
 			else if(properties.circleMode)
-				this.GridModeButton = new button(this.grid_mode_off_circle, this.grid_mode_off_circle_hover, this.grid_mode_off_circle,"gridmode","Display mode");
+				this.GridModeButton = new button(this.grid_mode_off_circle, this.grid_mode_off_circle_hover, this.grid_mode_off_circle,"gridmode","显示模式");
 			else
-				this.GridModeButton = new button(this.grid_mode_off, this.grid_mode_off_hover, this.grid_mode_off,"gridmode","Display mode");
+				this.GridModeButton = new button(this.grid_mode_off, this.grid_mode_off_hover, this.grid_mode_off,"gridmode","显示模式");
 		} else {
 			if(properties.CoverGridNoText){
 				this.GridModeButton.img[0] = this.grid_mode_on;
@@ -2768,7 +2768,7 @@ oHeaderBar = function(name) {
         this.settings_hover = this.settings_hover;
 
 		if(typeof(this.SettingsButton) == "undefined") {
-			this.SettingsButton = new button(this.settings_off, this.settings_hover, this.settings_off,"settings_bt","Settings...");
+			this.SettingsButton = new button(this.settings_off, this.settings_hover, this.settings_off,"settings_bt","设置...");
 		} else {
 			this.SettingsButton.img[0] = this.settings_off;
 			this.SettingsButton.img[1] = this.settings_hover;
@@ -2789,15 +2789,18 @@ oHeaderBar = function(name) {
 		//bottom line
 		gr.FillSolidRect(0, this.h, ww, 1,colors.headerbar_line);
 
-		if(brw.playlistName != globalProperties.whole_library && !libraryfilter_state.isActive()) {
-			this.FullLibraryButton.hide = false;
-			if(properties.displayToggleBtns){
+		var show_full_library_button = brw.finishLoading && brw.playlistName != globalProperties.whole_library;
+		this.FullLibraryButton.hide = !show_full_library_button;
+		if (!show_full_library_button) this.FullLibraryButton.state = ButtonStates.normal;
+		if (show_full_library_button) {
+			if(properties.displayToggleBtns && !libraryfilter_state.isActive()){
 				this.hide_filters_bt.hide = false;
 				this.hide_filters_bt.draw(gr, this.x, this.y, 255);
 				this.btn_left_margin = EoleScaling.scale(30);
 				this.FullLibraryButton.draw(gr,this.MarginLeft+EoleScaling.scale(4),this.padding_top-2,255);
 			}
 			else {
+				this.hide_filters_bt.hide = true;
 				this.btn_left_margin = EoleScaling.scale(24);
 				this.FullLibraryButton.draw(gr,this.MarginLeft-3,this.padding_top-2,255);
 			}
@@ -2806,9 +2809,11 @@ oHeaderBar = function(name) {
 				this.hide_filters_bt.hide = false;
 				this.hide_filters_bt.draw(gr, this.x, this.y, 255);
 				this.btn_left_margin = EoleScaling.scale(10);
-			} else this.btn_left_margin = EoleScaling.scale(4);
+			} else {
+				this.hide_filters_bt.hide = true;
+				this.btn_left_margin = EoleScaling.scale(4);
+			}
 		} else {
-			this.FullLibraryButton.hide = true;
 			this.hide_filters_bt.hide = true;
 			this.btn_left_margin = EoleScaling.scale(4);
 		}
@@ -2845,7 +2850,7 @@ oHeaderBar = function(name) {
 			gr.GdiDrawText(this.mainTxt, browserFonts.italicplus2, colors.normal_txt, this.mainTxtX, 1, this.mainTxtSpace, this.h-2, DT_VCENTER | DT_END_ELLIPSIS | DT_CALCRECT | DT_NOPREFIX);
 		}
 		if(covers_loading_progress<101 && properties.show_covers_progress)
-			gr.GdiDrawText("Cover loading progress: "+covers_loading_progress+"%", browserFonts.italicmin1, colors.faded_txt, this.mainTxtX, 0, ww+EoleScaling.scale(60)-this.resize_bt_w-this.rightpadding-this.MarginRight-this.mainTxtX-gridmode_width, this.h, DT_VCENTER | DT_RIGHT | DT_CALCRECT | DT_NOPREFIX | DT_END_ELLIPSIS);
+			gr.GdiDrawText("封面加载进度："+covers_loading_progress+"%", browserFonts.italicmin1, colors.faded_txt, this.mainTxtX, 0, ww+EoleScaling.scale(60)-this.resize_bt_w-this.rightpadding-this.MarginRight-this.mainTxtX-gridmode_width, this.h, DT_VCENTER | DT_RIGHT | DT_CALCRECT | DT_NOPREFIX | DT_END_ELLIPSIS);
 		else
 			gr.GdiDrawText(this.timeTxt+this.itemsTxt, browserFonts.italicmin1, colors.faded_txt, this.mainTxtX, 0, ww+EoleScaling.scale(60)-this.resize_bt_w-this.rightpadding-this.MarginRight-this.mainTxtX-gridmode_width, this.h, DT_VCENTER | DT_RIGHT | DT_END_ELLIPSIS | DT_CALCRECT | DT_NOPREFIX);
 	}
@@ -2859,22 +2864,22 @@ oHeaderBar = function(name) {
 		if(brw.finishLoading) {
 			if(brw.playlistItemCount) {
 				if(g_filterbox.isActive) {
-					this.itemsTxt=((properties.showTotalTime)?',  ':'')+g_filterbox.filtered_tracks_count+' track'+((g_filterbox.filtered_tracks_count>1)?"s":"")+',  '+brw.groups_draw.length+' group'+((brw.groups_draw.length>1)?"s":"");
+					this.itemsTxt=((properties.showTotalTime)?',  ':'')+g_filterbox.filtered_tracks_count+' 音轨'+',  '+brw.groups_draw.length+' 分组 ';
 					time_total = g_filterbox.filtered_tracks_time;
 				} else {
-					this.itemsTxt=((properties.showTotalTime)?',  ':'')+brw.playlistItemCount+' track'+((brw.playlistItemCount>1)?"s":"")+',  '+brw.groups_draw.length+' group'+((brw.groups_draw.length>1)?"s":"");
+					this.itemsTxt=((properties.showTotalTime)?',  ':'')+brw.playlistItemCount+' 音轨'+',  '+brw.groups_draw.length+' 分组 ';
 					time_total = brw.totalTime;
 				}
 				
 				if(!properties.showTotalTime) this.timeTxt = '';
 				else if(brw.totalTime>0) this.timeTxt = brw.FormatTime(time_total);
-				else this.timeTxt = 'ON AIR';					
+				else this.timeTxt = '广播';					
 
 				// Main Text, Left justified
 				if(brw.playlistName==globalProperties.whole_library){
 					this.mainTxt=globalProperties.whole_library;
 				} else if(brw.playlistName!=globalProperties.selection_playlist && brw.playlistName!=globalProperties.playing_playlist){
-					this.mainTxt='Playlist : '+brw.playlistName;
+					this.mainTxt='播放列表：'+brw.playlistName;
 				} else if(brw.albumName!="" && brw.albumName!="?") {
 					if(brw.date!="" && brw.date!="?") var albumName = brw.albumName + ' (' + brw.date + ')';
 					else var albumName = brw.albumName
@@ -2886,22 +2891,22 @@ oHeaderBar = function(name) {
 					this.mainTxt=brw.genreName;
 				} else if(brw.playlistName==globalProperties.selection_playlist || brw.playlistName==globalProperties.playing_playlist){
 					if(brw.date!="" && brw.date!="?") {
-						this.mainTxt='Date : '+brw.date;
-					} else this.mainTxt='Mixed selection';
+						this.mainTxt='日期：'+brw.date;
+					} else this.mainTxt='混合选择';
 				}
 				else {
-					this.mainTxt='Playlist : '+brw.playlistName;
+					this.mainTxt='播放列表：'+brw.playlistName;
 				}
 			} else if(brw.playlistName==globalProperties.selection_playlist || brw.playlistName==globalProperties.playing_playlist) {
 				this.mainTxt=''+brw.playlistName;
-				this.itemsTxt='Empty selection';
+				this.itemsTxt='未选择';
 			} else {
-				this.mainTxt='Playlist : '+brw.playlistName;
-				this.itemsTxt='Empty Playlist';
+				this.mainTxt='播放列表：'+brw.playlistName;
+				this.itemsTxt='空播放列表';
 			}
-			if(brw.SourcePlaylistIdx==plman.PlayingPlaylist) this.mainTxt+= ' (playing)';
+			if(brw.SourcePlaylistIdx==plman.PlayingPlaylist) this.mainTxt+= ' (正在播放)';
 		} else {
-				this.mainTxt='Loading ...';
+				this.mainTxt='加载中...';
 				this.itemsTxt='';
 		}
 		g_filterbox.inputbox.empty_text = ''+this.mainTxt+'';
@@ -2938,7 +2943,7 @@ oHeaderBar = function(name) {
 				}
                 break;
             case "lbtn_dblclk":
-				if((brw.playlistName != globalProperties.whole_library && !libraryfilter_state.isActive())  && this.FullLibraryButton.state == ButtonStates.hover) {
+				if(!this.FullLibraryButton.hide && brw.playlistName != globalProperties.whole_library && this.FullLibraryButton.state == ButtonStates.hover) {
 					//g_avoid_on_playlist_switch = true;
 					g_history.fullLibrary();
 					g_history.reset();
@@ -2974,17 +2979,17 @@ oHeaderBar = function(name) {
 	this.append_sort_menu = function(basemenu,actions){
 	//	if(!plman.IsAutoPlaylist(plman.ActivePlaylist)){
 			var SortMenu = window.CreatePopupMenu(); //Custom Entries
-			SortMenu.AppendTo(basemenu, MF_STRING, "Sort By");
+			SortMenu.AppendTo(basemenu, MF_STRING, "排序方式");
 
-			SortMenu.AppendMenuItem(MF_STRING, 2999, "Don't sort (Playing order)");
+			SortMenu.AppendMenuItem(MF_STRING, 2999, "不排序（播放顺序）");
 			SortMenu.AppendMenuSeparator();
-			SortMenu.AppendMenuItem(MF_STRING, 3000, "Artist / Album / Tracknumber");
-			SortMenu.AppendMenuItem(MF_STRING, 3001, "Title");
-			SortMenu.AppendMenuItem(MF_STRING, 3002, "Tracknumber");
-			SortMenu.AppendMenuItem(MF_STRING, 3003, "Date");
-			SortMenu.AppendMenuItem(MF_STRING, 3004, "Date added to library (Newest first)");
-			SortMenu.AppendMenuItem(MF_STRING, 3005, "Track rating");			
-			SortMenu.AppendMenuItem(MF_STRING, 3006, "Custom titleformat...");
+			SortMenu.AppendMenuItem(MF_STRING, 3000, "艺术家 / 专辑 / 音轨号");
+			SortMenu.AppendMenuItem(MF_STRING, 3001, "标题");
+			SortMenu.AppendMenuItem(MF_STRING, 3002, "音轨号");
+			SortMenu.AppendMenuItem(MF_STRING, 3003, "日期");
+			SortMenu.AppendMenuItem(MF_STRING, 3004, "添加到媒体库的日期（最新优先）");
+			SortMenu.AppendMenuItem(MF_STRING, 3005, "音轨评级");			
+			SortMenu.AppendMenuItem(MF_STRING, 3006, "自定义标题格式...");
 
 			checked_item=0;
 			switch (true) {
@@ -3016,12 +3021,12 @@ oHeaderBar = function(name) {
 			SortMenu.CheckMenuRadioItem(2999, 3006, checked_item);
 			SortMenu.AppendMenuSeparator();
 
-			SortMenu.AppendMenuItem(MF_STRING, 3007, "Randomize");
+			SortMenu.AppendMenuItem(MF_STRING, 3007, "随机");
 			SortMenu.AppendMenuSeparator();
-			SortMenu.AppendMenuItem(MF_STRING, 3008, "Reverse sort order");
+			SortMenu.AppendMenuItem(MF_STRING, 3008, "反转排序");
 			SortMenu.CheckMenuItem(3008, properties.SortDescending);
 			SortMenu.AppendMenuSeparator();
-			SortMenu.AppendMenuItem(MF_STRING, 3009, "Set current sorting as default");
+			SortMenu.AppendMenuItem(MF_STRING, 3009, "将当前排序设为默认");
 			SortMenu.CheckMenuItem(3009, (brw.currentSorting==properties.TFsorting_default));
 
 			actions[2999] = function(){
@@ -3068,7 +3073,7 @@ oHeaderBar = function(name) {
 			}			
 			actions[3006] = function(){
 				try {
-					new_TFsorting = utils.InputBox(window.ID, "Enter a title formatting script.\nYou can use the full foobar2000 title formatting syntax here.\n\nSee http://tinyurl.com/lwhay6f\nfor informations about foobar title formatting.", "Custom Sort Order", brw.currentSorting, true);
+					new_TFsorting = utils.InputBox(window.ID, "输入标题格式化脚本。\n此处可使用完整的 foobar2000 标题格式化语法。\n\n查看 http://tinyurl.com/lwhay6f\n了解 foobar 标题格式化。", "自定义排序", brw.currentSorting, true);
 					if (!(new_TFsorting == "" || typeof new_TFsorting == 'undefined')) {
 						properties.TFsorting = new_TFsorting;
 						window.SetProperty("MAINPANEL Library Sort TitleFormat", properties.TFsorting);
@@ -3103,12 +3108,12 @@ oHeaderBar = function(name) {
 	}
 	this.append_group_menu = function(basemenu,actions){
 		var GroupMenu = window.CreatePopupMenu(); //Custom Entries
-		GroupMenu.AppendTo(basemenu, MF_STRING, "Group By");
+		GroupMenu.AppendTo(basemenu, MF_STRING, "分组依据");
 
-		GroupMenu.AppendMenuItem(MF_STRING, 4000, "Default (Album, artist)");
-		GroupMenu.AppendMenuItem(MF_STRING, 4001, "Custom titleformat...");
+		GroupMenu.AppendMenuItem(MF_STRING, 4000, "默认 (专辑, 艺术家)");
+		GroupMenu.AppendMenuItem(MF_STRING, 4001, "自定义标题格式...");
 		GroupMenu.AppendMenuSeparator();
-		GroupMenu.AppendMenuItem(MF_STRING, 4002, "Combine all tracks of a multi-disc album");
+		GroupMenu.AppendMenuItem(MF_STRING, 4002, "合并含多张碟片专辑的所有音轨");
 		GroupMenu.CheckMenuItem(4002, properties.SingleMultiDisc);
 		checked_item=0;
 		switch (true) {
@@ -3132,10 +3137,10 @@ oHeaderBar = function(name) {
 		actions[4001] = function(){
 			try {
 				var currrent_grouping_splitted = brw.current_grouping.split(" ^^ ");
-				customGraphicBrowserGrouping("Custom Grouping"
-									,"<div class='titleBig'>Custom Grouping</div><div class='separator'></div><br/>Enter a title formatting script for each line of text labelling a group. Note that it won't sort the tracks, it will group two consecutive tracks when their 2 lines defined there are equal.\nYou can use the full foobar2000 title formatting syntax here.<br/><a href=\"http://tinyurl.com/lwhay6f\" target=\"_blank\">Click here</a> for informations about foobar title formatting. (http://tinyurl.com/lwhay6f)<br/>"
+				customGraphicBrowserGrouping("自定义分组"
+									,"<div class='titleBig'>自定义分组</div><div class='separator'></div><br/>为分组的每一行文字输入标题格式化脚本。注意：它不会对音轨排序，而是在相邻两行内容相同时把这两首音轨归为一组。\n此处可使用完整的 foobar2000 标题格式化语法。<br/><a href=\"http://tinyurl.com/lwhay6f\" target=\"_blank\">点击此处</a> 了解 foobar 标题格式化。 (http://tinyurl.com/lwhay6f)<br/>"
 									,''
-									,'First line of a group (default is %album artist%):##Second line (default is %album%, leave it empty to show the tracks count):'
+									,'分组第一行（默认为 %album artist%）：##第二行（默认为 %album%，留空则显示音轨数量）：'
 									,currrent_grouping_splitted[0]+'##'+currrent_grouping_splitted[1]);
 			} catch(e) {
 			}
@@ -3149,13 +3154,13 @@ oHeaderBar = function(name) {
 	}
 	this.append_properties_menu = function(basemenu,actions){
 		basemenu.AppendMenuSeparator();
-		if(fb.IsPlaying) basemenu.AppendMenuItem(MF_STRING, 802, "Show now playing");
-		basemenu.AppendMenuItem(MF_STRING, 803, "Play all");
+		if(fb.IsPlaying) basemenu.AppendMenuItem(MF_STRING, 802, "显示当前播放");
+		basemenu.AppendMenuItem(MF_STRING, 803, "播放全部");
 		//basemenu.AppendMenuSeparator();
 				
 		//basemenu.AppendMenuItem(MF_STRING, 801, "Tracks properties");		
 		actions[801] = function(){
-			fb.RunContextCommandWithMetadb("Properties", plman.GetPlaylistItems(brw.getSourcePlaylist()), 0);
+			fb.RunContextCommandWithMetadb("属性", plman.GetPlaylistItems(brw.getSourcePlaylist()), 0);
 		}
 		actions[802] = function(){
 			brw.focus_on_nowplaying(fb.GetNowPlaying());
@@ -3171,7 +3176,7 @@ oHeaderBar = function(name) {
 		if (typeof x == "undefined") x=this.MarginLeft-7;
 		if (typeof y == "undefined") y=this.padding_top+28;
 
-		basemenu.AppendMenuItem(MF_STRING, 1, "Settings...");
+		basemenu.AppendMenuItem(MF_STRING, 1, "设置...");
 		basemenu.AppendMenuSeparator();
 
 		this.append_sort_menu(basemenu, actions);
@@ -3182,10 +3187,10 @@ oHeaderBar = function(name) {
 
 		if(utils.IsKeyPressed(VK_SHIFT)) {
 			basemenu.AppendMenuSeparator();
-			basemenu.AppendMenuItem(MF_STRING, 3100, "Properties ");
-			basemenu.AppendMenuItem(MF_STRING, 3101, "Configure...");
+			basemenu.AppendMenuItem(MF_STRING, 3100, "属性 ");
+			basemenu.AppendMenuItem(MF_STRING, 3101, "配置...");
 			basemenu.AppendMenuSeparator();
-			basemenu.AppendMenuItem(MF_STRING, 3102, "Reload");
+			basemenu.AppendMenuItem(MF_STRING, 3102, "重新加载");
 		}
 
 		idx = 0;
@@ -3262,185 +3267,185 @@ function draw_settings_menu(x,y,right_align,sort_group){
 		g_headerbar.append_group_menu(_menu, actions);
 		_menu.AppendMenuSeparator();
 	}
-	_menu.AppendMenuItem(MF_STRING, 10, "Follow now playing (right playlist hidden)");
+	_menu.AppendMenuItem(MF_STRING, 10, "跟随当前播放（右侧播放列表隐藏）");
 	_menu.CheckMenuItem(10, properties.followNowPlaying);
-	_menu.AppendMenuItem(MF_STRING, 31, "Show tooltips");
+	_menu.AppendMenuItem(MF_STRING, 31, "显示工具提示");
 	_menu.CheckMenuItem(31, properties.showToolTip);
 
-	_NowPlaying.AppendMenuItem(MF_GRAYED, 0, "Right playlist visible:");
+	_NowPlaying.AppendMenuItem(MF_GRAYED, 0, "右侧播放列表显示：");
 	_NowPlaying.AppendMenuSeparator();
-	_NowPlaying.AppendMenuItem(MF_STRING, 51, "Show in library");
-	_NowPlaying.AppendMenuItem(MF_STRING, 52, "Show in playing playlist");
+	_NowPlaying.AppendMenuItem(MF_STRING, 51, "在媒体库中显示");
+	_NowPlaying.AppendMenuItem(MF_STRING, 52, "在当前播放列表中显示");
 	_NowPlaying.CheckMenuRadioItem(51, 52, (properties.showInLibrary_RightPlaylistOn) ? 51 : 52);
 	_NowPlaying.AppendMenuSeparator();
-	_NowPlaying.AppendMenuItem(MF_GRAYED, 0, "Right playlist hidden:");
+	_NowPlaying.AppendMenuItem(MF_GRAYED, 0, "右侧播放列表隐藏：");
 	_NowPlaying.AppendMenuSeparator();
-	_NowPlaying.AppendMenuItem(MF_STRING, 53, "Show in library");
-	_NowPlaying.AppendMenuItem(MF_STRING, 54, "Show in playing playlist");
+	_NowPlaying.AppendMenuItem(MF_STRING, 53, "在媒体库中显示");
+	_NowPlaying.AppendMenuItem(MF_STRING, 54, "在当前播放列表中显示");
 	_NowPlaying.CheckMenuRadioItem(53, 54, (properties.showInLibrary_RightPlaylistOff) ? 53 : 54);
-	_NowPlaying.AppendTo(_menu,MF_STRING, '"Show now playing" behavior');
+	_NowPlaying.AppendTo(_menu,MF_STRING, '"显示当前播放" 行为');
 
 	_menu.AppendMenuSeparator();
-	_menuHeaderBar.AppendMenuItem(MF_STRING, 27, "Show");
+	_menuHeaderBar.AppendMenuItem(MF_STRING, 27, "显示");
 	_menuHeaderBar.CheckMenuItem(27, properties.showheaderbar);
 	_menuHeaderBar.AppendMenuSeparator();
 
-	_filterMenu.AppendMenuItem((!properties.showheaderbar)?MF_DISABLED:MF_STRING, 30, "Show")
+	_filterMenu.AppendMenuItem((!properties.showheaderbar)?MF_DISABLED:MF_STRING, 30, "显示")
 	_filterMenu.CheckMenuItem(30, properties.showFilterBox);
-	_filterMenu.AppendMenuItem(MF_STRING, 50, "Filter also the tracks (slow down a little bit the search)");
+	_filterMenu.AppendMenuItem(MF_STRING, 50, "同时过滤音轨（会略微降低搜索速度）");
 	_filterMenu.CheckMenuItem(50, properties.filterBox_filter_tracks);
-	_filterMenu.AppendTo(_menuHeaderBar,MF_STRING, "Filter field");
+	_filterMenu.AppendTo(_menuHeaderBar,MF_STRING, "过滤栏");
 
-	_menuHeaderBar.AppendMenuItem((!properties.showheaderbar)?MF_DISABLED:MF_STRING, 41, "Show total time");
+	_menuHeaderBar.AppendMenuItem((!properties.showheaderbar)?MF_DISABLED:MF_STRING, 41, "显示总时长");
 	_menuHeaderBar.CheckMenuItem(41, properties.showTotalTime);
-	_menuHeaderBar.AppendMenuItem((!properties.showheaderbar)?MF_DISABLED:MF_STRING, 42, "Show cover resizer");
+	_menuHeaderBar.AppendMenuItem((!properties.showheaderbar)?MF_DISABLED:MF_STRING, 42, "显示封面缩放条");
 	_menuHeaderBar.CheckMenuItem(42, properties.showCoverResizer);
-	_menuHeaderBar.AppendMenuItem((!properties.showheaderbar)?MF_DISABLED:MF_STRING, 55, "Show display mode button");
+	_menuHeaderBar.AppendMenuItem((!properties.showheaderbar)?MF_DISABLED:MF_STRING, 55, "显示“显示模式”按钮");
 	_menuHeaderBar.CheckMenuItem(55, properties.showGridModeButton);
-	_menuHeaderBar.AppendTo(_menu,MF_STRING, "Header bar");
+	_menuHeaderBar.AppendTo(_menu,MF_STRING, "标题栏");
 
-	_menuFilters.AppendMenuItem(MF_STRING, 40, (!libraryfilter_state.isActive())?"Show":"Hide");
-	_menuFilters.AppendMenuItem(MF_STRING, 39, "Show toggle button");
+	_menuFilters.AppendMenuItem(MF_STRING, 40, (!libraryfilter_state.isActive())?"显示":"隐藏");
+	_menuFilters.AppendMenuItem(MF_STRING, 39, "显示切换按钮");
 	_menuFilters.CheckMenuItem(39, properties.displayToggleBtns);
-	_menuFilters.AppendTo(_menu,MF_STRING, "Left menu");
+	_menuFilters.AppendTo(_menu,MF_STRING, "左侧菜单");
 
-	_menuGroupDisplay.AppendMenuItem(MF_STRING, 100, "Square Artwork");
-	_menuGroupDisplay.AppendMenuItem(MF_STRING, 101, "Circle Artwork");
-	_menuGroupDisplay.AppendMenuItem(MF_STRING, 102, "Grid mode, no padding, no labels");
+	_menuGroupDisplay.AppendMenuItem(MF_STRING, 100, "方形封面");
+	_menuGroupDisplay.AppendMenuItem(MF_STRING, 101, "圆形封面");
+	_menuGroupDisplay.AppendMenuItem(MF_STRING, 102, "网格模式（无边距，无按钮）");
 	_menuGroupDisplay.CheckMenuRadioItem(100, 102, (properties.CoverGridNoText) ? 102 : (properties.circleMode) ? 101 : 100);
 	_menuGroupDisplay.AppendMenuSeparator();
 
-	_dateMenu.AppendMenuItem(MF_STRING, 25, "Show");
+	_dateMenu.AppendMenuItem(MF_STRING, 25, "显示");
 	_dateMenu.CheckMenuItem(25, properties.showdateOverCover);
-	_dateMenu.AppendMenuItem(MF_STRING, 49, "Try to extract and display only the year");
+	_dateMenu.AppendMenuItem(MF_STRING, 49, "尝试提取并仅显示年份");
 	_dateMenu.CheckMenuItem(49, properties.extractYearFromDate);
-	_dateMenu.AppendTo(_menuGroupDisplay,MF_STRING, "Date over album art");
+	_dateMenu.AppendTo(_menuGroupDisplay,MF_STRING, "专辑封面显示日期");
 
-	_menuGroupDisplay.AppendMenuItem(MF_STRING, 26, "Show disc number over album art");
+	_menuGroupDisplay.AppendMenuItem(MF_STRING, 26, "专辑封面显示碟片编号");
 	_menuGroupDisplay.CheckMenuItem(26, properties.showDiscNbOverCover);
-	_menuGroupDisplay.AppendMenuItem(MF_STRING, 46, "Animate while showing now playing");
+	_menuGroupDisplay.AppendMenuItem(MF_STRING, 46, "显示当前播放内容时启用动画");
 	_menuGroupDisplay.CheckMenuItem(46, properties.animateShowNowPlaying);
 	_menuGroupDisplay.AppendMenuSeparator();
 
-	_menuGroupDisplay.AppendMenuItem((properties.CoverGridNoText | properties.circleMode)?MF_GRAYED:MF_STRING, 38, "Center text");
+	_menuGroupDisplay.AppendMenuItem((properties.CoverGridNoText | properties.circleMode)?MF_GRAYED:MF_STRING, 38, "文本居中");
 	_menuGroupDisplay.CheckMenuItem(38, properties.centerText);
-	_menuCoverShadow.AppendMenuItem(MF_STRING, 47, "Show a shadow under artwork");
+	_menuCoverShadow.AppendMenuItem(MF_STRING, 47, "在封面下显示阴影");
 	_menuCoverShadow.CheckMenuItem(47, properties.showCoverShadow);
-	_menuCoverShadow.AppendMenuItem(MF_STRING, 48, "Set shadow opacity (current:"+properties.default_CoverShadowOpacity+")");
-	_menuCoverShadow.AppendTo(_menuGroupDisplay,MF_STRING, "Covers shadow");
+	_menuCoverShadow.AppendMenuItem(MF_STRING, 48, "设置阴影透明度（当前："+properties.default_CoverShadowOpacity+")");
+	_menuCoverShadow.AppendTo(_menuGroupDisplay,MF_STRING, "封面阴影");
 
-	_menuGroupDisplay.AppendTo(_menu,MF_STRING, "Covers grid");
+	_menuGroupDisplay.AppendTo(_menu,MF_STRING, "封面网格");
 
-	_menuTracklist.AppendMenuItem(MF_STRING, 11, "Activate tracklist");
+	_menuTracklist.AppendMenuItem(MF_STRING, 11, "激活音轨列表");
 	_menuTracklist.CheckMenuItem(11, properties.expandInPlace);
 	/*_menuTracklist.AppendMenuItem(MF_STRING, 45, "Expand on hover cover");
 	_menuTracklist.CheckMenuItem(45, properties.expandOnHover);	*/
-	_menuTracklist.AppendMenuItem(MF_STRING, 13, "Animate opening");
+	_menuTracklist.AppendMenuItem(MF_STRING, 13, "展开动画");
 	_menuTracklist.CheckMenuItem(13, properties.smooth_expand_value>0);
-	_menuTracklist.AppendMenuItem(MF_STRING, 14, "Display only one column");
+	_menuTracklist.AppendMenuItem(MF_STRING, 14, "仅显示一列");
 	_menuTracklist.CheckMenuItem(14, properties.showlistOneColumn);
-	_menuTracklist.AppendMenuItem(MF_STRING, 15, "Horizontal scrollbar");
+	_menuTracklist.AppendMenuItem(MF_STRING, 15, "水平滚动条");
 	_menuTracklist.CheckMenuItem(15, properties.showlistScrollbar);
 	_menuTracklist.AppendMenuSeparator();
 	
-	_menuCover.AppendMenuItem(MF_STRING, 80, "Always");
+	_menuCover.AppendMenuItem(MF_STRING, 80, "始终");
 	_menuCover.CheckMenuItem(80, properties.showlistShowCover==2);
-	_menuCover.AppendMenuItem(MF_STRING, 81, "When right sidebar doesn't already display it");
+	_menuCover.AppendMenuItem(MF_STRING, 81, "当右侧边栏未显示时");
 	_menuCover.CheckMenuItem(81, properties.showlistShowCover==1);
-	_menuCover.AppendMenuItem(MF_STRING, 82, "Never");
+	_menuCover.AppendMenuItem(MF_STRING, 82, "从不");
 	_menuCover.CheckMenuItem(82, properties.showlistShowCover==0);	
-	_menuCover.AppendTo(_menuTracklist,MF_STRING, "Show the cover on the right");
+	_menuCover.AppendTo(_menuTracklist,MF_STRING, "右侧显示封面");
 	
 	_menuTracklist.AppendMenuSeparator();
 
 	var custom_tag = properties.show2linesCustomTag!="";
-	_additionalInfos.AppendMenuItem(MF_STRING, 60, "Show infos on 2 rows");
+	_additionalInfos.AppendMenuItem(MF_STRING, 60, "显示双行信息");
 	_additionalInfos.CheckMenuItem(60, properties.show2lines);		
-	_additionalInfos.AppendMenuItem(MF_STRING, 61, "Customize 2nd row...");
+	_additionalInfos.AppendMenuItem(MF_STRING, 61, "自定义第二行...");
 	_additionalInfos.CheckMenuItem(61, custom_tag);	
 	if(properties.show2linesCustomTag!="")
-	_additionalInfos.AppendMenuItem(MF_STRING, 62, "Reset");
+	_additionalInfos.AppendMenuItem(MF_STRING, 62, "重置");
 	_additionalInfos.AppendMenuSeparator();
-	_additionalInfos.AppendMenuItem(custom_tag?MF_GRAYED:MF_STRING, 28, "Show artist name for each track");
+	_additionalInfos.AppendMenuItem(custom_tag?MF_GRAYED:MF_STRING, 28, "音轨显示艺术家名称");
 	_additionalInfos.CheckMenuItem(28, properties.showArtistName);
-	_additionalInfos.AppendMenuItem(custom_tag?MF_GRAYED:MF_STRING, 56, "Show play count");
+	_additionalInfos.AppendMenuItem(custom_tag?MF_GRAYED:MF_STRING, 56, "显示播放次数");
 	_additionalInfos.CheckMenuItem(56, properties.showPlaycount);
-	_additionalInfos.AppendMenuItem(custom_tag?MF_GRAYED:MF_STRING, 44, "Show codec");
+	_additionalInfos.AppendMenuItem(custom_tag?MF_GRAYED:MF_STRING, 44, "显示编码格式");
 	_additionalInfos.CheckMenuItem(44, properties.showCodec);
-	_additionalInfos.AppendMenuItem(custom_tag?MF_GRAYED:MF_STRING, 43, "Show bitrate");
+	_additionalInfos.AppendMenuItem(custom_tag?MF_GRAYED:MF_STRING, 43, "显示比特率");
 	_additionalInfos.CheckMenuItem(43, properties.showBitrate);
 	_additionalInfos.AppendMenuSeparator();
-	_additionalInfos.AppendMenuItem(MF_GRAYED, 0, "Displayed in this order:");
-	_additionalInfos.AppendMenuItem(MF_GRAYED, 0, "[Artist name] ([Playcount] - [Codec] - [Bitrate])");
+	_additionalInfos.AppendMenuItem(MF_GRAYED, 0, "按此顺序显示：");
+	_additionalInfos.AppendMenuItem(MF_GRAYED, 0, "[艺术家名称] ([播放次数] - [编解码器] - [比特率])");
 
 
-	_additionalInfos.AppendTo(_menuTracklist,MF_STRING, "Track details");
+	_additionalInfos.AppendTo(_menuTracklist,MF_STRING, "音轨详情");
 	
 	_menuTracklist.AppendMenuSeparator();
 
-	_menuGroupRow1.AppendMenuItem(MF_STRING, 300, "Default");
-	_menuGroupRow1.AppendMenuItem(MF_STRING, 301, "Custom title format...");
+	_menuGroupRow1.AppendMenuItem(MF_STRING, 300, "默认");
+	_menuGroupRow1.AppendMenuItem(MF_STRING, 301, "自定义标题格式...");
 	_menuGroupRow1.CheckMenuItem(300, !properties.groupCustomFirstRow);
 	_menuGroupRow1.CheckMenuItem(301, properties.groupCustomFirstRow);
 
-	_menuGroupRow2.AppendMenuItem(MF_STRING, 310, "Default");
-	_menuGroupRow2.AppendMenuItem(MF_STRING, 311, "Custom title format...");
+	_menuGroupRow2.AppendMenuItem(MF_STRING, 310, "默认");
+	_menuGroupRow2.AppendMenuItem(MF_STRING, 311, "自定义标题格式...");
 	_menuGroupRow2.CheckMenuItem(310, !properties.groupCustomSecondRow);
 	_menuGroupRow2.CheckMenuItem(311, properties.groupCustomSecondRow);
 
-	_menuGroupRow1.AppendTo(_menuGroupHeader,MF_STRING, "First Row");
-	_menuGroupRow2.AppendTo(_menuGroupHeader,MF_STRING, "Second Row");
+	_menuGroupRow1.AppendTo(_menuGroupHeader,MF_STRING, "第一行");
+	_menuGroupRow2.AppendTo(_menuGroupHeader,MF_STRING, "第二行");
 	//_menuGroupHeader.AppendMenuSeparator();
 	//_menuGroupHeader.AppendMenuItem(MF_STRING, 302, "Disable Header");
 	//_menuGroupHeader.CheckMenuItem(302, properties.disableGroupHeader);
-	_menuGroupHeader.AppendTo(_menuTracklist,MF_STRING, "Header");
+	_menuGroupHeader.AppendTo(_menuTracklist,MF_STRING, "标题");
 
 	_menuTracklist.AppendMenuSeparator();
 
-	_menuProgressBar.AppendMenuItem(MF_STRING, 21, "No progress bar");
-	_menuProgressBar.AppendMenuItem(MF_STRING, 24, "White Progress bar");
-	_menuProgressBar.AppendMenuItem(MF_STRING, 23, "Progress bar according to the album art");
+	_menuProgressBar.AppendMenuItem(MF_STRING, 21, "没有进度条");
+	_menuProgressBar.AppendMenuItem(MF_STRING, 24, "白色进度条");
+	_menuProgressBar.AppendMenuItem(MF_STRING, 23, "进度条颜色跟随专辑封面");
 	_menuProgressBar.CheckMenuRadioItem(21, 24, (!properties.drawProgressBar) ? 21 : (properties.AlbumArtProgressbar) ? 23 : 24);
-	_menuProgressBar.AppendTo(_menuTracklist,MF_STRING, "Progress bar");
+	_menuProgressBar.AppendTo(_menuTracklist,MF_STRING, "进度条");
 
 	_menuTracklist.AppendMenuSeparator();
 
-	_menuRating.AppendMenuItem(MF_STRING, 32, "Show rating for each track");
-	_menuRating.AppendMenuItem(MF_STRING, 33, "Show rating for selected tracks");
-	_menuRating.AppendMenuItem(MF_STRING, 36, "Show rating for rated tracks");
-	_menuRating.AppendMenuItem(MF_STRING, 34, "Show rating for selected and rated tracks");
-	_menuRating.AppendMenuItem(MF_STRING, 35, "Don't show rating");
+	_menuRating.AppendMenuItem(MF_STRING, 32, "显示每个音轨的评级");
+	_menuRating.AppendMenuItem(MF_STRING, 33, "显示所选音轨的评级");
+	_menuRating.AppendMenuItem(MF_STRING, 36, "显示已评级音轨的评级");
+	_menuRating.AppendMenuItem(MF_STRING, 34, "显示所选和已评级音轨的评级");
+	_menuRating.AppendMenuItem(MF_STRING, 35, "不显示评级");
 	_menuRating.CheckMenuRadioItem(32, 36, (properties.showRating && !properties.showRatingSelected && !properties.showRatingRated) ? 32 : (properties.showRating && properties.showRatingSelected && !properties.showRatingRated) ? 33 : (properties.showRating && properties.showRatingSelected && properties.showRatingRated) ? 34 : (properties.showRating && properties.showRatingRated) ? 36 : 35);
-	_menuRating.AppendTo(_menuTracklist,MF_STRING, "Rating");
+	_menuRating.AppendTo(_menuTracklist,MF_STRING, "评级显示");
 
 	_menuTracklist.AppendMenuSeparator();
 
-	_menuBackground.AppendMenuItem(MF_STRING, 16, "Background according to album art (main color)");
-	_menuBackground.AppendMenuItem(MF_STRING, 17, "Background according to album art (blurred)");
-	_menuBackground.AppendMenuItem(MF_STRING, 18, "Background according to album art (mix of both)");
-	_menuBackground.AppendMenuItem(MF_STRING, 19, "Transparent background");
+	_menuBackground.AppendMenuItem(MF_STRING, 16, "背景跟随专辑封面（主颜色）");
+	_menuBackground.AppendMenuItem(MF_STRING, 17, "背景跟随专辑封面（模糊）");
+	_menuBackground.AppendMenuItem(MF_STRING, 18, "背景跟随专辑封面（两者混合）");
+	_menuBackground.AppendMenuItem(MF_STRING, 19, "透明背景");
 	_menuBackground.CheckMenuRadioItem(16, 19, (properties.showListColoredOneColor) ? 16 : (properties.showListColoredBlurred) ? 17 :  (properties.showListColoredMixedColor) ? 18 : 19);
-	_menuBackground.AppendTo(_menuTracklist,MF_STRING, "Background");
+	_menuBackground.AppendTo(_menuTracklist,MF_STRING, "背景");
 
-	_menuTracklist.AppendTo(_menu,MF_STRING, "Tracklist");
+	_menuTracklist.AppendTo(_menu,MF_STRING, "音轨列表");
 
-	_menu2.AppendMenuItem(MF_STRING, 200, "Enable");
+	_menu2.AppendMenuItem(MF_STRING, 200, "启用");
 	_menu2.CheckMenuItem(200, properties.showwallpaper);
-	_menu2.AppendMenuItem(MF_STRING, 220, "Blur");
+	_menu2.AppendMenuItem(MF_STRING, 220, "模糊");
 	_menu2.CheckMenuItem(220, properties.wallpaperblurred);
 
-	_menu2A.AppendMenuItem(MF_STRING, 221, "Filling");
+	_menu2A.AppendMenuItem(MF_STRING, 221, "填充");
 	_menu2A.CheckMenuItem(221, properties.wallpaperdisplay==0);
-	_menu2A.AppendMenuItem(MF_STRING, 222, "Adjust");
+	_menu2A.AppendMenuItem(MF_STRING, 222, "适合");
 	_menu2A.CheckMenuItem(222, properties.wallpaperdisplay==1);
-	_menu2A.AppendMenuItem(MF_STRING, 223, "Stretch");
+	_menu2A.AppendMenuItem(MF_STRING, 223, "拉伸");
 	_menu2A.CheckMenuItem(223, properties.wallpaperdisplay==2);
-	_menu2A.AppendTo(_menu2,MF_STRING, "Wallpaper size");
+	_menu2A.AppendTo(_menu2,MF_STRING, "壁纸大小");
 
-	_menu2.AppendTo(_menu,MF_STRING, "Background Wallpaper");
+	_menu2.AppendTo(_menu,MF_STRING, "壁纸背景");
 
 	_menu.AppendMenuSeparator();
-	_menu.AppendMenuItem(MF_STRING, 9, "Refresh images cache");
+	_menu.AppendMenuItem(MF_STRING, 9, "刷新图像缓存");
 
 	idx = 0;
 	if(right_align)
@@ -3701,10 +3706,10 @@ function draw_settings_menu(x,y,right_align,sort_group){
 			brw.repaint();
 			break;		
 		case (idx == 61):
-			customTracklistDetails("Customize 2nd line"
-								,"<div class='titleBig'>Customize 2nd line</div><div class='separator'></div><br/>Enter a title formatting script.\nYou can use the full foobar2000 title formatting syntax here.<br/><a href=\"http://tinyurl.com/lwhay6f\" target=\"_blank\">Click here</a> for informations about foobar title formatting.<br/>"
-								,'Default is %artist% - %play_count% - %codec% - %bitrate%.'
-								,'2nd line title formatting script:'
+			customTracklistDetails("自定义第二行"
+								,"<div class='titleBig'>自定义第二行</div><div class='separator'></div><br/>请输入标题格式化脚本。\n此处可使用完整的 foobar2000 标题格式化语法。<br/><a href=\"http://tinyurl.com/lwhay6f\" target=\"_blank\">点击此处</a> 了解 foobar 标题格式化。<br/>"
+								,'默认为 %artist% - %play_count% - %codec% - %bitrate%。'
+								,'第二行标题格式化脚本：'
 								,properties.show2linesCustomTag);
 			properties.show2linesCustomTag_tf = fb.TitleFormat(properties.show2linesCustomTag);
 			g_showlist.refresh();
@@ -3807,7 +3812,7 @@ function draw_settings_menu(x,y,right_align,sort_group){
 			break;
 		case (idx == 48):
 			try {
-				new_value = utils.InputBox(window.ID, "Enter the desired opacity, between 0 (full transparency) to 255 (full opacity).", "Covers shadow opacity", properties.default_CoverShadowOpacity, true);
+				new_value = utils.InputBox(window.ID, "输入所需的不透明度，范围从 0（完全透明）到 255（完全不透明）。", "封面阴影不透明度", properties.default_CoverShadowOpacity, true);
 				if (!(new_value == "" || typeof new_value == 'undefined')) {
 					properties.default_CoverShadowOpacity = Math.min(255,Math.max(0,Number(new_value)));
 					window.SetProperty("COVER Shadow Opacity", properties.default_CoverShadowOpacity);
@@ -3874,7 +3879,7 @@ function draw_settings_menu(x,y,right_align,sort_group){
 			break;
 		case (idx == 301):
 			try {
-				new_TFsorting = utils.InputBox(window.ID, "Enter a title formatting script.\nYou can use the full foobar2000 title formatting syntax here.\n\nSee http://tinyurl.com/lwhay6f\nfor informations about foobar title formatting.\n\nLeave blank to reset to default.", "Custom Sort Order", properties.groupCustomFirstRowTF, true);
+				new_TFsorting = utils.InputBox(window.ID, "输入标题格式化脚本。\n此处可使用完整的 foobar2000 标题格式化语法。\n\n查看 http://tinyurl.com/lwhay6f\n了解 foobar 标题格式化。\n\n留空以恢复默认。", "自定义排序", properties.groupCustomFirstRowTF, true);
 				if (!(new_TFsorting == "" || typeof new_TFsorting == 'undefined')) {
 					properties.groupCustomFirstRowTF = new_TFsorting;
 					properties.groupCustomFirstRow = true;
@@ -3894,7 +3899,7 @@ function draw_settings_menu(x,y,right_align,sort_group){
 			break;
 		case (idx == 311):
 			try {
-				new_TFsorting = utils.InputBox(window.ID, "Enter a title formatting script.\nYou can use the full foobar2000 title formatting syntax here.\n\nSee http://tinyurl.com/lwhay6f\nfor informations about foobar title formatting.\n\nLeave blank to reset to default.", "Custom Sort Order", properties.groupCustomSecondRowTF, true);
+				new_TFsorting = utils.InputBox(window.ID, "输入标题格式化脚本。\n此处可使用完整的 foobar2000 标题格式化语法。\n\n查看 http://tinyurl.com/lwhay6f\n了解 foobar 标题格式化。\n\n留空以恢复默认。", "自定义排序", properties.groupCustomSecondRowTF, true);
 				if (!(new_TFsorting == "" || typeof new_TFsorting == 'undefined')) {
 					properties.groupCustomSecondRowTF = new_TFsorting;
 					properties.groupCustomSecondRow = true;
@@ -4398,12 +4403,12 @@ oBrowser = function(name) {
 			totalS -= (totalH = Math.floor(totalS / 3600)) * 3600;
 			totalS -= (totalM = Math.floor(totalS / 60)) * 60;
 
-			txt_week = (totalW > 0) ? `${totalW} week${totalW > 1 ? 's' : ''} ` : '';
-			txt_day = (totalD > 0) ? `${totalD} day${totalD > 1 ? 's' : ''} ` : '';
-			txt_hour = (totalH > 0) ? `${totalH} h ` : '';
-            txt_mins = (totalM > 0) ? `${totalM} min ` : '';
+			txt_week = (totalW > 0) ? `${totalW} 星期 ` : '';
+			txt_day = (totalD > 0) ? `${totalD} 天 ` : '';
+			txt_hour = (totalH > 0) ? `${totalH} 小时 ` : '';
+            txt_mins = (totalM > 0) ? `${totalM} 分 ` : '';
 
-			time_txt = `${txt_week}${txt_day}${txt_hour}${txt_mins}${totalS} s`;
+			time_txt = `${txt_week}${txt_day}${txt_hour}${txt_mins}${totalS} 秒`;
 		}
 		return time_txt;
 	}
@@ -4581,7 +4586,7 @@ oBrowser = function(name) {
 					if(this.custom_groupby) {
 						var groupinfos_rows = TF.grouping.EvalWithMetadb(this.groups[i-1].pl[0]).replace(/\r?\n/gm, ' ').split(" ^^ ");
 						this.groups[i-1].firstRow = groupinfos_rows[0];
-						this.groups[i-1].secondRow = (groupinfos_rows[1]!="")?groupinfos_rows[1]:this.groups[i-1].pl.Count+(this.groups[i-1].pl.Count>1?" tracks":" track");
+						this.groups[i-1].secondRow = (groupinfos_rows[1]!="")?groupinfos_rows[1]:this.groups[i-1].pl.Count+(this.groups[i-1].pl.Count>1?" 音轨":" 音轨");
 					} else {
 						this.groups[i-1].firstRow = this.groups[i-1].artist
 						this.groups[i-1].secondRow = this.groups[i-1].album;
@@ -4615,8 +4620,8 @@ oBrowser = function(name) {
 					this.groups[i].cachekey = process_cachekey(this.list[k],'',groupinfos[3]);
 				}
 				
-				if(this.groups[i].album=="?") this.groups[i].album="Single(s)";
-				if(this.groups[i].artist=="?") this.groups[i].artist="Unknown artist(s)";
+				if(this.groups[i].album=="?") this.groups[i].album="单曲";
+				if(this.groups[i].artist=="?") this.groups[i].artist="未知艺术家";
 				if(this.groups[i].genre=="?") this.groups[i].genre="";
 
 				if(properties.extractYearFromDate && properties.showdateOverCover) this.groups[i].year = this.groups[i].date.extract_year();
@@ -4683,7 +4688,7 @@ oBrowser = function(name) {
 				if(this.custom_groupby) {
 					var groupinfos_rows = TF.grouping.EvalWithMetadb(this.groups[i-1].pl[0]).split(" ^^ ");
 					this.groups[this.groups.length-1].firstRow = groupinfos_rows[0];
-					this.groups[this.groups.length-1].secondRow = (groupinfos_rows[1]!="")?groupinfos_rows[1]:this.groups[this.groups.length-1].pl.Count+(this.groups[this.groups.length-1].pl.Count>1?" tracks":" track");
+					this.groups[this.groups.length-1].secondRow = (groupinfos_rows[1]!="")?groupinfos_rows[1]:this.groups[this.groups.length-1].pl.Count+(this.groups[this.groups.length-1].pl.Count>1?" 音轨":" 音轨");
 				} else {
 					this.groups[this.groups.length-1].firstRow = this.groups[this.groups.length-1].artist
 					this.groups[this.groups.length-1].secondRow = this.groups[this.groups.length-1].album;
@@ -4807,8 +4812,13 @@ oBrowser = function(name) {
 				this.followActivePlaylist = true;
 			}
 		} else if(properties.showInLibrary && libraryfilter_state.isActive()){
-			new_SourcePlaylistIdx = this.getSelectionPlaylist();
-			this.followActivePlaylist = false;
+			if(plman.GetPlaylistName(plman.ActivePlaylist)==globalProperties.whole_library){
+				new_SourcePlaylistIdx = plman.ActivePlaylist;
+				this.followActivePlaylist = true;
+			} else {
+				new_SourcePlaylistIdx = this.getSelectionPlaylist();
+				this.followActivePlaylist = false;
+			}
 		}
 		if (new_SourcePlaylistIdx<0 && properties.followActivePlaylist){
 			this.followActivePlaylist = true;
@@ -5277,20 +5287,20 @@ oBrowser = function(name) {
                 var py = this.y + Math.floor(this.h / 2);
                 var lineWidth = 250;
                 if(this.firstInitialisation) {
-                    var text1 = "Loading...";
-                    var text2 = "Library browser";
+                    var text1 = "加载中...";
+                    var text2 = "媒体库浏览器";
                 } else {
                     var playlistname = plman.GetPlaylistName(this.SourcePlaylistIdx);
                     if(LibraryItems_counter < 1) {
-                        var text1 = "No music found.";
-                        var text2 = "Click here to configure the Media Library.";
+                        var text1 = "未找到音乐";
+                        var text2 = "点击这里配置媒体库";
                     } else {
                         var text1 = playlistname + " :";
                         if(playlistname == globalProperties.selection_playlist || playlistname == globalProperties.playing_playlist) {
                             lineWidth = 300;
-                            var text2 = "Nothing to show.";
+                            var text2 = "没有内容";
                         } else {
-                            var text2 = "This playlist is empty.";
+                            var text2 = "播放列表为空";
                         }
                     }
                 }
@@ -5356,7 +5366,7 @@ oBrowser = function(name) {
 				plman.SetPlaylistFocusItemByHandle(plman.ActivePlaylist, this.groups[this.groups_draw[group_id]].pl[0]);
 				if(fb.IsPaused) fb.Stop();
 				plman.FlushPlaybackQueue();
-				fb.RunContextCommandWithMetadb("Add to playback queue", this.groups[this.groups_draw[group_id]].pl[0]);
+				fb.RunContextCommandWithMetadb("添加到播放队列", this.groups[this.groups_draw[group_id]].pl[0]);
 				fb.Play();
 			} else {
 				plman.ClearPlaylist(PlaybackPlaylist);
@@ -5392,7 +5402,7 @@ oBrowser = function(name) {
                 }
 
                 if(this.ishover && this.rowsCount == 0 && LibraryItems_counter==0) {
-                    fb.RunMainMenuCommand("Library/Configure");
+                    fb.RunMainMenuCommand("媒体库/配置");
                 } else {
 					this.sourceX = x;
 					this.sourceY = y;
@@ -5438,7 +5448,7 @@ oBrowser = function(name) {
                 break;
             case "mbtn_down":
                 if(this.activeIndex > -1){
-					fb.RunContextCommandWithMetadb("Properties",this.groups[this.groups_draw[this.activeIndex]].pl);
+					fb.RunContextCommandWithMetadb("属性",this.groups[this.groups_draw[this.activeIndex]].pl);
                 }
                 break;
             case "move":
@@ -5756,7 +5766,7 @@ oBrowser = function(name) {
         this.ResizeButton_hover.ReleaseGraphics(gb);
 
         if(typeof(this.resize_bt) == "undefined") {
-            this.resize_bt = new button(this.ResizeButton_off, this.ResizeButton_hover, this.ResizeButton_hover,"resize_bt","Resize covers");
+            this.resize_bt = new button(this.ResizeButton_off, this.ResizeButton_hover, this.ResizeButton_hover,"resize_bt","调整封面大小");
         } else {
             this.resize_bt.img[0] = this.ResizeButton_off;
             this.resize_bt.img[1] = this.ResizeButton_hover;
@@ -6657,7 +6667,7 @@ function on_mouse_rbtn_down(x, y){
         var check__ = brw.activeIndex;
         var drawSeparator = false;
 
-		_menu.AppendMenuItem(MF_STRING, 1, "Settings...");
+		_menu.AppendMenuItem(MF_STRING, 1, "设置...");
 		_menu.AppendMenuSeparator();
 
         if(check__ > -1) {
@@ -6666,20 +6676,20 @@ function on_mouse_rbtn_down(x, y){
 			metadblist_selection = brw.groups[brw.groups_draw[check__]].pl;
 
 			var quickSearchMenu = window.CreatePopupMenu();
-			quickSearchMenu.AppendMenuItem(MF_STRING, 30,"Same artist");
-			quickSearchMenu.AppendMenuItem(MF_STRING, 31,"Same album");
-			quickSearchMenu.AppendMenuItem(MF_STRING, 32,"Same genre");
-			quickSearchMenu.AppendMenuItem(MF_STRING, 33,"Same date");
-			quickSearchMenu.AppendTo(_menu, MF_STRING, "Quick search for...");
+			quickSearchMenu.AppendMenuItem(MF_STRING, 30,"相同艺术家");
+			quickSearchMenu.AppendMenuItem(MF_STRING, 31,"相同专辑");
+			quickSearchMenu.AppendMenuItem(MF_STRING, 32,"相同流派");
+			quickSearchMenu.AppendMenuItem(MF_STRING, 33,"相同日期");
+			quickSearchMenu.AppendTo(_menu, MF_STRING, "快速搜索...");
 
 			var genrePopupMenu = createGenrePopupMenu(brw.groups[brw.groups_draw[check__]].pl[0]);
-			genrePopupMenu.AppendTo(_menu, MF_STRING, "Edit Genre");
+			genrePopupMenu.AppendTo(_menu, MF_STRING, "编辑流派");
 			_menu.AppendMenuSeparator();
-			_menu.AppendMenuItem(MF_STRING, 19, "Refresh this image");
+			_menu.AppendMenuItem(MF_STRING, 19, "刷新此图像");
 			_menu.AppendMenuSeparator();
 
-			sendTo.AppendTo(_menu, MF_STRING, "Send to...");
-			sendTo.AppendMenuItem(MF_STRING, 5000, "A new playlist...");
+			sendTo.AppendTo(_menu, MF_STRING, "发送到...");
+			sendTo.AppendMenuItem(MF_STRING, 5000, "新建播放列表...");
 			var pl_count = plman.PlaylistCount;
 			if(pl_count > 1) {
 				sendTo.AppendMenuItem(MF_SEPARATOR, 0, "");
@@ -6690,7 +6700,7 @@ function on_mouse_rbtn_down(x, y){
 				};
 			};
 			if(!getRightPlaylistState() && brw.currentSorting=='' && !brw.currently_sorted  && !plman.IsAutoPlaylist(brw.SourcePlaylistIdx)) {
-				_menu.AppendMenuItem(MF_STRING, 16, "Delete items from playlist");
+				_menu.AppendMenuItem(MF_STRING, 16, "移除播放列表项目");
 			}
 
             Context.InitContext(brw.groups[brw.groups_draw[check__]].pl);
@@ -6709,16 +6719,16 @@ function on_mouse_rbtn_down(x, y){
 								metadblist_selection = plman.GetPlaylistSelectedItems(brw.getSourcePlaylist());
 
 								var quickSearchMenu = window.CreatePopupMenu();
-								quickSearchMenu.AppendMenuItem(MF_STRING, 34,"Same title");
-								quickSearchMenu.AppendMenuItem(MF_STRING, 30,"Same artist");
-								quickSearchMenu.AppendMenuItem(MF_STRING, 31,"Same album");
-								quickSearchMenu.AppendMenuItem(MF_STRING, 32,"Same genre");
-								quickSearchMenu.AppendMenuItem(MF_STRING, 33,"Same date");
-								quickSearchMenu.AppendTo(_menu, MF_STRING, "Quick search for...");
+								quickSearchMenu.AppendMenuItem(MF_STRING, 34,"相同标题");
+								quickSearchMenu.AppendMenuItem(MF_STRING, 30,"相同艺术家");
+								quickSearchMenu.AppendMenuItem(MF_STRING, 31,"相同专辑");
+								quickSearchMenu.AppendMenuItem(MF_STRING, 32,"相同流派");
+								quickSearchMenu.AppendMenuItem(MF_STRING, 33,"相同日期");
+								quickSearchMenu.AppendTo(_menu, MF_STRING, "快速搜索...");
 
 								_menu.AppendMenuSeparator();
-								sendTo.AppendTo(_menu, MF_STRING, "Send to...");
-								sendTo.AppendMenuItem(MF_STRING, 5000, "A new playlist...");
+								sendTo.AppendTo(_menu, MF_STRING, "发送到...");
+								sendTo.AppendMenuItem(MF_STRING, 5000, "新建播放列表...");
 								var pl_count = plman.PlaylistCount;
 								if(pl_count > 1) {
 									sendTo.AppendMenuItem(MF_SEPARATOR, 0, "");
@@ -6731,9 +6741,9 @@ function on_mouse_rbtn_down(x, y){
 								if(!getRightPlaylistState() && brw.currentSorting=='' && !plman.IsAutoPlaylist(brw.SourcePlaylistIdx)) {
 
 									if(metadblist_selection.Count>1)
-										_menu.AppendMenuItem(MF_STRING, 17, "Delete items from playlist");
+										_menu.AppendMenuItem(MF_STRING, 17, "移除播放列表项目");
 									else
-										_menu.AppendMenuItem(MF_STRING, 17, "Delete item from playlist");
+										_menu.AppendMenuItem(MF_STRING, 17, "移除播放列表项目");
 									//_menu.AppendMenuItem(MF_STRING, 18, "Delete useless tags");
 								}
 
@@ -6750,8 +6760,8 @@ function on_mouse_rbtn_down(x, y){
 				if(!track_clicked &&  g_showlist.check("right", x, y)) {
 					album_clicked = true;
 
-					sendTo.AppendTo(_menu, MF_STRING, "Send to...");
-					sendTo.AppendMenuItem(MF_STRING, 5000, "A new playlist...");
+					sendTo.AppendTo(_menu, MF_STRING, "发送到...");
+					sendTo.AppendMenuItem(MF_STRING, 5000, "新建播放列表...");
 					var pl_count = plman.PlaylistCount;
 					if(pl_count > 1) {
 						sendTo.AppendMenuItem(MF_SEPARATOR, 0, "");
@@ -6775,7 +6785,7 @@ function on_mouse_rbtn_down(x, y){
 			
 			Context.InitContext(brw.GetAllFilteredTracks());
 			Context.BuildMenu(contextMenu, 100, -1);	
-			contextMenu.AppendTo(_menu, MF_STRING, "Tracks context menu");	
+			contextMenu.AppendTo(_menu, MF_STRING, "音轨快捷菜单");	
 			
 			drawSeparator = true;
 		}
@@ -6790,10 +6800,10 @@ function on_mouse_rbtn_down(x, y){
 
 		if(utils.IsKeyPressed(VK_SHIFT)) {
 			_menu.AppendMenuSeparator();
-			_menu.AppendMenuItem(MF_STRING, 7, "Properties ");
-			_menu.AppendMenuItem(MF_STRING, 6, "Configure...");
+			_menu.AppendMenuItem(MF_STRING, 7, "属性 ");
+			_menu.AppendMenuItem(MF_STRING, 6, "配置...");
 			_menu.AppendMenuSeparator();
-			_menu.AppendMenuItem(MF_STRING, 5, "Reload");
+			_menu.AppendMenuItem(MF_STRING, 5, "重新加载");
 		}
         idx = _menu.TrackPopupMenu(x,y);
         switch(true) {
@@ -6939,7 +6949,7 @@ function on_mouse_move(x, y, m) {
 				if(g_showlist.rows_[i].isSelected) showlist_selected_count++;
 			}
 			if(showlist_selected_count==items.Count) var drag_img = createDragImg(brw.groups[g_showlist.idx].cover_img, 80,items.Count);
-			else drag_img = createDragText("Dragging", items.Count+" tracks", 220);
+			else drag_img = createDragText("拖动", items.Count+" 音轨", 220);
 			brw.external_dragging = true;
 			var options = {
 				show_text : false,
@@ -7987,8 +7997,8 @@ function on_key_down(vkey) {
 							plman.SetPlaylistSelectionSingle(brw.getSourcePlaylist(), plman.GetPlaylistFocusItemIndex(brw.getSourcePlaylist()), true);
 						}
 					}
-					var QuestionString = 'Delete '+metadblist_selection.Count+' selected file(s) from current library selection ?';
-					HtmlDialog("Please confirm", QuestionString, 'Yes', 'No', delete_confirmation);
+					var QuestionString = '确定从当前媒体库选择中删除 '+metadblist_selection.Count+' 个文件吗？';
+					HtmlDialog("请确认", QuestionString, '是', '否', delete_confirmation);
 				};
 			}
 			break;
@@ -8026,22 +8036,22 @@ function on_key_down(vkey) {
 
 				};
 				if(vkey==70) { // CTRL+F
-					fb.RunMainMenuCommand("Edit/Search");
+					fb.RunMainMenuCommand("编辑/搜索");
 				};
 				if(vkey==73) { // CTRL+I
 
 				};
 				if(vkey==78) { // CTRL+N
-					fb.RunMainMenuCommand("File/New playlist");
+					fb.RunMainMenuCommand("文件/新建播放列表");
 				};
 				if(vkey==79) { // CTRL+O
-					fb.RunMainMenuCommand("File/Open...");
+					fb.RunMainMenuCommand("文件/打开...");
 				};
 				if(vkey==80) { // CTRL+P
-					fb.RunMainMenuCommand("File/Preferences");
+					fb.RunMainMenuCommand("文件/参数选项");
 				};
 				if(vkey==83) { // CTRL+S
-					fb.RunMainMenuCommand("File/Save playlist...");
+					fb.RunMainMenuCommand("文件/保存播放列表...");
 				};
 				if(vkey==84) { // CTRL+T
 				};
@@ -8051,7 +8061,7 @@ function on_key_down(vkey) {
 			case KMask.alt:
 				switch(vkey) {
 				case 65: // ALT+A
-					fb.RunMainMenuCommand("View/Always on Top");
+					fb.RunMainMenuCommand("视图/总在最上面");
 					break;
 				case VK_ALT: // ALT key alone
 					break;
