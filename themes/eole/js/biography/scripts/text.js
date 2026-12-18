@@ -2174,14 +2174,14 @@ class Text {
 		timer.lyrics.id = setInterval(() => {
 			if (this.lyrics.lyrics3Installed && !this.reader.lyrics3Saved) {
 				if ($.eval('%lyric_exists%', false)) {
-					fb.RunMainMenuCommand('View/Lyrics Show 3/Save');
+					fb.RunMainMenuCommand('视图/Lyrics Show 3/Save');
 					this.reader.lyrics3Saved = true;
 					this.loadLyric();
 				}
 			}
 			if (this.lyrics.ESLyricInstalled && !this.reader.ESLyricSaved && counter % 3 === 0) {
 				if (!this.lyricExists()) {
-					fb.RunMainMenuCommand('View/ESLyric/Panels/Save lyric');
+					fb.RunMainMenuCommand('视图/ESLyric/面板/保存歌词');
 				} else {
 					this.reader.ESLyricSaved = true;
 					this.loadLyric();

@@ -192,52 +192,52 @@
 	<body>
 		<div style="background-color:#e5e5e5; clear:both;">
 		<div id="tablink2" class="tablink2">
-			<a onclick="openTab('PanelCfg', this, 'green')" id="PanelCfg">Panel Settings</a>
-			<a onclick="openTab('ServerCfg', this, '#004BD2')" id="ServerCfg"> Server Settings (All Panels) </a>
+			<a onclick="openTab('PanelCfg', this, 'green')" id="PanelCfg">面板设置</a>
+			<a onclick="openTab('ServerCfg', this, '#004BD2')" id="ServerCfg"> 服务器设置（所有面板） </a>
 		</div>
 		
 		
 		<div id="tablink" class="tablink">
-			<a onclick="openPage('behaviour', this, 'green')" id="behaviourCfg">Behaviour</a>
-			<a onclick="openPage('display', this, 'green')" id="displayCfg">Display</a>
-			<a onclick="openPage('headings', this, 'green')" id="headingsCfg">Headings</a>
-			<a onclick="openPage('image', this, 'green')" id="imageCfg">Image</a>
-			<a onclick="openPage('textreader', this, 'green')" id="textreaderCfg">Textreader & Lyrics</a>
-			<a onclick="openPage('custom', this, 'green')" id="customCfg">Custom</a>
-			<a onclick="openPage('advanced', this, 'green')" id="advancedCfg">Advanced</a>
+			<a onclick="openPage('behaviour', this, 'green')" id="behaviourCfg">行为</a>
+			<a onclick="openPage('display', this, 'green')" id="displayCfg">显示</a>
+			<a onclick="openPage('headings', this, 'green')" id="headingsCfg">标题</a>
+			<a onclick="openPage('image', this, 'green')" id="imageCfg">图像</a>
+			<a onclick="openPage('textreader', this, 'green')" id="textreaderCfg">文本阅读器 & 歌词</a>
+			<a onclick="openPage('custom', this, 'green')" id="customCfg">自定义</a>
+			<a onclick="openPage('advanced', this, 'green')" id="advancedCfg">高级</a>
 			
-			<a onclick="openPage('title_format', this, '#004BD2')" id="title_formatCfg">Title Format</a>
-			<a onclick="openPage('download', this, '#004BD2')" id="downloadCfg">Download</a>
-			<a onclick="openPage('photo', this, '#004BD2')" id="photoCfg">Photo</a>
-			<a onclick="openPage('cover', this, '#004BD2')" id="coverCfg">Cover</a>
-			<a onclick="openPage('tagger', this, '#004BD2')" id="taggerCfg">Tagger</a>
-			<a onclick="openPage('misc', this, '#004BD2')" id="miscCfg">Miscellaneous</a>
+			<a onclick="openPage('title_format', this, '#004BD2')" id="title_formatCfg">标题格式</a>
+			<a onclick="openPage('download', this, '#004BD2')" id="downloadCfg">下载</a>
+			<a onclick="openPage('photo', this, '#004BD2')" id="photoCfg">照片</a>
+			<a onclick="openPage('cover', this, '#004BD2')" id="coverCfg">封面</a>
+			<a onclick="openPage('tagger', this, '#004BD2')" id="taggerCfg">标签</a>
+			<a onclick="openPage('misc', this, '#004BD2')" id="miscCfg">杂项</a>
 		</div>
 		</div>
 <div id="mainMargin">
 
 		<div style="clear:both;"></div>
 		<div id="btn_cnt_right" class="btn_cnt"> 
-			<button id="btn_ok" >OK</button>
-			<button class="button_apply" id="btn_apply">Apply</button>
-			<button id="btn_cancel">Cancel</button>
+			<button id="btn_ok" >确定</button>
+			<button class="button_apply" id="btn_apply">应用</button>
+			<button id="btn_cancel">取消</button>
 		</div>
 		<div id="btn_cnt_left" class="btn_cnt">
-			<button id="btn_reset" >Reset all panel settings</button>
-			<button id="btn_resetPage" >Reset page</button>
+			<button id="btn_reset" >重置所有面板设置</button>
+			<button id="btn_resetPage" >重置页面</button>
 		</div>
 
 		<div id="behaviour" class="tabcontent">
 		<div class="row">
 			<div class="column50">
-				<div class="div_text6">Layout</div>
+				<div class="div_text6">布局</div>
 				<div id="layout"></div>
-				<div class="div_text6">Look-up button</div>
+				<div class="div_text6">查找按钮</div>
 				<div id="look_up"></div>
-				<div class="div_text1" style="padding:1.25em 0 0.15em;">Fallback text: Heading|NoHeading</div>
+				<div class="div_text1" style="padding:1.25em 0 0.15em;">后备文本：标题|无标题</div>
 				<div id="fall_back"></div>	
-				<div class="div_text12">Scroll</div>
-				<span class="info3">Bar:</span>
+				<div class="div_text12">滚动</div>
+				<span class="info3">滚动条：</span>
 				<span style="margin:0 0 0.31em;" class="dropdown"><a id="sbarShow_dropdown" class="dropbtn" href="#" onclick="toggle('sbarShow');"></a>
 				<span id="sbarShow" class="dropdown-content"></span>
 				</span>
@@ -255,23 +255,21 @@
 			</div>
 
 			<div class="column50">
-				<div class="div_text6">Overlay</div>
+				<div class="div_text6">叠加</div>
 				<span class="dropdown" style="width:auto;"><a id="overlay_dropdown" class="dropbtn" href="#" onclick="toggle('overlayType');"></a>
 				<span id="overlayType" class="dropdown-content"></span>
 				</span>
 				<div id="overlayMetrics"></div>
-				<div style= "margin-right:10%;" class="info2">Flat & rounded support custom colours.
-
-As an alternative for lyrics, try menu > layout > full overlay with: flat style,
-<input class="input99" value="strength 61 & a custom overlay colour of RGB(0,0,0). For the lyrics use:"/>
-<input class="input99" value="a bold white font, highlight RGB(255,240,132), drop shadow level 2."/></div>
-				<div class="div_text7">Extra menu items</div>
+				<div style= "margin-right:10%;" class="info2">平面和圆形支持自定义颜色。作为歌词的替代方案，请尝试菜单 > 布局 > 全部叠加：平面样式，
+<input class="input99" value="强度 61 和 RGB(0,0,0) 的自定义叠加颜色。歌词使用："/>
+<input class="input99" value="粗体白色字体，自定义高亮颜色 RGB(255,240,132)，阴影级别 2。"/></div>
+				<div class="div_text7">额外菜单项</div>
 				<table id="menu" class="table75">
 					<colgroup>
 					<col span="6" style="width:16%">
 					</colgroup>
 				</table>
-				<div style="padding:1.25em 0;"><a id="setWinSize" style="text-decoration:none;" href="#" onclick="setWindowSize();return false;">Click to reset window size</a></div>				
+				<div style="padding:1.25em 0;"><a id="setWinSize" style="text-decoration:none;" href="#" onclick="setWindowSize();return false;">单击以重置窗口大小</a></div>				
 			</div>
 		</div>
 		</div>
@@ -279,54 +277,54 @@ As an alternative for lyrics, try menu > layout > full overlay with: flat style,
 		<div id="display" class="tabcontent">
 		<div class="row">
 			<div class="column33">
-				<div class="div_text3">Metrics</div>
-				<div class="info6"><b>Main margins (px)</b></div>
+				<div class="div_text3">尺寸参数</div>
+				<div class="info6"><b>主边框（像素）</b></div>
 				<table id="imageMarginTable" class="table" style="width:1%; border:none"></table>
 				<table id="textMarginTable" class="table" style="margin-top:1.01em; width:1%; border:none"></table>
 				<div id="metrics"style="padding:1.01em 0 0;"></div>
 				<div id="metrics2"></div>		
-				<div class="div_text6">Text</div>
+				<div class="div_text6">文本</div>
 				<div id="textStyle"></div>
 			</div>				
 						
 			<div class="column33">
-				<div class="div_text6">Theme</div>
+				<div class="div_text6">主题</div>
 				<span class="dropdown"><a id="theme_dropdown" class="dropbtn" href="#" onclick="toggle('themeBg');"></a>
 				<span id="themeBg" class="dropdown-content"></span>
 				</span>
 				<div id="themeStyle" style="padding-top:0.5em;"></div>
-				<div class="div_text6">Highlight</div>
+				<div class="div_text6">高亮</div>
 				<div id="highlight"></div>
-				<div class="info12" style="padding-right:10%"><i>Items disabled if custom colour set. Line option disabled if dark lines enabled.</i></div>
-				<div class="div_text6">Line style</div>
+				<div class="info12" style="padding-right:10%">启用自定义颜色时禁用高亮设置。启用深色线条时，禁用横线高亮选项。</div>
+				<div class="div_text6">线条样式</div>
 				<div id="lines"></div>
-				<div class="div_text6" style="color:red;">Image and filmStrip size</div>
-				<div class="info3" style="padding-right:10%">Press Ctrl and drag lines to adjust image:text ratio or filmstrip size (panel needs focus, e.g. click it).</div>
+				<div class="div_text6" style="color:red;">图像和胶片条大小</div>
+				<div class="info3" style="padding-right:10%">按 Ctrl 键并拖动线条以调整图像：文本比例或胶片条大小（面板需要焦点，例如单击它）。</div>
 			</div>
 					
 			<div class="column33">
-			<div class="div_text3">Album rating</div>
+			<div class="div_text3">专辑评级</div>
 			<div class="row">
 				<div class="column50">
-					<div class="info2"><b>Show</b></div>
+					<div class="info2"><b>显示</b></div>
 					<div id="rating1"></div>
 				</div>
 				<div class="column50">
-					<div class="info2"><b>Location</b></div>
+					<div class="info2"><b>位置</b></div>
 					<div id="rating2"></div>
 				</div>
 			</div>
 				<span class="dropdown" style="margin-top:1em;" ><a id="rating_dropdown" class="dropbtn" href="#" onclick="toggle('ratingTextPos');"></a>
 				<span id="ratingTextPos" class="dropdown-content"></span>
 				</span>
-				<div class="info2" id="ratingTextName"><b>Text name</b></div>
+				<div class="info2" id="ratingTextName"><b>文本名称</b></div>
 				<div id="rating3"></div>
-				<div class="div_text6">Summary items</div>
+				<div class="div_text6">项目摘要</div>
 				<div id="summary"></div>
 				<span style="margin:1em 0 0.7em 0;" class="dropdown"><a id="summaryStyle_dropdown" class="dropbtn" style="display:inline-block; width:auto;" href="#" onclick="toggle('summaryFont');"></a>
 				<span id="summaryFont" class="dropdown-content"></span>
 				</span>
-				<div class="info3"><i>*Locale setting controls last.fm & wikipedia. Allmusic locale is integral to the date.</i></div>
+				<div class="info3">*区域设置控制 Last.fm 和维基百科。AllMusic 区域设置是日期不可或缺的一部分。</div>
 			</div>
 		</div>
 		</div>
@@ -334,17 +332,17 @@ As an alternative for lyrics, try menu > layout > full overlay with: flat style,
 		<div id="headings" class="tabcontent">	
 		<div class="row">
 			<div style="padding-right:6%; "class="column60">
-				<span class="alignLeftH">Main</span>
-				<span class="alignRightH">Title format</span>
+				<span class="alignLeftH">主要</span>
+				<span class="alignRightH">标题格式</span>
 				<div style="clear:both;"></div>
 				<div id="heading_title_format"></div>
-				<span class="alignLeftH">Track</span>
-				<span class="alignRightH">Title format</span>
+				<span class="alignLeftH">音轨</span>
+				<span class="alignRightH">标题格式</span>
 				<div style="clear:both;"></div>
 				<div id="sub_titleformat"></div>
 				<div id="title_formatPreview"></div>	
-				<div class="div_text2">Source</div>
-				<div class="info10">Site names are used (not known for lyrics)</div>
+				<div class="div_text2">来源</div>
+				<div class="info10">使用网站名称（歌词未知）</div>
 
 				<span style="margin:1.4em 0 0.7em;" class="dropdown"><a id="heading_dropdown" class="dropbtn" style="display:inline-block; min-width:9em;" href="#" onclick="toggle('mainShow');"></a>
 				<span id="mainShow" class="dropdown-content"></span>
@@ -377,26 +375,26 @@ As an alternative for lyrics, try menu > layout > full overlay with: flat style,
 	
 			</div>			
 			<div class="row">
-			<div class="div_text3">Main</div>
+			<div class="div_text3">主要</div>
 				<div class="column50">
-					<div class="info2"><b>Format</b></div>
+					<div class="info2"><b>版式</b></div>
 					<div id="headingStyle"></div>
 				</div>
 				<div class="column50">
-					<div class="info2"><b>Button Style</b></div>
+					<div class="info2"><b>按钮样式</b></div>
 					<div id="btn"></div>
 				</div>
 			</div>
 			<div class="row">
 				<div class="column50">
-					<div class="info2"><b>Line</b></div>
+					<div class="info2"><b>横线</b></div>
 					<div id="line"></div>
-					<div class="info2"><b>Country flag</b></div>
+					<div class="info2"><b>国旗标志</b></div>
 					<div id="flag"></div>
-					<div id="flagInfo" class="info2"><i>Flag display requires heading format set to left</i></div>					
+					<div id="flagInfo" class="info2">标志显示需要将标题版式设置为左侧</div>					
 				</div>		
 				<div class="column50">
-					<div class="info2"><b>Padding +/-</b></div>
+					<div class="info2"><b>填充 +/-</b></div>
 					<div id="headingPadding"></div>
 				</div>	
 			</div>
@@ -406,23 +404,23 @@ As an alternative for lyrics, try menu > layout > full overlay with: flat style,
 		<div id="image" class="tabcontent">
 		<div class="row">
 			<div class="column31">
-				<div class="div_text6">Main image</div>
+				<div class="div_text6">主图像</div>
 				<div id="mainImage"></div>
-					<div class="div_text9">Filter</div>
-					<div class="info2"><i>Applies to last.fm photo download folder</i></div>
-					<div class="info5"><b>Type</b></div>
+					<div class="div_text9">过滤</div>
+					<div class="info2">适用于 Last.fm 照片下载文件夹</div>
+					<div class="info5"><b>类型</b></div>
 					<div id="input_cntf1"></div>
-					<div class="info5"><b>Size</b></div>
+					<div class="info5"><b>大小</b></div>
 					<div id="input_cntf2"></div>
 			</div>
 			<div class="column25">
-			<div class="div_text6">Filmstrip</div>
+			<div class="div_text6">胶片条</div>
 				<div id="filmStripShow"></div>
 				<span class="dropdown" style="width:auto;"><a id="film_dropdown" class="dropbtn" href="#" onclick="toggle('filmStripAlign');"></a>
 				<span id="filmStripAlign" class="dropdown-content"></span>
 				</span>
 				<div id="gap"></div>
-				<div class="div_text11"><b>Seeker & counter</b></div>
+				<div class="div_text11"><b>导航 & 计数</b></div>
 				<span class="dropdown"><a id="seeker_dropdown" class="dropbtn" href="#" onclick="toggle('seeker');"></a>
 				<span id="seeker" class="dropdown-content"></span>
 				</span>
@@ -438,43 +436,43 @@ As an alternative for lyrics, try menu > layout > full overlay with: flat style,
 						<col span="6" style="width:13%">
 					</colgroup>
 					<tr>
-						<th colspan="2" style="color:#008000;">Image+text</th>
-						<th colspan="2" style="color:#008000;">Image only</th>
-						<th colspan="2" style="color:#008000;">Filmstrip</th>
+						<th colspan="2" style="color:#008000;">图像+文本</th>
+						<th colspan="2" style="color:#008000;">仅图像</th>
+						<th colspan="2" style="color:#008000;">胶片条</th>
 						<th></th>
 					</tr>
 				</table>
-				<div class="div_text11">Reflection</div>
+				<div class="div_text11">倒影</div>
 				<span class="dropdown" style="width:auto;"><a id="reflection_dropdown" class="dropbtn" href="#" onclick="toggle('reflPos');"></a>
 				<span id="reflPos" class="dropdown-content"></span>
 				</span>
 				<div id="reflectionMetrics"></div>
-				<div class="div_text9">Stub</div>
-				<div class="info2">Stubs are normally set in fb2k preferences>display. They can also be set in panel properties ("Stub..."), which is checked first. If neither are set, a biography-styled stub is used.</div>
+				<div class="div_text9">默认图像</div>
+				<div class="info2">默认图像通常在 fb2k 的“文件 > 参数选项 > 显示”中设置。它们也可以在面板属性（"Stub..."）中设置，首先检查该属性。如果两者都未设置，则使用简介样式的默认图像。</div>
 		</div>
 		</div>
 		</div>
 
 		<div id="textreader" class="tabcontent">
 				<span id="cusText1" style="padding-top:1.25em; width:23%; float:left;"></span>
-				<span class="info4" style="padding-top:1.57em; float:left;">Displays text, lyrics, item properties and nowplaying info. Uses first found for each view.</span>
+				<span class="info4" style="padding-top:1.57em; float:left;">显示文本、歌词、项目属性和正在播放的信息。每个视图显示检索到的第一个结果。</span>
 				<div style="clear:both;"></div>
-				<div class="div_text13">Artist view</div>
-				<span class="alignLeft3">Use</span>
-				<span class="alignLeft4">Name</span>
-				<span class="alignRight2">Full path or tag*</span>
-				<span class="alignRight2" style="float:right;">Lyrics source</span>
+				<div class="div_text13">艺术家视图</div>
+				<span class="alignLeft3">使用</span>
+				<span class="alignLeft4">名称</span>
+				<span class="alignRight2">完整路径或标签*</span>
+				<span class="alignRight2" style="float:right;">歌词来源</span>
 				<div style="clear:both;"></div>
 				<div id="cusText2"></div>
-				<div class="div_text14">Album view</div>
-				<span class="alignLeft3">Use</span>
-				<span class="alignLeft4">Name</span>
-				<span class="alignRight2">Full path or tag*</span>
-				<span class="alignRight2" style="float:right;">Lyrics source</span>
+				<div class="div_text14">专辑视图</div>
+				<span class="alignLeft3">使用</span>
+				<span class="alignLeft4">名称</span>
+				<span class="alignRight2">完整路径或标签*</span>
+				<span class="alignRight2" style="float:right;">歌词来源</span>
 				<div style="clear:both;"></div>
 				<div id="cusText3"></div>
 				<div class="row">
-					<span style="float:left;"><i>*Evaluated as a path if backslash present, else as a tag.<br>Filename & extension support wildcards.</i></span>
+					<span style="float:left;">*如果存在反斜杠，则作为路径评估，否则作为标签。<br>文件名和扩展名支持通配符。</span>
 					<span style="float:right;" class="dropdown"><a id="shadowFontStyle_dropdown" class="dropbtn" style="display:inline-block; width:auto;" href="#" onclick="toggle('shadowLevel');"></a>
 					<span id="shadowLevel" class="dropdown-content"></span>
 					</span>
@@ -486,7 +484,7 @@ As an alternative for lyrics, try menu > layout > full overlay with: flat style,
 				<div style="clear:both;"></div>
 				<div id="cusTextPreview"></div>
 				<div class="row" style="margin-top:0.7em; padding-top:0.31em; background-color:#E8E8E8; border-bottom: 1px solid #D8D8D8;">
-				<div class="column5"style="padding-top:0.31em;">Lyrics:</div>
+				<div class="column5"style="padding-top:0.31em;">歌词：</div>
 				<div class="column25">
 					<div id="downloadLyrics"></div>
 				</div>
@@ -510,7 +508,7 @@ As an alternative for lyrics, try menu > layout > full overlay with: flat style,
 				</div>
 				</div>
 				<div class="row"style="padding-top:0.31em; background-color:#E8E8E8; border-bottom: 1px solid #D8D8D8;">
-				<div class="column30"style="padding-top:0.31em;">Item properties:</div>
+				<div class="column30"style="padding-top:0.31em;">项目属性：</div>
 				<div class="column14">
 					<div id="rowStripes"></div>
 				</div>
@@ -522,7 +520,7 @@ As an alternative for lyrics, try menu > layout > full overlay with: flat style,
 				</div>
 				</div>
 				<div class="row"style="padding-top:0.31em; background-color:#E8E8E8;">
-				<div class="column30"style="padding-top:0.31em;">Nowplaying:</div>
+				<div class="column30"style="padding-top:0.31em;">正在播放：</div>
 				<div class="column14">
 					<div id="npVCenter"></div>
 				</div>
@@ -530,66 +528,60 @@ As an alternative for lyrics, try menu > layout > full overlay with: flat style,
 					<div id="npHCenter"></div>
 				</div>
 				</div>
-			<div style="display:inline-block; padding-top:0.7em; width:50%"><a id="setSize" href="#" onclick="showLyricsHelp();return false;">Help</a></div>
+			<div style="display:inline-block; padding-top:0.7em; width:50%"><a id="setSize" href="#" onclick="showLyricsHelp();return false;">帮助</a></div>
 			<div id="lyrics_help" style="display: none;">
-			<div class="div_text2"><b>General</b></div>
-			<div class="info4"><ul><li>Usage has to be enabled (top left)</li><li>Check "lyrics sources" to identify which sources require lyrics handling</li><li>Images and other sources are all available, so text, lyrics and item properties can be viewed in more interesting ways</li></ul></div>
-<div class="div_text2"><b>Lyrics</b></div>
-<div class="info4">-  Autoscroll existing & newly downloaded lyrics
--  Default is to fallback to showing biography or review if no lyrics are found
--  Supports lyrics offset + on the fly adjustment with mouse wheel (not saved)</div>
-<div class="info8"><b><i>Download integration</i></b></div>
-<div class="info4">Biography doesn't download lyrics, but can synchronise with lyrics plug-ins as follows.</div>
-<div class="info4"><ul><li>Check "synchronise..." above</li><li>Ensure a lyric show 3 or ESLyric panel is in the layout (can be hidden) & that lyric saving is enabled</li><li>Ensure save settings in the lyrics panel match load settings above</li></ul></div>
-<div class="info4">Although lyrics obtained by openlyrics can be displayed, that plug-in isn't suited to download integration.</div>
-<div class="info8"><b><i>Fade height</i></b></div>
-<div class="info4">Increase if fade effect is too close to top / bottom, e.g. try 0.5.</div>
-<div class="info8"><b><i>Lyrics in tags</i></b></div>
-<div class="info4">If lyrics display as ".", LargeFieldsConfig.txt needs to be edited:</div>
-<div class="info4"><ul><li>Increase the defaultMetaMax size limit</li><li>For %lyrics% or %unsynced lyrics% tags, comment out or remove those specific entries under "fieldSpam"</li></ul></div>
-<div class="info8"><b><i>Scroll</i></b></div>
-<div class="info4">Scroll time is the milliseconds taken to scroll a line. The recommended range is 400-1500. Lyrics cannot be autoscrolled if text sources are amalgamated</div>
-<div class="div_text3"><b>Item properties</b></div>
-<div class="info4">Item properties can be displayed by pasting in one of the paths below. Both display the same information, but use different groupings.</div>
+			<div class="div_text2"><b>常规</b></div>
+			<div class="info4"><ul><li>左上角启用后，可以使用</li><li>勾选“歌词来源”以确定哪些来源需要歌词处理</li><li>图像和其它来源都可用，因此可以用更有趣的方式查看文本、歌词和项目属性</li></ul></div>
+<div class="div_text2"><b>歌词</b></div>
+<div class="info4">- 自动滚动现有和新下载的歌词 - 默认设置是，如果未找到歌词，回退到显示简介或评论 - 支持歌词偏移 + 使用鼠标滚轮即时调整（不保存）</div>
+<div class="info8"><b>下载集成</b></div>
+<div class="info4">简介不下载歌词，但可以与歌词组件同步，如下所示。</div>
+<div class="info4"><ul><li>上面勾选“同步...”选项</li><li>确保布局中有 lyric show 3 或 ESLyric 面板（可隐藏）并启用了歌词保存功能</li><li>确保歌词面板中的保存设置与上述加载设置一致</li></ul></div>
+<div class="info4">虽然 openlyrics 获取的歌词可以显示，但该插件不适合下载集成。</div>
+<div class="info8"><b>淡入淡出高度</b></div>
+<div class="info4">如果淡入淡出效果太接近顶部/底部，则增加，例如尝试 0.5。</div>
+<div class="info8"><b>标签中的歌词</b></div>
+<div class="info4">如果歌词显示为 "."，则需要编辑 LargeFieldsConfig.txt：</div>
+<div class="info4"><ul><li>增加 defaultMetaMax 大小限制</li><li>对于 %lyrics% 或 %unsynced lyrics% 标签，请注释掉或删除 "fieldSpam" 下的那些特定条目</li></ul></div>
+<div class="info8"><b>滚动</b></div>
+<div class="info4">滚动时间是指滚动一行所需的毫秒数。建议的范围是 400-1500。如果文本来源合并，则无法自动滚动歌词</div>
+<div class="div_text3"><b>项目属性</b></div>
+<div class="info4">可以通过粘贴到以下路径之一中来显示项目属性。两者都显示相同的信息，但使用不同的分组。</div>
 <div class="input_cnt3"><input class="input99" value="%storage_folder%\item_properties.json"/></div>
 <div class="input_cnt2"><input class="input99" value="%storage_folder%\item_properties_alternative_grouping.json"/></div>
-<div class="info4"><ul><li>item_properties splits metadata into organised groups</li><li>item_properties_alternative_grouping shows metadata in a single group</li><li>both show other groups like youtube, statistics, location, general and replaygain</li><li>either can be edited in a text editor to add, remove or re-order groups and properties</li><li>other files can be used provided item_properties is present in the name</li></ul></div>
-<div class="div_text3"><b>Nowplaying</b></div>
-<div class="info4">Nowplaying info can be displayed by pasting in the path below.</div>
+<div class="info4"><ul><li>item_properties 将元数据分割成不同组</li><li>item_properties_alternative_grouping 显示单个组中的元数据</li><li>两者都显示其它组，如 YouTube、播放统计信息、位置、常规和播放增益</li><li>可以在文本编辑器中进行编辑，以添加、删除或重新排序组和属性</li><li>如果名称中存在 item_properties，则可以使用其他文件</li></ul></div>
+<div class="div_text3"><b>当前播放</b></div>
+<div class="info4">现在播放信息可以通过粘贴在下面的路径中显示。</div>
 <div class="input_cnt3"><input class="input99" value="%storage_folder%\nowplaying.txt"/></div>
-<div class="info4"><ul><li>for ease of editing the nowplaying source uses a saved file</li><li>other files can be used provided nowplaying is present in the name</li><li>alignment N/A if text sources are amalgamated</li></ul></div>
-<div class="div_text3"><b>Look-up (drop down menu)</b></div>
-<div class="info4"><ul><li>Usage is optional</li><li>Textreader would need to load info for artists (artist view) or albums (album view). Use %BIO_ARTIST%, %BIO_ALBUMARTIST% or %BIO_ALBUM%, as appropriate</li><li>Lyrics, item properties and nowplaying info, if displayed, automatically show for the current track</li></ul>
+<div class="info4"><ul><li>为了便于编辑，正在播放来源使用保存的文件</li><li>如果名称中存在 nowplaying，则可以使用其他文件</li><li>如果合并了文本来源，则对齐方式不适用</li></ul></div>
+<div class="div_text3"><b>查找（下拉菜单）</b></div>
+<div class="info4"><ul><li>可选择是否启用</li><li>文本阅读器需要加载艺术家（艺术家视图）或专辑（专辑视图）的信息。根据需要使用 %BIO_ARTIST%、%BIO_ALBUMARTIST% 或 %BIO_ALBUM%</li><li>如果显示歌词、项目属性和正在播放信息，则会自动显示当前曲目的信息</li></ul>
 </div>
 </div>
 		</div>
 
 		<div id="custom" class="tabcontent">
 		<div class="row">
-			<div class="div_text6">Colours and fonts</div>
+			<div class="div_text6">颜色和字体</div>
 			<div class="info1">
-User interface or theme settings are used by default. Enable & configure custom items if required.
-Ctrl+wheel over text or buttons can also be used to change their size [reset: menu\layout\reset zoom].</div>
+默认情况下使用用户界面或主题设置。如果需要，启用和配置自定义项目。 Ctrl+滚轮 可用于改变文本或按钮的大小 [重置：菜单 > 布局 > 重置缩放]。</div>
 			<div class="column50">
-				<div class="info4"><b>Fonts</b></div>
-				<div class="info2" style="margin-left:8.5%">Name,Size,Style(0-4)</div>
+				<div class="info4"><b>字体</b></div>
+				<div class="info2" style="margin-left:8.5%">名称，大小，字形（0-4）</div>
 				<div id="fonts"></div>
-				<div class="info6"><b>Colours (R,G,B):</b></div>
+				<div class="info6"><b>颜色（R,G,B）：</b></div>
 				<div id="colours1"></div>
 				<div class="info3">
 
-Selected colours and fonts will be used.
-Font style codes: 0 regular, 1 bold, 2 italic,  3 bold italic, 4 underline
+将使用选定的颜色和字体。 字体样式代码：0 常规、1 粗体、2 斜体、3 粗斜体、4 下划线
 		</div>
 			</div>
 			<div class="column50">
-				<p style="font:1.2em Arial;" "><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Colors/Color_picker_tool#ColorPicker_tool" target=\"_blank\">Colour picker</a></p>
+				<p style="font:1.2em Arial;" "><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Colors/Color_picker_tool#ColorPicker_tool" target=\"_blank\">颜色选择器</a></p>
 				<div class="info3">
-<i>Colours</i>: flexible entry, e.g. 255,0,0 or 0-255-0 or rgba(255,0,0,64)
-<i>Alpha</i>: 0-255 or 0-1 scale
-<i>Transparent</i>: background N/A; transparent fill can be used
+颜色：灵活输入，例如 255,0,0 或 0-255-0 或 rgba(255,0,0,64)。Alpha（不透明度）：0-255 或 0-1 范围。透明：背景不适用；可以使用透明填充。
 				</div>
-				<div class="info6"><b>Colours (R,G,B or R,G,B,A):</b></div>
+				<div class="info6"><b>颜色（R,G,B 或 R,G,B,A）：</b></div>
 				<div id="colours2"></div>
 			</div>
 		</div>
@@ -599,25 +591,25 @@ Font style codes: 0 regular, 1 bold, 2 italic,  3 bold italic, 4 underline
 		<div id="advanced" class="tabcontent">
 		<div class="row">
 			<div class="column50">
-				<div class="div_text6">Scrolling</div>
-				<div class="info2"><b>Behaviour</b></div>
+				<div class="div_text6">滚动</div>
+				<div class="info2"><b>行为</b></div>
 				<div id="cusScroll"></div>
-				<div class="info2"><b>Scrollbar</b></div>
+				<div class="info2"><b>滚动条</b></div>
 				<div id="scrollbar"></div>
-				<div class="info2" style="padding-right:15%"><i>*Select in 'Behaviour Tab' under 'Scroll: Arrows' (N/A if windows scrollbar set). Ensure icon is supported by font.</i></div>
+				<div class="info2" style="padding-right:15%">*在“面板设置 > 行为 > 滚动 > 箭头”下选择自定义滚动条图标（如果设置了 Windows 滚动条，则不适用）。确保字体支持图标。</div>
 			</div>
 					
 			<div class="column50">
-				<div class="div_text6"class>Miscellaneous</div>
-				<div class="info2"><b>Theme blur</b></div>
+				<div class="div_text6"class>杂项</div>
+				<div class="info2"><b>主题模糊</b></div>
 				<div id="themeBlur"></div>
-				<div class="info2"><b>Image: Smooth transition level</b></div>
+				<div class="info2"><b>图像：平滑过渡级别</b></div>
 				<div id="smoothTransLevel"></div>
-				<div class="info2"><b>Playlist interaction: selection change</b></div>
+				<div class="info2"><b>播放列表交互：选择更改</b></div>
 				<div id="loadDelay"></div>
-				<div class="div_text7">Server name</div>
+				<div class="div_text7">服务器名称</div>
 				<div id="serverName"></div>
-<div class="info4">This option enables the server to be set per panel. Panels having the same server name use the same server.<i> The OK button must be clicked after changing the server name.</i></div>
+<div class="info4">此选项允许按面板设置服务器。具有相同服务器名称的面板使用相同的服务器。 更改服务器名称后，必须单击 “确定” 按钮。</div>
 		</div>
 
 		</div>
@@ -625,18 +617,15 @@ Font style codes: 0 regular, 1 bold, 2 italic,  3 bold italic, 4 underline
 
 
 		<div id="title_format" class="tabcontent">
-			<div class="div_text3">Title format</div>
+			<div class="div_text3">标题格式</div>
 			<div id="titleformat"></div>
 			<div id="titleformatPreview"></div>
 			<div class="info8">
-The variables are used in searching, & should be used in save folder paths and headings to ensure correct functionality.
-
-An advanced radio stream parser designed for use with streams that contain the artist name and song title in a non-standard format is located in foo_spider_monkey_panel\package_data\{BA9557CE-7B4B-4E0E-9373-99F511E81252}. It's user configurable (open in a text editor).
+这些变量用于搜索，并应在保存文件夹路径和标题中使用，以确保功能正确。 包含非标准格式的艺术家姓名和歌曲标题的高级电台解析器位于 foo_spider_monkey_panel\package_data\{BA9557CE-7B4B-4E0E-9373-99F511E81252}。它是用户可配置的（在文本编辑器中打开）。
 </div>
 			<div style="clear:both;"></div>
-			<div class="div_text11">Classical music extension</div>
-			<div class="info4">Extends auto-download of allmusic & wikipedia reviews to compositions. N/A for last.fm. Enable and set tag below. Then to display, per panel, use sources\text sub-menu.	
-If preferred, composer can be used by changing %BIO_ALBUMARTIST% above so $meta(composer,0) is the first item.</div>
+			<div class="div_text11">古典音乐扩展</div>
+			<div class="info4">将 AllMusic 和维基百科评价的自动下载扩展到作品。Last.fm 不适用。在下方启用并设置标签。要显示，每个面板，请使用来源 > 文本。如果愿意，可以通过更改上面的 %BIO_ALBUMARTIST% 来使用作曲家，因此 $meta(composer,0) 是第一项。</div>
 			<div id="classicalMode"></div>
 			<div id="classicalModeTitleformat"></div>
 			<div id="pad" class="pad"></div>
@@ -647,14 +636,14 @@ If preferred, composer can be used by changing %BIO_ALBUMARTIST% above so $meta(
 			<div class="top"></div>
 			<div class="row">
 			<div class="column33">
-			<div class="div_text1">Auto-download</div>
+			<div class="div_text1">自动下载</div>
 			</div>
 			<div class="column25">
-			<div id="cacheLocation" class="div_text1">Cache location</div>
-			<a id="hide_folders" href="#" onclick="showSaveFolders();return false;">Hide folders</a>
+			<div id="cacheLocation" class="div_text1">缓存位置</div>
+			<a id="hide_folders" href="#" onclick="showSaveFolders();return false;">隐藏文件夹</a>
 			</div>
 			<div class="column40">
-			<span class="dropdown" style="float:right; margin-top:0;"><a id="btn_dropdown" class="dropbtn" href="#" onclick="toggle('language');">Last.fm + wikipedia language: English</a>
+			<span class="dropdown" style="float:right; margin-top:0;"><a id="btn_dropdown" class="dropbtn" href="#" onclick="toggle('language');">Last.fm 和维基百科语言：英语</a>
 			<span id="language" class="dropdown-content"></span>
 			</span>
 			<span id="fallback" style="float:right;"></span>
@@ -662,31 +651,31 @@ If preferred, composer can be used by changing %BIO_ALBUMARTIST% above so $meta(
 			</div>
 			<div style="clear:both;"></div>
 			<span style="margin-top:0;" class="alignLeft1">AllMusic</span>
-			<span id="savefolder0" style="margin-top:0;" class="alignRight1">Save folder</span>
+			<span id="savefolder0" style="margin-top:0;" class="alignRight1">保存文件夹</span>
 			<div style="clear:both;"></div>
 			<div id="allmusic"></div>
 			<span class="alignLeft1">Last.fm</span>
-			<span id="savefolder1" class="alignRight1">Save folder</span>
+			<span id="savefolder1" class="alignRight1">保存文件夹</span>
 			<div style="clear:both;"></div>
 			<div id="lastfm"></div>
-			<span class="alignLeft1">Wikipedia</span>
-			<span id="savefolder2" class="alignRight1">Save folder</span>
+			<span class="alignLeft1">维基百科</span>
+			<span id="savefolder2" class="alignRight1">保存文件夹</span>
 			<div style="clear:both;"></div>
 			<div id="wikipedia"></div>
-			<div id="savefolder3" class="info7">File names are auto-generated</div>
+			<div id="savefolder3" class="info7">文件名是自动生成的</div>
 			<div style="clear:both;"></div>
-			<div id="supplCache0" class="div_text10">Supplementary cache</div>
+			<div id="supplCache0" class="div_text10">补充缓存</div>
 			<div id="supplemental"></div>
-			<div id="supplCache1" class="info4">Look-up items like similar artists and top albums can be saved separately. Find and replace is applied to the save folders above. Preview shows result for last.fm biography.</div>
+			<div id="supplCache1" class="info4">查找项目（如相似艺术家和热门专辑）可以单独保存。查找和替换应用于上面的保存文件夹。预览显示 Last.fm 传记的结果。</div>
 			<div style="clear:both;"></div>
-			<div id="savePreview" class="div_text3">Preview</div>
+			<div id="savePreview" class="div_text3">预览</div>
 			<div id="prev"></div>
 			<div style="clear:both;"></div>
 			<div class="cacheInfo">
 			<div id="cache0"></div>
 			<div id="cache1"></div>
-			<a id="save_folders" style="display:block; padding-top:1em;" href="#" onclick="showSaveFolders();return false;">Configure custom cache</a>
-			<div id="defaultOption" style="margin-top:2%;" class="info4">Default cache is auto-managed:</div>
+			<a id="save_folders" style="display:block; padding-top:1em;" href="#" onclick="showSaveFolders();return false;">配置自定义缓存</a>
+			<div id="defaultOption" style="margin-top:2%;" class="info4">默认缓存是自动管理的：</div>
 			<span class="dropdown" style="float:left; margin-top:0.31em;"><a id="cache_dropdown" style="padding-top:0; padding-bottom:0;" class="dropbtn" href="#" onclick="toggle('cacheTime');"></a>
 			<span id="cacheTime" class="dropdown-content"></span>
 			</span>
@@ -696,58 +685,58 @@ If preferred, composer can be used by changing %BIO_ALBUMARTIST% above so $meta(
 		<div style="clear:both;"></div>
 
 		<div id="photo" class="tabcontent">
-			<div class="div_text7">Initial download number (1-20)</div>
+			<div class="div_text7">初始下载数量（1-20）</div>
 			<div id="photo_num"></div>
-			<div class="div_text8">Auto-add new</div>
+			<div class="div_text8">自动添加新图像</div>
 			<div id="input_cnt" class="input_cnt3">
 				<input id="photo_checkbox" name="photo_checkbox" type="checkbox" />
-				<label id="label_for_checkbox">Disable for a fixed number of images per artist</label>
+				<label id="label_for_checkbox">对每位艺术家禁用固定数量的图像</label>
 			</div>
-			<div class="div_text7">Limit per artist</div>
+			<div class="div_text7">每位艺术家限制</div>
 			<div id="photo_limit"></div>
-			<div class="info10">Limit is designed for use with auto-add new. If set, new images replace old. Excess are moved to the recycler. 0 = No limit.</div>
-			<div id="photoLimit" class="info9">Auto-add new doesn't operate if items are cached for 28 days or less.</div>
-						<div class="div_text7">Custom load folder</div>
+			<div class="info10">限制是为与自动添加新的使用而设计的。如果设置了，新的图像会取代旧的。多余的部分被转移到照片回收器。0 = 无限制。</div>
+			<div id="photoLimit" class="info9">如果项目的缓存时间不超过 28 天，则自动添加新图像不执行。</div>
+						<div class="div_text7">自定义加载文件夹</div>
 			<div id="artCusImgFolder"></div>
-			<div class="info4">An alternative load folder for artist photos (load only: no images are saved here). Enable on menu > sources > photo. If enabled, the custom folder is checked first. If no images are found, the last.fm photo download folder is checked.</div>
+			<div class="info4">艺术家照片的替代加载文件夹（仅加载：此处不保存任何图像）。在菜单 > 来源 > 照片中启用。如果启用，则首先检查自定义文件夹。如果未找到图像，则选中 Last.fm 照片下载文件夹。</div>
 			<div id="pad" class="pad"></div>
-			<div style="padding:1.25em 0;"><a id="setSize" href="#" onclick="showPhotoSyntax();return false;">Display of downloaded artist photos in other artwork viewers and playlists</a></div>
+			<div style="padding:1.25em 0;"><a id="setSize" href="#" onclick="showPhotoSyntax();return false;">在其它专辑封面查看器和播放列表中显示下载的艺术家照片</a></div>
 			<div id="photo_help" style="display: none;">
-<div class="info12"><i>Simple string suitable for most uses</i>
+<div class="info12">适用于大多数用途的简单字符串
 </div>
 <div class="input_cnt3"><input class="input99" value="...*YOUR PATH*...\art_img\$cut(%artist%,1)\%artist%\*"/></div>
 <div class="info12">	
-<i>More complex string that works with artists with a leading dot, e.g. .38 Special. Biography always replaces leading dots with an underscore to stop foobar2000 choking on them</i>
+更复杂的字符串，可与前端为点的艺术家一起使用，例如：.38 Special。简介总是用下划线替换前面的点，以防止 foobar2000 卡住
 </div>
 <div class="input_cnt3"><input class="input99" value="...*YOUR PATH*...\art_img\$replace($cut(%artist%,1),.,_)\$if($stricmp($cut(%artist%,1),.),_$substr(%artist%,2,$len(%artist%)),%artist%)\*"/></div>
 <div class="info12"><b>
-Put the string in: file>preferences>display>album art>artist pattern</b>
+将字符串填入：文件 > 参数选项 > 显示 > 专辑封面 > 艺术家模板中</b>
 </div>
-<div class="info12"><b><i>
-CHANGE ...*YOUR PATH*... as required; patterns assume biography is saving to default location</i></b>
-To get ...*YOUR PATH*..., use sources > open file location > image. Copy the part required from the windows explorer address bar.
+<div class="info12"><b>
+根据需要改变*你的文件路径*；模版假设简介保存在默认位置</b>
+要获取...*你的文件路径*...，请使用来源 > 打开文件位置 > 图像。从 Windows 资源管理器地址栏中复制所需的部分。
 </div>
 				</div>
 			<div id="pad" class="pad"></div>
 			<div id="btn_cnt_center" class="btn_cnt">
-			<button id="btn_empty">Empty recycler</button>
-			<button id="btn_open">Open recycler</button>
+			<button id="btn_empty">清空照片回收器</button>
+			<button id="btn_open">打开照片回收器</button>
 			</div>
 		</div>
 		<div style="clear:both;"></div>
 
 		<div id="cover" class="tabcontent">
-			<div class="div_text3">Covers: Music files</div>
-			<div class="info4">Covers for music files are normally obtained through fb2k (Preferences: Display) or from saved locations. Enabling auto-download can obtain missing covers.</div>
+			<div class="div_text3">封面：音乐文件</div>
+			<div class="info4">音乐文件的封面通常通过 fb2k 的“文件 > 参数选项 > 显示”或从保存的位置获得。启用自动下载可以获取缺失的封面。</div>
 			<div id="cov"></div>
 			<div style="clear:both;"></div>
-			<div class="div_text3">Covers: cycle folder</div>
+			<div class="div_text3">封面：循环文件夹</div>
 			<div id="covCycleFolder"></div>
-			<div class="info4">Folder that enables cycling through images in album view. Default loads artist photos. Select on menu > sources > cover.</div>
-			<div class="div_text3">Covers: custom paths</div>
+			<div class="info4">允许在专辑视图中循环浏览图像的文件夹。默认加载艺术家照片。在菜单 > 来源 > 封面中选择。</div>
+			<div class="div_text3">封面：自定义路径</div>
 			<div id="covCustom"></div>
-			<div class="info4">Most users should not need this feature as covers are auto-loaded by fb2k (Preferences: Display) or from save locations. Enable if required. Use full path minus extension.</div>
-			<div class="div_text3">Preview</div>
+			<div class="info4">大多数用户不需要此功能，因为封面是由 fb2k 根据“文件 > 参数选项 > 显示”中的设置，或从保存位置自动加载的。如果需要，请启用。使用完整路径减去扩展名。</div>
+			<div class="div_text3">预览</div>
 			<div id="covPreview"></div>
 			<div id="pad" class="pad"></div>
 		</div>
@@ -756,70 +745,51 @@ To get ...*YOUR PATH*..., use sources > open file location > image. Copy the par
 		<div id="tagger" class="tabcontent">
 		<div class="row">
 			<div class="column46">
-			<span class="alignLH">AllMusic tags</span>
-			<span class="alignRH">Tag name</span>
+			<span class="alignLH">AllMusic 标签</span>
+			<span class="alignRH">标签名称</span>
 			<div style="clear:both;"></div>
 			<div id="tagAllmusic"></div>
-			<span class="alignLH">Last.fm tags</span>
-			<span class="alignRH">Tag name</span>
+			<span class="alignLH">Last.fm 标签</span>
+			<span class="alignRH">标签名称</span>
 			<div style="clear:both;"></div>
 			<div id="tagLastfm"></div>
 			<div id="similarArtists"></div>
-			<span class="alignLH">Wikipedia tags</span>
-			<span class="alignRH">Tag name</span>
+			<span class="alignLH">维基百科标签</span>
+			<span class="alignRH">标签名称</span>
 			<div style="clear:both;"></div>
 			<div id="tagWikipedia"></div>
 			</div>
 			<div class="column46" style="margin-left:6%">
-			<div class="div_text6"><b>Last.fm genres</b></div>
+			<div class="div_text6"><b>Last.fm 流派</b></div>
 			<div id="whitelist"></div>
 <div id="whitelistInfo" class="info3">
 
-To add to the whitelist, enter comma separated genres below:
+要添加到白名单中，请在下面输入逗号（,）分隔的流派：
 </div>				
 			<div id="lfmGenreTag"></div>
-			<div class="div_text3">Notify tags</div>
+			<div class="div_text3">通知标签</div>
 			<div id="notifyTags"></div>
-			<div class="div_text3">Show confirm popup before tagging files</div>
+			<div class="div_text3">在写入文件标签之前显示确认弹出窗口</div>
 			<div id="taggerConfirm"></div>
-			<div style="display:inline-block; padding-top:1.25em; padding-bottom:0.7em; width:18%"><a id="setSize" href="#" onclick="showTaggerHelp();return false;">Tagger help</a></div>
+			<div style="display:inline-block; padding-top:1.25em; padding-bottom:0.7em; width:18%"><a id="setSize" href="#" onclick="showTaggerHelp();return false;">标签帮助</a></div>
 			<div id="tagger_help" style="display: none;">
-			<div class="info4"><b>General</b></div>
-			<div class="info4">All tag writing is from saved sources (i.e. only existing info in already saved bios and reviews is written). This is to comply with constraints of certain sites. The tagger should work best if Biography has been used for a while & items are cached for a sufficient time. Tags are multi-value except rating.
-<div class="info4"><i>Last.fm genres</i></div>A whitelist can be used to remove any non-standard genre tags. Translate is also available if the whitelist is used. These aren't needed with other genre sources. The whitelist is downloaded and updated automatically.</div>
-<div class="info4"><i>Statistics</i></div>Tagging statistics requires files created or updated with biography v1.2.0 or later. Last.fm playcount (scrobbles), listeners & a combined score (1-100) are written as a multi-value tag.
+			<div class="info4"><b>常规</b></div>
+			<div class="info4">所有标签写入都来自保存的来源（即仅写入已保存的简介和评论中的现有信息）。这是为了遵守某些网站的限制。如果简介已经使用了一段时间，并且项目被缓存了足够长的时间，则标签器应该工作得最好。标签是多值的，等级除外。
+<div class="info4">Last.fm 流派</div>白名单可用于删除任何非标准流派标签。如果使用白名单，翻译也可用。其它流派来源不需要这些。白名单会自动下载并更新。</div>
+<div class="info4">播放统计信息</div>标签播放统计信息需要使用简介 v1.2.0 或更高版本创建或更新的文件。Last.fm 播放次数（音乐记录），听众和组合分数（1-100）被写成多值标签。
 
-<div class="info4">Scores rank the long-term popularity of artists and albums on a 1-100 scale using total scrobbles and listeners. The highest scoring artist or album at last.fm is set to a score of 100.</div>
-<div class="info4">Access tags as e.g:</div>
+<div class="info4">分数将艺术家和专辑的长期受欢迎程度排在 1-100 的范围内，使用音乐记录和听众。Last.fm 上得分最高的艺术家或专辑被设定为 100 分。</div>
+<div class="info4">获取标签，例如：</div>
 <div class="input_cnt2"><input class="input99" value="$meta(Artist Statistics Last.fm,1[playcount])"/></div>
 <div class="input_cnt2"><input class="input99" value="$meta(Artist Statistics Last.fm,3[listeners])"/></div>
 <div class="input_cnt2"><input class="input99" value="$meta(Artist Statistics Last.fm,5[score])"/></div>
-<div class="info4">For album statistics, change artist to album.</div>
+<div class="info4">对于专辑统计信息，请将艺术家更改为专辑。</div>
 
-<div class="info4">Remove punctuation from playcount & listeners if used in queries, sorting or arithmetic title formatting functions, e.g.</div>
+<div class="info4">如果用于查询，排序或算术标题格式功能，则从播放次数和听众中删除标点符号，例如：</div>
 <div class="input_cnt2"><input class="input99" value="$replace($meta(Artist Statistics Last.fm,1[playcount]),',',,.,, ,)"/></div>
 <br>
-			<div class="info4"><b>Notify tags</b></div>
-			<div class="info4">If checked, enabled tags for the current track are notified to other Spider Monkey Panels. This includes artist data for radio streams. Notifications are sent on track change and when new or updated data is received.
-
-The current track will be the playing track or selected track depending on the panel display mode. Default tag names are used instead of any custom names, so third party scripts know what to expect.
-
-Additionally, third party scripts can use window.NotifyOthers('bio_syncTags', focus) when the current track changes where focus is either false (prefer nowplaying) or true (follow selected track). This overrides biography tag settings so that biography always notifies the tags, that the notified tags include a core set of tags and that the notified tags include the correct selection mode.
-
-Use on_notify_data(name, info) in the receiving panel to process the notification, where:
-name is 'biographyTags'
-info is an object:
-	{
-		artist: 'ARTIST NAME',
-		album: 'ALBUM NAME',
-		handle: handle of current track,
-		selectionMode: biography selectionMode - string either 'Prefer nowplaying' or 'Follow selected track (playlist)'
-		tags: {
-			{name: value}, {name: value}...
-		}
-	}
-
-Third party scripts can set the biography selection mode* by using window.NotifyOthers('bio_followSelectedTrack', boolean), where boolean is either true [Follow selected track (playlist)] or false [Prefer nowplaying]. *N/A if a lyrics or nowplaying source is enabled as panel has to be in prefer nowplaying mode.
+			<div class="info4"><b>通知标签</b></div>
+			<div class="info4">如果选中，则当前音轨的已启用标签将通知其它蜘蛛猴面板（Spider Monkey Panels）。这包括电台的艺术家数据。在音轨变化和收到新的或更新的数据时，会发出通知。 当前音轨是正在播放音轨或选定音轨，具体取决于面板显示模式。使用默认标签名称而不是任何自定义名称，因此第三方脚本知道会接收什么。 此外，当前音轨更改时，第三方脚本可以使用 window.NotifyOthers('bio_syncTags', focus)，其中 focus 为 false（首选正在播放项）或 true（跟随所选音轨）。这会覆盖简介（biography）标签设置，以便简介（biography）始终通知标签，通知标签包括一组核心标签，并且通知标签包括正确的选择模式。 在接收面板中使用 on_notify_data(name, info) 来处理通知，其中：name 为 'biographyTags'，info 是一个对象： { artist: 'ARTIST NAME', album: 'ALBUM NAME', handle: 当前音轨的句柄, selectionMode: 简介选择模式——字符串为 '首选正在播放项' 或 '跟随所选音轨（播放列表）' tags: { {name: value}, {name: value}... } } 第三方脚本可以通过使用 window.NotifyOthers('bio_followSelectedTrack', boolean) 来设置简介选择模式*，其中 boolean 是 true [跟随所选音轨（播放列表）] 或 false [首选正在播放项]。*如果有启用的歌词或正在播放来源，则不适用，因为面板必须处于首选正在播放模式。
 
 </div>
 </div>
@@ -831,16 +801,16 @@ Third party scripts can set the biography selection mode* by using window.Notify
 		<div style="clear:both;"></div>
 
 		<div id="misc" class="tabcontent">
-				<div class="div_text3">Site display names</div>
+				<div class="div_text3">网站显示名称</div>
 				<div id="siteNames"></div>
-				<div class="div_text1" style="padding:1.25em 0 0.15em;">Miscellaneous</div>
+				<div class="div_text1" style="padding:1.25em 0 0.15em;">杂项</div>
 				<div id="miscellaneous"></div>
 				<div id="miscl"></div>
 				<div id="fuzzyLevel"></div>
 			<div class="info8">
-Partial match settings apply to allmusic & wikipedia. Last.fm matches are as provided by the site.</div>
+部分匹配设置适用于 AllMusic 和维基百科。Last.fm 匹配由网站提供。</div>
 			<div class="info5">
-Album name auto-clean shouldn't be needed if album version info is in its own tag. If enabled, key words are stripped from the album name, as required, before web searching, e.g. "Deluxe Version", "[2011 - Remaster]", "Expanded Edition" + many more. Improves search results if such phrases are used in album names.</div>
+如果专辑版本信息在它自己的标签中，则不需要专辑名称自动清理。如果启用，在网络搜索之前，将根据需要从专辑名称中删除关键字，例如：“Deluxe Version”、“[2011 - Remaster]”、“Expanded Edition”等等。如果在专辑名称中使用此类短语，可以改善搜索结果。</div>
 			<div id="pad" class="pad"></div>
 		</div>	
 </div>
@@ -922,7 +892,7 @@ Album name auto-clean shouldn't be needed if album version info is in its own ta
 					}
 				}
 
-				window.btn_reset.innerHTML = cur.tab == 'PanelCfg' ? 'Reset all Panel Settings' : 'Reset all Server Settings';
+				window.btn_reset.innerHTML = cur.tab == 'PanelCfg' ? '重置所有面板设置' : '重置所有服务器设置';
 				var target = cur.tab == 'PanelCfg' ? cur.panelPage : cur.serverPage;
 				document.getElementById(target + 'Cfg').click();
 
@@ -1097,13 +1067,13 @@ Album name auto-clean shouldn't be needed if album version info is in its own ta
 				else {
 					if (!/title_format|download|photo|cover|tagger|misc/.test(cur.serverPage)) cur.serverPage = 'download'
 				}
-				document.title = 'Biography ' + cur.version;
+				document.title = '简介 ' + cur.version;
 				ppt = JSON.parse(parsed_args[0]);
 				cfg = JSON.parse(parsed_args[1]);
 				if (ppt.multiServer_internal.value) {
 					var servName = ppt.serverName_internal.value;
 					servName = servName.charAt(0).toUpperCase() + servName.slice(1).toLowerCase() + ' ';
-					var newName = ServerCfg.innerHTML.replace(' (All Panels)',  '')
+					var newName = ServerCfg.innerHTML.replace('（所有面板）',  '')
 					ServerCfg.innerHTML = servName + newName;
 				}
 				cbox_h = Math.round(Math.max(em, 13));
@@ -1123,57 +1093,57 @@ Album name auto-clean shouldn't be needed if album version info is in its own ta
 				checkWindowDefaultSize();
 				document.getElementById(cur.tab).click();
 
-				var btnLabels = ['No label', 'Text', 'Icon', 'Background', 'Red last.fm'];
-				var cacheLabels = ['Cache items for EVER (recommended)', 'Cache items for 1 MONTH', 'Cache items for 2 WEEKS', 'Cache items for 1 WEEK', 'Cache items for 1 DAY', 'Times are since last accessed'];
-				var clickLabels = ['Single-click of panel', 'Double-click of panel'];
-				var colourLabels = ['Text', 'Highlight', 'Button', 'Heading', 'Rating stars', 'Summary', 'Overlay', 'Freestyle border', 'Background', 'Line', 'Transparent fill', 'Film selected'];
-				var covLabels = ['Auto-download [lastfm best quality]', 'Save folder', 'Save file name', 'Check custom paths', 'Custom path 1', 'Custom path 2', 'Custom path 3'];
-				var cusScrollLabels = ['Step (0 = page)', 'Smooth duration max (ms)', 'Touch duration max (ms)', 'Touch sensitivity 0-10'];
-				var cusTextLabels = ['Supports tags or full paths: text, lyrics and item properties. Uses first found for each view.', 'Preview', 'Synchronise with newly downloaded', 'Scroll synced', 'Scroll unsynced'];
-				var dlLabels = ['Custom', 'Default (package data)', 'Review', 'Biography', 'Review', 'Biography', 'Photo', 'Review albumart', 'Similar artists', 'Review', 'Biography', 'Enable'];
+				var btnLabels = ['无标签', '文本', '图标', '背景', '红色 Last.fm'];
+				var cacheLabels = ['永久缓存项目（推荐）', '缓存项目 1 个月', '缓存项目 2 周', '缓存项目 1 周', '缓存项目 1 天', '时间自上次访问以来'];
+				var clickLabels = ['单击面板', '双击面板'];
+				var colourLabels = ['文本', '高亮', '按钮', '标题', '评级星标', '摘要', '叠加', '自由边框', '背景', '横线', '透明填充', '选定胶片条'];
+				var covLabels = ['自动下载【Last.fm 最佳质量】', '保存文件夹', '保存文件名', '检查自定义路径', '自定义路径 1', '自定义路径 2', '自定义路径 3'];
+				var cusScrollLabels = ['行数（0 = 页面）', '最大平滑持续时间（毫秒）', '最大触摸持续时间（毫秒）', '触摸灵敏度 0-10'];
+				var cusTextLabels = ['文本、歌词和项目属性：支持标签或完整路径。每个视图显示检索到的第一个结果。', '预览', '同步最新下载', '滚动同步歌词', '滚动非同步歌词'];
+				var dlLabels = ['自定义', '默认（包数据）', '评论', '简介', '评论', '简介', '照片', '评论配图', '相似艺术家', '评论', '简介', '启用'];
 				var dropShadowLevelLabels = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-				var fallbackLabels = ['Biography', 'Review'];
-				var filmStripLabels = ['Flush', 'Align with image', 'Apply image margins','Align with text', 'Apply text margins', ]
-				var filterLabels = ['KB max size', 'KB min size', 'PX min resolution', 'Min number (top priority)'];
-				var flaglabels = ['Artist view', 'Album view'];
-				var fontLabels = ['Main', 'Heading'];
-				var fuzzyLabels = ['Album review', 'Track review', 'Composition review'];
-				var headingLabels = ['Hide', 'Show'];
-				var headingFontLabels = ['Regular', 'Bold', 'Italic', 'Bold Italic', 'Semibold', 'Semibold Italic'];
-				var headingFormatlabels = ['Left', 'Right', 'Center', 'Show title', 'Show button', 'Full width'];
-				var headingPaddingLabels = ['Heading', 'Bottom Line', 'Button'];
-				var highlightLabels = ['Button', 'Heading', 'Line', 'Image border', 'Overlay border', 'Rating stars', 'Subheadings', 'Summary', 'Text'];
+				var fallbackLabels = ['简介', '评论'];
+				var filmStripLabels = ['齐平', '对齐图像', '应用图像边距','对齐文本', '应用文本边距', ]
+				var filterLabels = ['KB 最大尺寸', 'KB 最小尺寸', 'PX 最小分辨率', '最少数量（最高优先级）'];
+				var flaglabels = ['艺术家视图', '专辑视图'];
+				var fontLabels = ['主要', '标题'];
+				var fuzzyLabels = ['专辑评论', '音轨评论', '作品评论'];
+				var headingLabels = ['隐藏', '显示'];
+				var headingFontLabels = ['常规', '粗体', '斜体', '粗斜体', '半粗体', '半粗斜体'];
+				var headingFormatlabels = ['左侧', '右侧', '居中', '显示标题', '显示按钮', '全宽'];
+				var headingPaddingLabels = ['标题', '底线', '按钮'];
+				var highlightLabels = ['按钮', '标题', '横线', '图像边框', '叠加边框', '评级星标', '副标题', '摘要', '文本'];
 				var langLabels = ['English', 'Deutsch', 'Espa\u00f1ol', 'Fran\u00e7ais', 'Italiano', '\u65e5\u672c\u8a9e', 'Polski', 'Portugu\u00eas', '\u0420\u0443\u0441\u0441\u043a\u0438\u0439', 'Svenska', 'T\u00fcrk\u00e7e', '\u7b80\u4f53\u4e2d\u6587'];
-				var layoutLabels = ['Double-click toggle', 'Same layout for artist & album'];
-				var lookupLabels = ['Hide', 'Top left', 'Prefer heading', 'Auto-cycle time (seconds; min 30)'];
-				var lineLabels = ['None', 'Bottom', 'Center'];
-				var lyricsScrollMethodLabels = ['Scroll time average (ms)', 'Scroll time max (ms)'];
-				var mainImgLabels = ['Enlarge on hover', 'Smooth transition', 'Auto-cycle time (seconds)'];
-				var metricsLabels = ['Margin between image & text', 'Line padding'];
-				var miscLabels = ['Album name auto-clean', 'Review albumart high quality', 'Show console messages', 'Search: include partial matches. Match level (%):', 'Auto-update interval (days: min 28)', 'Similar artists: number on menu (0-10)', 'Various artists'];
-				var overlayLabels = ['Gradient', 'Flat', 'Flat with border', 'Rounded', 'Rounded with border', 'Strength % [shift + wheel]', 'Gradient level %', 'Border width (px)'];
-				var ratingLabels = ['AllMusic', 'Last.fm', 'Prefer heading', 'Prefer text', 'AllMusic', 'Last.fm'];
-				var ratingTextPosLabels = ['Auto', 'Embed', 'Own line'];
-				var reflPosLabels = ['Auto-position', 'Top', 'Right', 'Bottom', 'Left', 'Strength % [shift + wheel over <i>main</i> image]', 'Size %', 'Gradient level %'];	
-				var sbarColLabels = ['Grey', 'Blend'];
-				var sbarIconLabels = ['Arrows', 'Triangles', 'Custom'];
-				var sbarShowLabels = ['Hide', 'Auto', 'Show'];
-				var sbarTypeLabels = ['Default', 'Styled', 'Windows Light Mode', 'Windows Dark Mode'];
-				var scrollbarLabels = ['Bar Width', 'Narrow bar width (0 = auto)', 'Arrow width', 'Arrow padding (+/-)', 'Grip min height', 'Custom icon*', 'Custom icon font name', 'Custom icon offset (%)', 'Prefer full height scrollbar'];				
-				var scrollLabels = ['Windows metrics', 'Rounded grip', 'Smooth scroll', 'Touch control'];
-				var seekerLabels = ['Counter', 'Seeker', 'Bar', 'Dots'];
-				var siteNameLabels = ['AllMusic', 'Last.fm', 'Wikipedia'];
-				var summaryLabels = ['Genres', 'Dates', 'Locale*', 'Popular now (last.fm)', 'Latest release (wikipedia)', 'Other'];
-				var tagLabel = ['Album Genre', 'Album mood', 'Album rating', 'Album theme', 'Artist genre', 'Album genre', 'Album statistics', 'Artist genre', 'Artist statistics', 'Locale', 'Similar artists', 'Album genre', 'Artist genre', '', 'Current track'];
-				var textStyleLabels = ['Top align', 'Expand lists', 'Auto-optimise if multiple items shown'];
-				var tfLabels = ['Biography', 'Review', 'Title', 'Lyrics', 'Title'];
-				var tfServLabels = ['%BIO_ALBUMARTIST%', '%BIO_ARTIST%', '%BIO_ALBUM%', '%BIO_TITLE%', 'Composition tag'];
-				var themeLabels = !ppt['themed_internal'].value ? ['User interface', 'Dark', 'Blend', 'Light', 'Random', 'Always cover based', 'Swap colours'] : ['N/A: central set', 'N/A: central set', 'N/A: central set', 'N/A: central set', 'N/A: central set', 'N/A: central set', 'N/A: central set', 'N/A: central set', 'N/A: central set', 'N/A: central set'];
-				var themeBlurLabels = ['Auto-fill', 'Level (%)', 'Opacity (%)', '%', 'Load delay (ms)', 'Leading item: load immediately (ignore delay)'];
-				var whitelistLabels = ['Write all last.fm tags', 'Apply filter to remove non-standard genres using this <a href="microsoft-edge:https://musicbrainz.org/genres" target=\"_blank\">whitelist</a>',];
+				var layoutLabels = ['双击切换', '艺术家和专辑视图布局相同'];
+				var lookupLabels = ['隐藏', '左上角', '首选标题', '自动循环时间（秒；最小 30）'];
+				var lineLabels = ['无', '底部', '居中'];
+				var lyricsScrollMethodLabels = ['滚动时间平均值（毫秒）', '最大滚动时间（毫秒）'];
+				var mainImgLabels = ['悬停时放大', '平滑过渡', '自动循环时间（秒）'];
+				var metricsLabels = ['图像和文本之间的间距', '行填充'];
+				var miscLabels = ['专辑名称自动清理', '评论配图使用高品质', '显示控制台消息', '搜索：包括部分匹配项。匹配级别（%）：', '自动更新间隔（天：最小 28）', '相似艺术家：菜单上的个数（0-10）', '多位艺术家'];
+				var overlayLabels = ['渐变', '平面', '带边框平面', '圆角', '带边框圆角', '强度 % [Shift + 滚轮]', '渐变级别 %', '边框宽度（像素）'];
+				var ratingLabels = ['AllMusic', 'Last.fm', '首选标题', '首选文本', 'AllMusic', 'Last.fm'];
+				var ratingTextPosLabels = ['自动', '嵌入', '自成一行'];
+				var reflPosLabels = ['自动位置', '顶部', '右侧', '底部', '左侧', '强度 % [主图像上 Shift + 滚轮]', '尺寸 %', '渐变级别 %'];	
+				var sbarColLabels = ['灰色', '混合'];
+				var sbarIconLabels = ['箭头', '三角', '自定义'];
+				var sbarShowLabels = ['隐藏', '自动', '显示'];
+				var sbarTypeLabels = ['默认', '风格', 'Windows 浅色模式', 'Windows 深色模式'];
+				var scrollbarLabels = ['滚动条宽度', '窄滚动条宽度（0 = 自动）', '箭头宽度', '箭头填充（+/-）', '滑块最小高度', '自定义图标*', '自定义图标字体名称', '自定义图标偏移（%）', '首选全高滚动条'];				
+				var scrollLabels = ['尺寸跟随系统', '圆角滑块', '平滑滚动', '触摸控制'];
+				var seekerLabels = ['计数', '导航', '长条', '圆点'];
+				var siteNameLabels = ['AllMusic', 'Last.fm', '维基百科'];
+				var summaryLabels = ['流派', '日期', '区域*', '当前热门（Last.fm）', '最新发布（维基百科）', '其它'];
+				var tagLabel = ['专辑流派', '专辑情绪', '专辑评级', '专辑主题', '艺术家流派', '专辑流派', '专辑播放统计', '艺术家流派', '艺术家播放统计', '区域', '相似艺术家', '专辑流派', '艺术家流派', '', '当前音轨'];
+				var textStyleLabels = ['顶部对齐', '展开列表', '如果显示多个项目，自动优化'];
+				var tfLabels = ['简介', '评论', '标题', '歌词', '标题'];
+				var tfServLabels = ['%BIO_ALBUMARTIST%', '%BIO_ARTIST%', '%BIO_ALBUM%', '%BIO_TITLE%', '作品标签'];
+				var themeLabels = !ppt['themed_internal'].value ? ['用户界面', '深色', '混合', '浅色', '随机', '始终基于封面', '交换颜色'] : ['不适用：集中设置', '不适用：集中设置', '不适用：集中设置', '不适用：集中设置', '不适用：集中设置', '不适用：集中设置', '不适用：集中设置', '不适用：集中设置', '不适用：集中设置', '不适用：集中设置'];
+				var themeBlurLabels = ['自动填充', '级别（%）', '不透明度（%）', '%', '加载延迟（毫秒）', '加载项目：立即加载（忽略延迟）'];
+				var whitelistLabels = ['写入所有 Last.fm 标签', '应用过滤器以使用此<a href="microsoft-edge:https://musicbrainz.org/genres" target=\"_blank\">白名单</a>删除非标准流派',];
 
 				var imgTable1 = ['artStyleDual', 'covStyleDual', 'artStyleImgOnly', 'covStyleImgOnly', 'filmPhotoStyle', 'filmCoverStyle'];
-				var imgTable2 = [['artReflDual', 'covReflDual', 'artReflImgOnly', 'covReflImgOnly', '', 'Reflection'], ['artBorderDual', 'covBorderDual', 'artBorderImgOnly', 'covBorderImgOnly', '', 'Border'], ['artShadowDual', 'covShadowDual', 'artShadowImgOnly', 'covShadowImgOnly', '', 'Shadow']];
+				var imgTable2 = [['artReflDual', 'covReflDual', 'artReflImgOnly', 'covReflImgOnly', '', '倒影'], ['artBorderDual', 'covBorderDual', 'artBorderImgOnly', 'covBorderImgOnly', '', '边框'], ['artShadowDual', 'covShadowDual', 'artShadowImgOnly', 'covShadowImgOnly', '', '阴影']];
 				var menuTable = ['menuShowPaste', 'menuShowPlaylists', 'menuShowTagger', 'menuShowMissingData', 'menuShowInactivate'];
 
 				isTransparent = parsed_args[3];
@@ -1280,10 +1250,10 @@ Album name auto-clean shouldn't be needed if album version info is in its own ta
 						case 'imageFormat':
 							headers = [];
 							cells.push(headers);
-							var subHeaders = ['Photo', 'Cover', 'Photo', 'Cover', 'Photo', 'Cover', ''];
+							var subHeaders = ['照片', '封面', '照片', '封面', '照片', '封面', ''];
 							cells.push(subHeaders);
-							var radioLabels = ['Regular', 'Auto-fill', 'Circular'];
-							var cboxLabels = ['Reflection', 'Border', 'Shadow'];
+							var radioLabels = ['常规', '自动填充', '圆形'];
+							var cboxLabels = ['倒影', '边框', '阴影'];
 							var items = [];
 							for (j = 0; j < 3; j++) {
 								items[j] = [];
@@ -1312,9 +1282,9 @@ Album name auto-clean shouldn't be needed if album version info is in its own ta
 						break;
 
 						case 'menu':
-							headers = ['Paste', 'Playlists', 'Tagger', 'Missing data', 'Inactivate', ''];
+							headers = ['粘贴', '播放列表', '标签', '缺少数据', '停用', ''];
 							cells.push(headers);
-							var labels = ['Hide', 'Require&nbspShift&nbsp', 'Show'];
+							var labels = ['隐藏', '需要&nbspShift&nbsp', '显示'];
 							var items = [];
 							for (j = 0; j < 3; j++) {
 								items[j] = [];
@@ -1333,30 +1303,30 @@ Album name auto-clean shouldn't be needed if album version info is in its own ta
 							break;
 
 						case 'imageMarginTable':
-							var input0 = '<label for="image_metrics0" >Top</label><input id="image_metrics0" name="display_input" style="padding:0; margin-right:0.31em;" class="input2" />'
+							var input0 = '<label for="image_metrics0" >顶部</label><input id="image_metrics0" name="display_input" style="padding:0; margin-right:0.31em;" class="input2" />'
 							var input1 = '<input id="image_metrics1" name="display_input" style="padding:0; margin-left:0.31em;" class="input2" />'
 							var input2 = '<input id="image_metrics2" name="display_input" style="padding:0; margin-right:0.31em;" class="input2" />'
-							var input3 = '<input id="image_metrics3" name="display_input" style="padding:0; margin-right:0.31em;" class="input2" /><label for="image_metrics3" >Bottom</label>'
+							var input3 = '<input id="image_metrics3" name="display_input" style="padding:0; margin-right:0.31em;" class="input2" /><label for="image_metrics3" >底部</label>'
 								headers = [];
 								cells = [
 									headers,
 									['', '', input0, '', ''],
-									['Left', input1, '<b> Image </b>', input2, 'Right'],
+									['左侧', input1, '<b> 图像 </b>', input2, '右侧'],
 									['', '', input3, '', '']
 								];
 							columnCount = 5;
 							break;
 
 						case 'textMarginTable':
-							var input0 = '<label for="text_metrics'+i+'" >Top</label><input id="text_metrics'+i+'" name="display_input" style="padding:0; margin-right:0.31em;" class="input2" />'
+							var input0 = '<label for="text_metrics'+i+'" >顶部</label><input id="text_metrics'+i+'" name="display_input" style="padding:0; margin-right:0.31em;" class="input2" />'
 							var input1 = '<input id="text_metrics'+i+'" name="display_input" style="padding:0; margin-left:0.31em;" class="input2" />'
 							var input2 = '<input id="text_metrics'+i+'" name="display_input" style="padding:0; margin-right:0.31em;" class="input2" />'
-							var input3 = '<input id="text_metrics'+i+'" name="display_input" style="padding:0; margin-right:0.31em;" class="input2" /><label for="text_metrics'+i+'" >Bottom</label>'
+							var input3 = '<input id="text_metrics'+i+'" name="display_input" style="padding:0; margin-right:0.31em;" class="input2" /><label for="text_metrics'+i+'" >底部</label>'
 								headers = [];
 								cells = [
 									headers,
 									['', '', input0, '', ''],
-									['Left', input1, '<b> Text </b>', input2, ' Right'],
+									['左侧', input1, '<b> 文本 </b>', input2, ' 右侧'],
 									['', '', input3, '', '']
 								];
 							columnCount = 5;
@@ -1405,7 +1375,7 @@ Album name auto-clean shouldn't be needed if album version info is in its own ta
 
 				function setCacheTime(n) {
 				if (n > 4) return;
-				var r = !n || window.confirm('WARNING: expired items will be removed after next biography initialization.\n\nThis will happen on a foobar2000 restart or upon altering certain panel or server settings that require a biography reload.');
+				var r = !n || window.confirm('警告：过期项目将在下次简介初始化后删除。\n\n这将发生在 foobar2000 重新启动或更改某些需要重新加载简介面板或服务器设置时。');
 					if (r == true) {
 						window.cache_dropdown.innerHTML = cacheLabels[n];
 						cfg['autoCacheTime_internal'].value = n;
@@ -1414,7 +1384,7 @@ Album name auto-clean shouldn't be needed if album version info is in its own ta
 				}
 
 				function setDropShadowLevel(n) {
-					window.shadowFontStyle_dropdown.innerHTML = 'Lyrics & nowplaying drop shadow level: ' + dropShadowLevelLabels[n];
+					window.shadowFontStyle_dropdown.innerHTML = '歌词和当前播放的阴影级别：' + dropShadowLevelLabels[n];
 					ppt['dropShadowLevel_internal'].value = n;
 					window.shadowLevel.style.display = 'none';
 				}
@@ -1427,7 +1397,7 @@ Album name auto-clean shouldn't be needed if album version info is in its own ta
 
 				function setHeadingShow(n, type) {
 					var prop = ['heading', 'trackHeading', 'sourceHeading'][type];
-					window[prop + '_dropdown'].innerHTML = '<b>' + ['Main', 'Track', 'Source'][type] + ': </b>' + (type == 0 ? headingLabels[n] : sbarShowLabels[n]);
+					window[prop + '_dropdown'].innerHTML = '<b>' + ['主要', '音轨', '来源'][type] + ': </b>' + (type == 0 ? headingLabels[n] : sbarShowLabels[n]);
 					ppt[prop + '_internal'].value = n;
 					switch (type) {
 						case 0: window.mainShow.style.display = 'none'; break;
@@ -1438,7 +1408,7 @@ Album name auto-clean shouldn't be needed if album version info is in its own ta
 				
 				function setHeadingFont(n, type) {
 					var prop = ['headFontStyle', 'trackStyle', 'sourceStyle', 'wikiStyle', 'lyricsFontStyle', 'summaryStyle'][type];
-					window[prop + '_dropdown'].innerHTML = (type == 3 ? 'Wikipedia section heading: ' : type == 4 ? 'Lyrics & nowplaying: font style: ' : type == 5 ? 'Summary font style: ' : '') + headingFontLabels[n];
+					window[prop + '_dropdown'].innerHTML = (type == 3 ? '维基百科章节标题：' : type == 4 ? '歌词和当前播放字体样式：' : type == 5 ? '摘要字体样式：' : '') + headingFontLabels[n];
 					ppt[prop + '_internal'].value = n;
 					setHeadingFontStyle(n, type);
 					switch (type) {
@@ -1471,7 +1441,7 @@ Album name auto-clean shouldn't be needed if album version info is in its own ta
 				}
 
 				function ratingTextPosn(n) {
-					window.rating_dropdown.innerHTML = 'Text position: ' + ratingTextPosLabels[n];
+					window.rating_dropdown.innerHTML = '文本位置：' + ratingTextPosLabels[n];
 					ppt['ratingTextPos_internal'].value = n;
 					window.ratingTextPos.style.display = 'none';
 				}
@@ -1554,16 +1524,16 @@ Album name auto-clean shouldn't be needed if album version info is in its own ta
 					for (i = 0; i < 5; i++) {window.themeBg.insertAdjacentHTML('beforeend', '<a onclick="setTheme(' + i + ');">'+themeLabels[i]+'</a>');}
 					for (i = 5; i < 7; i++) {window.themeStyle.insertAdjacentHTML('beforeend', '<div class="input_cnt2"><input id="theme_checkbox'+i+'" name="display_checkbox" style="'+cbox+'" type="checkbox" /><label for="theme_checkbox'+i+'" class="checkbox_label">'+themeLabels[i]+'</label></div>');}
 					for (i = 0; i < 9; i++) {window.highlight.insertAdjacentHTML('beforeend', '<div class="input_cnt2"><input id="highlight_checkbox'+i+'" name="display_checkbox" style="'+cbox+'" type="checkbox" /><label for="highlight_checkbox'+i+'" class="checkbox_label">'+highlightLabels[i]+'</label></div>');}
-					window.lines.insertAdjacentHTML('beforeend', '<div class="input_cnt2"><input id="lines_checkbox" name="display_checkbox" style="'+cbox+'" type="checkbox" /><label for="lines_checkbox" class="checkbox_label">Dark</label></div>');
+					window.lines.insertAdjacentHTML('beforeend', '<div class="input_cnt2"><input id="lines_checkbox" name="display_checkbox" style="'+cbox+'" type="checkbox" /><label for="lines_checkbox" class="checkbox_label">深色</label></div>');
 					for (i = 0; i < 2; i++) {window.rating1.insertAdjacentHTML('beforeend', '<div class="input_cnt2"><input id="rating_checkbox'+i+'" name="display_checkbox" style="'+cbox+'" type="checkbox" /><label for="rating_checkbox'+i+'" class="checkbox_label">'+ratingLabels[i]+'</label></div>');}
 					for (i = 2; i < 4; i++) {window.rating2.insertAdjacentHTML('beforeend', '<div class="input_cnt2"><input id="star'+i+'" name="star" style="'+cbox+'" type="radio" /><label for="star'+i+'" class="checkbox_label">'+ratingLabels[i]+'</label></div>');}
 
-					window.rating_dropdown.innerHTML = 'Text position: ' + ratingTextPosLabels[ppt['ratingTextPos_internal'].value];
+					window.rating_dropdown.innerHTML = '文本位置：' + ratingTextPosLabels[ppt['ratingTextPos_internal'].value];
 					for (i = 0; i < 3; i++) {window.ratingTextPos.insertAdjacentHTML('beforeend', '<a onclick="ratingTextPosn(' + i + ');">'+ratingTextPosLabels[i]+'</a>');}
 					for (i = 4; i < 6; i++) {window.rating3.insertAdjacentHTML('beforeend', '<div class="input_cnt3"><input id="ratingName_container'+i+'" name="display_input" style="padding:0; margin:0;" class="input70" /><label for="ratingName_container'+i+'" class="inp_label2">'+ratingLabels[i]+'</label></div>');}
 
 					for (i = 0; i < 6; i++) {window.summary.insertAdjacentHTML('beforeend', '<div class="input_cnt2"><input id="summary_checkbox'+i+'" name="display_checkbox" style="'+cbox+'" type="checkbox" /><label for="summary_checkbox'+i+'" class="checkbox_label">'+summaryLabels[i]+'</label></div>');}
-					window.summaryStyle_dropdown.innerHTML = 'Summary font style: ' + headingFontLabels[ppt['summaryStyle_internal'].value];
+					window.summaryStyle_dropdown.innerHTML = '摘要字体样式：' + headingFontLabels[ppt['summaryStyle_internal'].value];
 					setHeadingFontStyle(ppt['summaryStyle_internal'].value, 5);			
 					for (i = 0; i < 6; i++) {window.summaryFont.insertAdjacentHTML('beforeend', '<a onclick="setHeadingFont(' + i + ',' + 5 + ');">'+headingFontLabels[i]+'</a>');}
 				}
@@ -1571,7 +1541,7 @@ Album name auto-clean shouldn't be needed if album version info is in its own ta
 				function setHeading() {
 					for (i = 0; i < 4; i++) {window.heading_title_format.insertAdjacentHTML('beforeend', '<div class="input_cnt3"><label for="tf_heading_container'+i+'" class="inp_label4">'+tfLabels[i]+'</label><input id="tf_heading_container'+i+'" name="headings_input" class="input73" /></div>');}
 					i = 4; window.sub_titleformat.insertAdjacentHTML('beforeend', '<div class="input_cnt3"><label for="tf_heading_container'+i+'" class="inp_label4">'+tfLabels[i]+'</label><input id="tf_heading_container'+i+'" name="headings_input" class="input73" /></div>');
-					i = 5; window.title_formatPreview.insertAdjacentHTML('beforeend', '<div class="input_cnt3" id="tf_heading_container'+i+'""><label for="tf_heading_preview" class="inp_label4">Preview</label><input id="tf_heading_preview" name="previewTf" class="input73" readonly/></div>')
+					i = 5; window.title_formatPreview.insertAdjacentHTML('beforeend', '<div class="input_cnt3" id="tf_heading_container'+i+'""><label for="tf_heading_preview" class="inp_label4">预览</label><input id="tf_heading_preview" name="previewTf" class="input73" readonly/></div>')
 
 					for (i = 0; i < 3; i++) {window.headingStyle.insertAdjacentHTML('beforeend', '<div class="input_cnt2"><input id="hdPos'+i+'" name="hdPos" style="'+cbox+'" type="radio" /><label for="hdPos'+i+'" class="checkbox_label">'+headingFormatlabels[i]+'</label></div>');}
 					for (i = 3; i < 6; i++) {window.headingStyle.insertAdjacentHTML('beforeend', '<div class="input_cnt2"><input id="headingFormat_checkbox'+i+'" name="headings_checkbox" style="'+cbox+'" type="checkbox" /><label for="headingFormat_checkbox'+i+'" class="checkbox_label">'+headingFormatlabels[i]+'</label></div>');}
@@ -1581,11 +1551,11 @@ Album name auto-clean shouldn't be needed if album version info is in its own ta
 					for (i = 0; i < 2; i++) {window.flag.insertAdjacentHTML('beforeend', '<div class="input_cnt2"><input id="flag_checkbox'+i+'" name="headings_checkbox" style="'+cbox+'" type="checkbox" /><label for="flag_checkbox'+i+'" class="checkbox_label">'+flaglabels[i]+'</label></div>');}
 					for (i = 0; i < 3; i++) {window.headingPadding.insertAdjacentHTML('beforeend', '<div class="input_cnt3"><input id="headingPadding_container'+i+'" name="headings_input" style="padding:0; margin:0;" class="input15" /><label for="headingPadding_container'+i+'" class="inp_label2">'+headingPaddingLabels[i]+'</label></div>');}			
 
-					window.heading_dropdown.innerHTML = '<b>Main: </b>' + headingLabels[ppt['heading_internal'].value];
+					window.heading_dropdown.innerHTML = '<b>主要：</b>' + headingLabels[ppt['heading_internal'].value];
 					for (i = 0; i < 2; i++) {window.mainShow.insertAdjacentHTML('beforeend', '<a onclick="setHeadingShow(' + i + ',' + 0 + ');">'+headingLabels[i]+'</a>');}
-					window.trackHeading_dropdown.innerHTML = '<b>Track: </b>' + sbarShowLabels[ppt['trackHeading_internal'].value];
+					window.trackHeading_dropdown.innerHTML = '<b>音轨：</b>' + sbarShowLabels[ppt['trackHeading_internal'].value];
 					for (i = 0; i < 3; i++) {window.trackShow.insertAdjacentHTML('beforeend', '<a onclick="setHeadingShow(' + i + ',' + 1 + ');">'+sbarShowLabels[i]+'</a>');}
-					window.sourceHeading_dropdown.innerHTML = '<b>Source: </b>' + sbarShowLabels[ppt['sourceHeading_internal'].value];
+					window.sourceHeading_dropdown.innerHTML = '<b>来源：</b>' + sbarShowLabels[ppt['sourceHeading_internal'].value];
 					for (i = 0; i < 3; i++) {window.sourceShow.insertAdjacentHTML('beforeend', '<a onclick="setHeadingShow(' + i + ',' + 2 + ');">'+sbarShowLabels[i]+'</a>');}
 
 					window.headFontStyle_dropdown.innerHTML = headingFontLabels[ppt['headFontStyle_internal'].value];
@@ -1597,7 +1567,7 @@ Album name auto-clean shouldn't be needed if album version info is in its own ta
 					window.sourceStyle_dropdown.innerHTML = headingFontLabels[ppt['sourceStyle_internal'].value];
 					setHeadingFontStyle(ppt['sourceStyle_internal'].value, 2);			
 					for (i = 0; i < 6; i++) {window.sourceFont.insertAdjacentHTML('beforeend', '<a onclick="setHeadingFont(' + i + ',' + 2 + ');">'+headingFontLabels[i]+'</a>');}
-					window.wikiStyle_dropdown.innerHTML = 'Wikipedia section heading: ' + headingFontLabels[ppt['wikiStyle_internal'].value];
+					window.wikiStyle_dropdown.innerHTML = '维基百科章节标题：' + headingFontLabels[ppt['wikiStyle_internal'].value];
 					setHeadingFontStyle(ppt['wikiStyle_internal'].value, 3);			
 					for (i = 0; i < 6; i++) {window.wikiFont.insertAdjacentHTML('beforeend', '<a onclick="setHeadingFont(' + i + ',' + 3 + ');">'+headingFontLabels[i]+'</a>');}
 				}
@@ -1615,7 +1585,7 @@ Album name auto-clean shouldn't be needed if album version info is in its own ta
 
 					for (i = 0; i < 2; i++) {window.seekerStyle.insertAdjacentHTML('beforeend', '<div class="input_cnt2"><input id="imgSeekerStyle'+i+'" name="image_checkbox" style="'+cbox+'" type="checkbox" /><label for="imgSeekerStyle'+i+'" class="checkbox_label">'+seekerLabels[i]+'</label></div>');}
 					for (i = 2; i < 4; i++) {window.seekerDots.insertAdjacentHTML('beforeend', '<div class="input_cnt2"><input id="imgSeekerDots'+i+'" name="imgSeekerDots" style="'+cbox+'" type="radio" /><label for="imgSeekerDots'+i+'" class="checkbox_label">'+seekerLabels[i]+'</label></div>');}
-					i = 0; window.filmStripShow.insertAdjacentHTML('beforeend', '<div class="input_cnt2"><input id="filmStrip_checkbox'+i+'" name="image_checkbox" style="'+cbox+'" type="checkbox" /><label for="filmStrip_checkbox'+i+'" class="checkbox_label">Only show if > 1 thumbnail</label></div>');
+					i = 0; window.filmStripShow.insertAdjacentHTML('beforeend', '<div class="input_cnt2"><input id="filmStrip_checkbox'+i+'" name="image_checkbox" style="'+cbox+'" type="checkbox" /><label for="filmStrip_checkbox'+i+'" class="checkbox_label">仅当 > 1 个缩略图时显示</label></div>');
 					
 					window.film_dropdown.innerHTML = filmStripLabels[ppt['filmStripMargin_internal'].value];
 					if (!ppt['filmStripOverlay_internal'].value || ppt['text_only_internal'].value) for (i = 0; i < 5; i++) {window.filmStripAlign.insertAdjacentHTML('beforeend', '<a onclick="setFilmAlignment(' + i + ');">'+filmStripLabels[i]+'</a>');}
@@ -1623,9 +1593,9 @@ Album name auto-clean shouldn't be needed if album version info is in its own ta
 						window.film_dropdown.style.background = '#EBEBE4';
 						window.film_dropdown.style.color = '#C6C6C6';
 					}
-					i = 0; window.gap.insertAdjacentHTML('beforeend', '<div class="input_cnt5"><input id="gap_container'+i+'" name="image_input" class="input2" /><label for="gap_container'+i+'" class="inp_label2">Thumbnail gap</label></div>');
+					i = 0; window.gap.insertAdjacentHTML('beforeend', '<div class="input_cnt5"><input id="gap_container'+i+'" name="image_input" class="input2" /><label for="gap_container'+i+'" class="inp_label2">缩略图间距</label></div>');
 					var cboxMargin = "width:" + cbox_w + "px; height:" + cbox_h + "px; margin-right:5px;"
-					window.input_cntf1.insertAdjacentHTML('beforeend', '<div class="input_cnt2"><input id="f_checkbox1" style="'+cboxMargin+'" name="image_checkbox" type="checkbox" /><label for="f_checkbox1" class="checkbox_label">Last.fm photos only</label></div>');
+					window.input_cntf1.insertAdjacentHTML('beforeend', '<div class="input_cnt2"><input id="f_checkbox1" style="'+cboxMargin+'" name="image_checkbox" type="checkbox" /><label for="f_checkbox1" class="checkbox_label">仅 Last.fm 照片</label></div>');
 					for (i = 0; i < 3; i++) {window.input_cntf2.insertAdjacentHTML('beforeend', '<div class="input_cnt4"><input id="filterCheckbox'+i+'" style="'+cboxMargin+'" name="image_checkbox" type="checkbox" /><input id="filter_container'+i+'" class="input50" name="image_input"></input><label for="filter_container'+i+'" class="inp_label5">'+filterLabels[i]+'</label></div>');}
 					i = 3; window.input_cntf2.insertAdjacentHTML('beforeend', '<div class="input_cnt4"><input id="filterCheckbox'+i+'" style="'+cboxMargin+'; visibility:hidden;" name="image_checkbox_hidden" type="checkbox" /><input id="filter_container'+i+'" class="input50" name="image_input"></input><label for="filter_container'+i+'" class="inp_label5">'+filterLabels[i]+'</label></div>');
 					generateTable('imageFormat');
@@ -1649,31 +1619,31 @@ Album name auto-clean shouldn't be needed if album version info is in its own ta
 				}
 				
 				function setTextreader() {
-					i = 0; window.cusText1.insertAdjacentHTML('beforeend', '<span class="input_cnt2"><input id="cusTxt_checkbox'+i+'" name="textreader_checkbox" style="'+cbox+'" type="checkbox" /><label for="cusTxt_checkbox'+i+'" class="checkbox_enable">Enable</label></span>');
+					i = 0; window.cusText1.insertAdjacentHTML('beforeend', '<span class="input_cnt2"><input id="cusTxt_checkbox'+i+'" name="textreader_checkbox" style="'+cbox+'" type="checkbox" /><label for="cusTxt_checkbox'+i+'" class="checkbox_enable">启用</label></span>');
 					var cboxMargin = "width:" + cbox_w + "px; height:" + cbox_h + "px; margin-left:5em;"
 					for (i = 0; i < 4; i++) {window.cusText2.insertAdjacentHTML('beforeend', '<div class="input_cnt1" ><input name="textreader_checkbox" style="'+cbox+'" type="checkbox" /><input name="textreader_input" class="input18" /><input id="tf_cusText_container'+i+'" name="textreader_input" class="input65" /><input id="cusTxt_checkbox'+i+'" name="textreader_checkbox" style="'+cboxMargin+'" type="checkbox" /></div>')}
 					for (i = 4; i < 8; i++) {window.cusText3.insertAdjacentHTML('beforeend', '<div class="input_cnt1" ><input name="textreader_checkbox" style="'+cbox+'" type="checkbox" /><input name="textreader_input" class="input18" /><input id="tf_cusText_container'+i+'" name="textreader_input" class="input65" /><input id="cusTxt_checkbox'+i+'" name="textreader_checkbox" style="'+cboxMargin+'" type="checkbox" /></div>')}
 
-					window.lyricsFontStyle_dropdown.innerHTML = 'Lyrics & nowplaying: font style: ' + headingFontLabels[ppt['lyricsFontStyle_internal'].value];
-					window.shadowFontStyle_dropdown.innerHTML = 'Lyrics & nowplaying drop shadow level: ' + dropShadowLevelLabels[ppt['dropShadowLevel_internal'].value];
+					window.lyricsFontStyle_dropdown.innerHTML = '歌词和当前播放字体样式：' + headingFontLabels[ppt['lyricsFontStyle_internal'].value];
+					window.shadowFontStyle_dropdown.innerHTML = '歌词和当前播放的阴影级别：' + dropShadowLevelLabels[ppt['dropShadowLevel_internal'].value];
 					setHeadingFontStyle(ppt['lyricsFontStyle_internal'].value, 4);			
 					for (i = 0; i < 6; i++) {window.lyricsFont.insertAdjacentHTML('beforeend', '<a onclick="setHeadingFont(' + i + ',' + 4 + ');">'+headingFontLabels[i]+'</a>');}
 					for (i = 0; i < 11; i++) {window.shadowLevel.insertAdjacentHTML('beforeend', '<a onclick="setDropShadowLevel(' + i + ');">'+dropShadowLevelLabels[i]+'</a>');}
-					i = 0; window.largerHighlighted.insertAdjacentHTML('beforeend', '<div class="input_cnt2"><input id="larger_checkbox'+i+'" name="textreader_checkbox" style="'+cbox+'" type="checkbox" /><label for="larger_checkbox'+i+'" class="checkbox_label">Larger sync lyric line</label></div>');
+					i = 0; window.largerHighlighted.insertAdjacentHTML('beforeend', '<div class="input_cnt2"><input id="larger_checkbox'+i+'" name="textreader_checkbox" style="'+cbox+'" type="checkbox" /><label for="larger_checkbox'+i+'" class="checkbox_label">更大的同步歌词行</label></div>');
 					i = 1; window.cusTextPreview.insertAdjacentHTML('beforeend', '<div class="input_cnt3" id="input_cnt2"><label for="cusText_Preview" class="inp_label6"></label><input id="cusText_Preview" name="previewTf" class="input98" readonly/></div>');
 					i = 2; window.downloadLyrics.insertAdjacentHTML('beforeend', '<div class="input_cnt2"><input id="cusTxt_checkbox'+i+'" name="textreader_checkbox" style="'+cbox+'" type="checkbox" /><label for="cusTxt_checkbox'+i+'" class="checkbox_label">'+cusTextLabels[i]+'</label></div>');
 					i = 3; window.syncedScroll.insertAdjacentHTML('beforeend', '<div class="input_cnt2"><input id="cusTxt_checkbox'+i+'" name="textreader_checkbox" style="'+cbox+'" type="checkbox" /><label for="cusTxt_checkbox'+i+'" class="checkbox_label">'+cusTextLabels[i]+'</label></div>');
 					i = 4; window.unsyncedScroll.insertAdjacentHTML('beforeend', '<div class="input_cnt2"><input id="cusTxt_checkbox'+i+'" name="textreader_checkbox" style="'+cbox+'" type="checkbox" /><label for="cusTxt_checkbox'+i+'" class="checkbox_label">'+cusTextLabels[i]+'</label></div>');
-					i = 5; window.lyricsFadeHeight.insertAdjacentHTML('beforeend', '<div class="input_cnt2"><input id="lyricsFadeHeight_container'+i+'" name="textreader_input" class="input2" /><label for="lyricsFadeHeight_container'+i+'" class="inp_label2">Fade height (0 = auto)</label></div>');
+					i = 5; window.lyricsFadeHeight.insertAdjacentHTML('beforeend', '<div class="input_cnt2"><input id="lyricsFadeHeight_container'+i+'" name="textreader_input" class="input2" /><label for="lyricsFadeHeight_container'+i+'" class="inp_label2">淡入淡出高度（0=自动）</label></div>');
 					i = 6; window.lyricsScrollTimeAvg.insertAdjacentHTML('beforeend', '<div class="input_cnt2"><input id="lyricsScrollTimeAvg_container'+i+'" name="textreader_input" class="input98" /></div>');
 					i = 7; window.lyricsScrollTimeMax.insertAdjacentHTML('beforeend', '<div class="input_cnt2"><input id="lyricsScrollTimeMax_container'+i+'" name="textreader_input" class="input98" /></div>');
 					window.lyricsScrollMethod_dropdown.innerHTML = lyricsScrollMethodLabels[ppt['lyricsScrollMaxMethod_internal'].value];
 					for (i = 0; i < 2; i++) {window.lyricsScrollMethod.insertAdjacentHTML('beforeend', '<a onclick="setLyricsScrollMethod(' + i + ',' + 0 + ');">'+lyricsScrollMethodLabels[i]+'</a>');}
-					i = 8; window.rowStripes.insertAdjacentHTML('beforeend', '<div class="input_cnt2"><input id="cusTxt_checkbox'+i+'" name="textreader_checkbox" style="'+cbox+'" type="checkbox" /><label for="cusTxt_checkbox'+i+'" class="checkbox_label">Row stripes</label></div>');
-					i = 9; window.lineDividers.insertAdjacentHTML('beforeend', '<div class="input_cnt2"><input id="cusTxt_checkbox'+i+'" name="textreader_checkbox" style="'+cbox+'" type="checkbox" /><label for="cusTxt_checkbox'+i+'" class="checkbox_label">Lines</label></div>');
-					i = 10; window.fieldWidth.insertAdjacentHTML('beforeend', '<div class="input_cnt2"><input id="nameWidth_container'+i+'" name="textreader_input" class="input2" /><label for="nameWidth_container'+i+'" class="inp_label2">Name column: width % (0 = auto)</label></div>');
-					i = 11; window.npVCenter.insertAdjacentHTML('beforeend', '<div class="input_cnt2"><input id="cusTxt_checkbox'+i+'" name="textreader_checkbox" style="'+cbox+'" type="checkbox" /><label for="cusTxt_checkbox'+i+'" class="checkbox_label">Vertical center</label></div>');
-					i = 12; window.npHCenter.insertAdjacentHTML('beforeend', '<div class="input_cnt2"><input id="cusTxt_checkbox'+i+'" name="textreader_checkbox" style="'+cbox+'" type="checkbox" /><label for="cusTxt_checkbox'+i+'" class="checkbox_label">Horizontal center</label></div>');
+					i = 8; window.rowStripes.insertAdjacentHTML('beforeend', '<div class="input_cnt2"><input id="cusTxt_checkbox'+i+'" name="textreader_checkbox" style="'+cbox+'" type="checkbox" /><label for="cusTxt_checkbox'+i+'" class="checkbox_label">条纹背景</label></div>');
+					i = 9; window.lineDividers.insertAdjacentHTML('beforeend', '<div class="input_cnt2"><input id="cusTxt_checkbox'+i+'" name="textreader_checkbox" style="'+cbox+'" type="checkbox" /><label for="cusTxt_checkbox'+i+'" class="checkbox_label">线条</label></div>');
+					i = 10; window.fieldWidth.insertAdjacentHTML('beforeend', '<div class="input_cnt2"><input id="nameWidth_container'+i+'" name="textreader_input" class="input2" /><label for="nameWidth_container'+i+'" class="inp_label2">名称列：宽度 % （0=自动）</label></div>');
+					i = 11; window.npVCenter.insertAdjacentHTML('beforeend', '<div class="input_cnt2"><input id="cusTxt_checkbox'+i+'" name="textreader_checkbox" style="'+cbox+'" type="checkbox" /><label for="cusTxt_checkbox'+i+'" class="checkbox_label">垂直居中</label></div>');
+					i = 12; window.npHCenter.insertAdjacentHTML('beforeend', '<div class="input_cnt2"><input id="cusTxt_checkbox'+i+'" name="textreader_checkbox" style="'+cbox+'" type="checkbox" /><label for="cusTxt_checkbox'+i+'" class="checkbox_label">水平居中</label></div>');
 				}
 
 				function setCustom() {
@@ -1699,11 +1669,11 @@ Album name auto-clean shouldn't be needed if album version info is in its own ta
 
 				function setServer() {
 					var labelInnerHtml = window.btn_dropdown.innerHTML;
-					window.btn_dropdown.innerHTML = labelInnerHtml.replace(/Last\.fm \+ wikipedia language: English/g, 'Last.fm & wikipedia language: ' + langLabels[lang_ix]);
+					window.btn_dropdown.innerHTML = labelInnerHtml.replace(/Last\.fm 和维基百科语言：英语/g, 'Last.fm 和维基百科语言：' + langLabels[lang_ix]);
 					for (i = 0; i < 4; i++) {
 						window.titleformat.insertAdjacentHTML('beforeend', '<div class="input_cnt3"><label for="tf_container'+i+'" class="inp_label1">'+tfServLabels[i]+'</label><input id="tf_container'+i+'" name="title_format_input" class="input98" /></div>');
 					}
-					i = 0; window.classicalMode.insertAdjacentHTML('beforeend', '<div class="input_cnt3"><input id="t_checkbox'+i+'" name="tf_checkbox" type="checkbox" /><label for="t_checkbox'+i+'" class="checkbox_label">Enable</label></div>');
+					i = 0; window.classicalMode.insertAdjacentHTML('beforeend', '<div class="input_cnt3"><input id="t_checkbox'+i+'" name="tf_checkbox" type="checkbox" /><label for="t_checkbox'+i+'" class="checkbox_label">启用</label></div>');
 					i = 4; window.classicalModeTitleformat.insertAdjacentHTML('beforeend', '<div class="input_cnt6"><label for="tf_container'+i+'" class="inp_label1">'+tfServLabels[i]+'</label><input id="tf_container'+i+'" name="title_format_input" class="input98" /></div>');
 
 					i = 0; window.cache0.insertAdjacentHTML('beforeend', '<div class="input_cnt2"><input id="autoCache'+i+'" name="autoCache" style="'+cbox+'" type="radio" /><label for="autoCache'+i+'" class="checkbox_label">'+dlLabels[i]+'</label></div>');
@@ -1712,7 +1682,7 @@ Album name auto-clean shouldn't be needed if album version info is in its own ta
 
 					for (i = 0; i < 6; i++) {window.cacheTime.insertAdjacentHTML('beforeend', '<a id="cacheProp'+i+'" onclick="setCacheTime(' + i + ');">'+cacheLabels[i]+'</a>');}
 					window.cacheProp5.style.borderTop = "1px solid Gainsboro";
-					window.fallback.insertAdjacentHTML('beforeend', '<div class="input_cnt3" style="padding:0;"><input id="lang_checkbox0" name="download_checkbox" style="'+cbox+'" type="checkbox" /><label for="lang_checkbox0" style="padding-right:0.75em;" class="checkbox_label">Fallback to English server&nbsp</label><input id="lang_checkbox1" name="download_checkbox" style="'+cbox+'" type="checkbox" /><label for="lang_checkbox1" class="checkbox_label">Wikipedia genres: English</label></div>');
+					window.fallback.insertAdjacentHTML('beforeend', '<div class="input_cnt3" style="padding:0;"><input id="lang_checkbox0" name="download_checkbox" style="'+cbox+'" type="checkbox" /><label for="lang_checkbox0" style="padding-right:0.75em;" class="checkbox_label">回退到英语服务器&nbsp</label><input id="lang_checkbox1" name="download_checkbox" style="'+cbox+'" type="checkbox" /><label for="lang_checkbox1" class="checkbox_label">维基百科流派：英语</label></div>');
 					for (i = 2; i < 4; i++) {
 						window.allmusic.insertAdjacentHTML('beforeend', '<div class="input_cnt3"><input id="dnld_checkbox'+i+'" name="download_checkbox" type="checkbox" /><label for="dnld_checkbox'+i+'" class="checkbox_label">'+dlLabels[i]+'</label><input id="dld_container'+i+'" name="download_input" class="input82" /></div>');
 					}
@@ -1724,7 +1694,7 @@ Album name auto-clean shouldn't be needed if album version info is in its own ta
 						window.wikipedia.insertAdjacentHTML('beforeend', '<div class="input_cnt3"><input id="dnld_checkbox'+i+'" name="download_checkbox" type="checkbox" /><label for="dnld_checkbox'+i+'" class="checkbox_label">'+dlLabels[i]+'</label><input id="dld_container'+i+'" name="download_input" class="input82" /></div>');
 					}
 
-					window.supplemental.insertAdjacentHTML('beforeend', '<div class="row"><div class="column19"><input id="dnld_checkbox11" name="download_checkbox" type="checkbox" /><label for="dnld_checkbox11" class="checkbox_label">'+dlLabels[i]+'</label></div><div class="column40"><label for="dld_container11" class="inp_label3">Find what:</label><input id="dld_container11" name="download_input" class="input76" /></div><div class="column40"><label for="dld_container12" class="inp_label3">Replace with:</label><input id="dld_container12" name="download_input" class="input76" /></div></div>');
+					window.supplemental.insertAdjacentHTML('beforeend', '<div class="row"><div class="column19"><input id="dnld_checkbox11" name="download_checkbox" type="checkbox" /><label for="dnld_checkbox11" class="checkbox_label">'+dlLabels[i]+'</label></div><div class="column40"><label for="dld_container11" class="inp_label3">查找内容：</label><input id="dld_container11" name="download_input" class="input76" /></div><div class="column40"><label for="dld_container12" class="inp_label3">替换为：</label><input id="dld_container12" name="download_input" class="input76" /></div></div>');
 
 					window.photo_num.insertAdjacentHTML('beforeend', '<div class="input_cnt3"><input id="photo_container0" name="photo_input" class="input98" /></div>');
 					window.photo_limit.insertAdjacentHTML('beforeend', '<div class="input_cnt3"><input id="photo_container1" name="photo_input" class="input98" /></div>');
@@ -1746,12 +1716,12 @@ Album name auto-clean shouldn't be needed if album version info is in its own ta
 					for (i = 11; i < 13; i++) {
 						window.tagWikipedia.insertAdjacentHTML('beforeend', '<div class="input_cnt3""><input id="tag_checkbox'+i+'" name="tagger_checkbox" type="checkbox" /><label for="tag_checkbox'+i+'" class="checkbox_label">'+tagLabel[i]+'</label><input id="tag_container'+i+'" name="tagger_input" class="input60" /></div>');
 					}
-					i = 13; window.similarArtists.insertAdjacentHTML('beforeend', '<div class="input_cnt3"><label for="tag_checkbox'+i+'" class="inp_label3">Number similar artists 1-6</label><input id="tag_container'+i+'" name="tagger_input" class="input60" /></div>');
+					i = 13; window.similarArtists.insertAdjacentHTML('beforeend', '<div class="input_cnt3"><label for="tag_checkbox'+i+'" class="inp_label3">相似艺术家数量 1-6</label><input id="tag_container'+i+'" name="tagger_input" class="input60" /></div>');
 					i = 14; window.notifyTags.insertAdjacentHTML('beforeend', '<div class="input_cnt3"><input id="tag_checkbox'+i+'" name="tagger_checkbox" type="checkbox" /><label for="tag_checkbox'+i+'" class="checkbox_label">'+tagLabel[i]+'</label></div>');
 					i = 15; window.taggerConfirm.insertAdjacentHTML('beforeend', '<div class="input_cnt3"><input id="tag_checkbox'+i+'" name="tagger_checkbox" type="checkbox" /></div>');
 					for (i = 0; i < 2; i++) {window.whitelist.insertAdjacentHTML('beforeend', '<div class="input_cnt2"><input id="useWhitelist'+i+'" name="useWhitelist" style="'+cbox+'" type="radio" /><label for="useWhitelist'+i+'" class="checkbox_label">'+whitelistLabels[i]+'</label></div>');}
 					i = 0; window.lfmGenreTag.insertAdjacentHTML('beforeend', '<div class="input_cnt1"><input id="lfmGenreTag_container'+i+'" name="tagger_input" class="input96" /></div>');
-					i = 1; window.lfmGenreTag.insertAdjacentHTML('beforeend', '<div class="input_cnt1"><label for="lfmGenreTag_container'+i+'" class="inp_label1">Translate:</label><input id="lfmGenreTag_container'+i+'" name="tagger_input" class="input96" /></div>');
+					i = 1; window.lfmGenreTag.insertAdjacentHTML('beforeend', '<div class="input_cnt1"><label for="lfmGenreTag_container'+i+'" class="inp_label1">转化：</label><input id="lfmGenreTag_container'+i+'" name="tagger_input" class="input96" /></div>');
 					for (i = 0; i < 3; i++) {	
 						window.siteNames.insertAdjacentHTML('beforeend', '<div class="input_cnt5"><input id="siteNames_container'+i+'" name="misc_input" style="padding:0;" class="input21" /><label for="siteNames_container'+i+'" class="inp_label2">'+siteNameLabels[i]+'</label></div>');
 					}
@@ -1764,13 +1734,13 @@ Album name auto-clean shouldn't be needed if album version info is in its own ta
 					for (i = 0; i < 3; i++) {	
 						window.fuzzyLevel.insertAdjacentHTML('beforeend', '<div class="input_cnt5"><input id="fuzzyLevel_container'+i+'" name="misc_input" style="padding:0; margin-left:5%;" class="input3" /><label for="fuzzyLevel_container'+i+'" class="inp_label2">'+fuzzyLabels[i]+'</label></div>');
 					}
-					window.titleformatPreview.insertAdjacentHTML('beforeend', '<div class="input_cnt3" id="input_cnt3"><label for="tf_preview" class="inp_label1">Preview</label><input id="tf_preview" name="previewTf" class="input98" readonly/></div>');
+					window.titleformatPreview.insertAdjacentHTML('beforeend', '<div class="input_cnt3" id="input_cnt3"><label for="tf_preview" class="inp_label1">预览</label><input id="tf_preview" name="previewTf" class="input98" readonly/></div>');
 					for (i = 0; i < 12; i++) {
 						window.language.insertAdjacentHTML('beforeend', '<a onclick="setLanguage(' + i + ')" >'+langLabels[i]+'</a>');
 					}		
 					window.lang_checkbox0.parentNode.disabled = !lang_ix ? true : false;
-					window.prev.insertAdjacentHTML('beforeend', '<div class="input_cnt3" id="preview_cnt"><input id="dld_preview" name="preview" readonly class="input82"/><label for="dld_container1000" class="inp_label3">Current Item:</label></div>');
-					window.covPreview.insertAdjacentHTML('beforeend', '<div class="input_cnt3" id="custom3"><input id="cov_preview" name="preview" class="input82" readonly/><label for="preview_container" class="inp_label3">Current Item:</label></div>');
+					window.prev.insertAdjacentHTML('beforeend', '<div class="input_cnt3" id="preview_cnt"><input id="dld_preview" name="preview" readonly class="input82"/><label for="dld_container1000" class="inp_label3">当前项目：</label></div>');
+					window.covPreview.insertAdjacentHTML('beforeend', '<div class="input_cnt3" id="custom3"><input id="cov_preview" name="preview" class="input82" readonly/><label for="preview_container" class="inp_label3">当前项目：</label></div>');
 				}
 
 				document.getElementById("btn_empty").disabled = !parsed_args[7];
@@ -1813,7 +1783,7 @@ Album name auto-clean shouldn't be needed if album version info is in its own ta
 				window.headFontStyle_dropdown.style.display = window.font_checkbox1.checked && window.font_container1.value.length ? "none" : "inline-block";
 				window.flag_checkbox0.parentNode.disabled = ppt['hdPos_internal'].value != 0;
 				window.flag_checkbox1.parentNode.disabled = ppt['hdPos_internal'].value != 0;
-				window.flagInfo.innerHTML = ppt['hdPos_internal'].value == 0 ? "Country codes are saved during wikipedia bio download" : "Flag display requires heading format set to left";
+				window.flagInfo.innerHTML = ppt['hdPos_internal'].value == 0 ? "国家或地区代码在维基百科简介下载期间保存" : "标志显示需要将标题版式设置为居左";
 				window.highlight_checkbox0.parentNode.disabled = window.colour_checkbox2.checked;
 				window.highlight_checkbox1.parentNode.disabled = window.colour_checkbox3.checked;
 				window.highlight_checkbox2.parentNode.disabled = window.colour_checkbox9.checked || window.lines_checkbox.checked;
@@ -1827,7 +1797,7 @@ Album name auto-clean shouldn't be needed if album version info is in its own ta
 				window.imgSeekerStyle1.parentNode.disabled = disabled1;
 				window.imgSeekerDots2.parentNode.disabled = disabled2;
 				window.imgSeekerDots3.parentNode.disabled = disabled2;
-				window.seekerNA.innerHTML = ppt['imgSeekerDisabled_internal'].value ? (ppt['filmStripOverlay_internal'].value ? "<i>Grayed items items N/A with filmstrip overlay of image area</i>" : "<i>Seeker & counter N/A with current overlay metrics</i>") : "";
+				window.seekerNA.innerHTML = ppt['imgSeekerDisabled_internal'].value ? (ppt['filmStripOverlay_internal'].value ? "灰色项目不可用，图像区域有胶片条叠加" : "在当前叠加参数下，导航和计数不可用") : "";
 				window.scroll_checkbox1.parentNode.disabled = ppt['sbarType_internal'].value == 2;
 				window.lyricsScrollTimeMax.style.display = ppt['lyricsScrollMaxMethod_internal'].value == 0 ? "none" : "block";
 				window.lyricsScrollTimeAvg.style.display = ppt['lyricsScrollMaxMethod_internal'].value == 1 ? "none" : "block";
@@ -1865,7 +1835,7 @@ Album name auto-clean shouldn't be needed if album version info is in its own ta
 			}
 
 			function setLanguage(n) {
-				window.btn_dropdown.innerHTML = 'Last.fm + wikipedia language: ' + langLabels[n];
+				window.btn_dropdown.innerHTML = 'Last.fm 和维基百科语言：' + langLabels[n];
 				cfg['language_internal'].value = ['EN', 'DE', 'ES', 'FR', 'IT', 'JA', 'PL', 'PT', 'RU', 'SV', 'TR', 'ZH'][n];
 				window.lang_checkbox0.parentNode.disabled = !n ? true : false;
 			}
@@ -1985,7 +1955,7 @@ Album name auto-clean shouldn't be needed if album version info is in its own ta
 			}
 
 			window.btn_reset.onclick = function () {
-				var msg = cur.tab == 'PanelCfg' ? 'Reset panel settings to default\\nContinue?' : 'Reset server settings to default\\n\\nOriginal ('+  cfg.cfgBaseName +'.cfg ) will be backed up\\n\\nContinue?';
+				var msg = cur.tab == 'PanelCfg' ? '将面板设置重置为默认值\n继续？' : '将服务器设置重置为默认值\n\n原始（'+  cfg.cfgBaseName +'.cfg）将备份\n\n继续？';
 				var r = window.confirm(msg);
 				if (r == true) {
 					var new_cur = JSON.stringify(cur);

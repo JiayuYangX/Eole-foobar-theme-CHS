@@ -693,7 +693,7 @@ class MenuItems {
 		const n = b.toLowerCase();
 		this.types = !txt[n].reader ? $.source.amLfmWiki : $.source.amLfmWikiTxt;
 		this.sources = [lg['Allmusic'], lg['Last.fm'], lg['Wikipedia']];
-		this.sources = this.sources.map(v => v + (ppt.artistView ? ' biography' : ' review'));
+		this.sources = this.sources.map(v => v + lg[ppt.artistView ? ' biography' : ' review']);
 		if (txt[n].reader) this.sources.push(txt[n].subhead.txt[0] || '');
 		if (!panel.stndItem() && (txt.reader[n].lyrics || txt.reader[n].props)) this.sources[3] += ' // current track';
 	}

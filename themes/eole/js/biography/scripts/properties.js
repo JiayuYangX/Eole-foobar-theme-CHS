@@ -233,7 +233,7 @@ let properties = [
 	['Image Smooth Transition', false, 'imgSmoothTrans'],
 	['Image Smooth Transition Level (%)', 92, 'transLevel'],
 
-	['Language [Menu] EN-0 ZH-CN-1 ZH-TW-2', 0, 'menuLanguage'],
+	['Language [Menu] ZH-CN-0 EN-1 ZH-TW-2', 0, 'menuLanguage'],
 	['Layout', 0, 'style'],
 	['Layout Bio Mode', 0, 'bioMode'],
 	['Layout Bio', 0, 'bioStyle'],
