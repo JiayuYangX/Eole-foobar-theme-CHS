@@ -2749,14 +2749,9 @@ g_font.italicplus8 = gdi.Font(g_fname_italic, g_fsize+8, 0);
 	g_font.nowplaying_title = gdi.Font(g_fname_light_italic, g_fsize+14, 0);
 	g_font.nowplaying_subtitle = gdi.Font(g_fname_light_italic, g_fsize+14, 0);
 
-	if(properties.darklayout) {
-		g_font_light = gdi.Font(g_fname_light, g_fsize, g_fstyle_light);
-		g_font_lightmin1 = gdi.Font(g_fname_light, g_fsize-1, g_fstyle_light);
-	} else {
-		g_font_light = g_font.normal;
-		//g_font_lightmin1 = g_font.min1;
-		g_font_lightmin1 = gdi.Font(g_fname, g_fsize-1, g_fstyle_light);		
-    }
+	// CHS-style light italic face: keeps Latin italics while the regular style leaves CJK fallback upright.
+	g_font_light = gdi.Font(g_fname_light, g_fsize, g_fstyle_light);
+	g_font_lightmin1 = gdi.Font(g_fname_light_italic, g_fsize-1, g_fstyle_light);
 };
 
 // ========================================= IMAGES =========================================
