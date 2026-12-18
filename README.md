@@ -2,6 +2,10 @@
 
 Eole 是一款由社区维护的 [foobar2000](https://www.foobar2000.org) 主题，本仓库提供的是它的简体中文版本。主题需要 64 位 foobar2000 2.26 或更高版本。安装时请参照[下方说明](#安装)。
 
+## 汉化说明
+
+本汉化版基于 [Eole-foobar-theme](https://github.com/Ottodix/Eole-foobar-theme) 的最新上游源码修改而来，替换了主题本体和专辑面板（Biography）中的界面字符串，并随仓库附带了汉化版组件。
+
 ## 参与贡献
 
 如果你具备一定的 JavaScript 知识，欢迎提出代码性能改进建议、报告问题或提交修复。你可以提交 issue、分享相关代码，或者发起 pull request。
