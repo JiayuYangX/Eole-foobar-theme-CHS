@@ -2904,7 +2904,7 @@ oHeaderBar = function(name) {
 				this.mainTxt='播放列表：'+brw.playlistName;
 				this.itemsTxt='空播放列表';
 			}
-			if(brw.SourcePlaylistIdx==plman.PlayingPlaylist) this.mainTxt+= ' (正在播放)';
+			if(brw.SourcePlaylistIdx==plman.PlayingPlaylist) this.mainTxt+= '（播放中）';
 		} else {
 				this.mainTxt='加载中...';
 				this.itemsTxt='';
