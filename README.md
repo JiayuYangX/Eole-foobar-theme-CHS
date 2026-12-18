@@ -1,51 +1,49 @@
-# Eole Foobar theme - x64 HiDPI version
+# Eole Foobar 主题 — x64 HiDPI 简体中文版
 
-This is a community-maintained skin for the [foobar2000](https://www.foobar2000.org) audio player. 
-This theme requires Foobar2000 64-bit, version 2.26 or newer.
-Follow the [instructions below](https://github.com/Ottodix/Eole-foobar-theme#installation) to install it properly.
+Eole 是一款由社区维护的 [foobar2000](https://www.foobar2000.org) 主题，本仓库提供的是它的简体中文版本。主题需要 64 位 foobar2000 2.26 或更高版本。安装时请参照[下方说明](#安装)。
 
-## Contribute to the theme
+## 参与贡献
 
-If you've got some knowledge in Javascript, feel free to suggest code performance improvements, report bugs, or submit fixes.
-Just open an issue ticket, share the code, or create a pull request. 
+如果你具备一定的 JavaScript 知识，欢迎提出代码性能改进建议、报告问题或提交修复。你可以提交 issue、分享相关代码，或者发起 pull request。
 
-## Preview
+## 预览
 
-![alt text](https://raw.githubusercontent.com/Ottodix/Eole-foobar-theme/master/preview.png)
+![预览图](https://raw.githubusercontent.com/Ottodix/Eole-foobar-theme/master/preview.png)
 
-## Installation
+## 安装
 
-0. Close foobar.
+1. 请先关闭 foobar2000。
 
-1. Download this [github repository](https://github.com/Ottodix/Eole-foobar-theme/zipball/master/) and copy each folder into your foobar profile directory (`user-components-x64`, `themes`, and `milkdrop2`).
-   - STANDARD foobar2000 installation: your foobar profile directory is in here: `%AppData%\foobar2000` or `%AppData%\foobar2000-v2`
-   - PORTABLE foobar2000 installation: your foobar profile directory is in a folder named "`profile`" inside your installation directory.
+2. 下载[本仓库](https://github.com/JiayuYangX/Eole-foobar-theme-CHS)的压缩包，将其中的 `user-components-x64`、`themes` 和 `milkdrop2` 文件夹复制到 foobar2000 的配置目录。
+   - 标准安装的配置目录位于 `%AppData%\foobar2000` 或 `%AppData%\foobar2000-v2`。
+   - 便携版的配置目录为安装目录下的 `profile` 文件夹。
 
-2. Run foobar, choose `Columns UI` as user interface (from the prompt, or in `File` > `Preferences` > `Display`).
-   - If `Columns UI` is not present Download and install [Columns UI](https://www.foobar2000.org/components/view/foo_ui_columns) component, restart foobar. Select `Columns UI` from the user interface prompt.
+3. 启动 foobar2000。如果出现用户界面选择提示，请选择“分栏用户界面”（Columns UI）；也可以稍后前往 `文件 > 参数选项 > 显示` 进行切换。
+   - 如果界面列表中没有“分栏用户界面”，请下载并安装 [Columns UI](https://www.foobar2000.org/components/view/foo_ui_columns) 组件。安装完成后重启 foobar2000，再在启动提示中选择“分栏用户界面”。
 
-4. From the Columns UI settings in `File` > `Preferences` > `Display` > `Columns UI`, click on `Import`, and select the following file: `[FOOBAR_PROFILE_DIRECTORY]\themes\eole\columnsUI_eole.fcl`.
+4. 打开 `文件 > 参数选项 > 显示 > 分栏用户界面`，点击“导入”，然后选择文件 `[FOOBAR_PROFILE_DIRECTORY]\themes\eole\columnsUI_eole.fcl`。
 
-## Optional
-  
-If you want some extra polish you can change the systray icon: Click the `Foobar` button in the top left and navigate to `File` > `Preferences` > `Display` > `Columns UI`. Go to the `Notification area` tab and tick `Use custom icon`, then click `Select icon...` and select the file `[FOOBAR_PROFILE_DIRECTORY]\themes\eole\img\systray icons\white\uniEC4F.ico` (or any of the alternative icons in this folder).
+## 可选设置
 
-That's it! Enjoy your music!
+如果你希望进一步完善界面，可以更换系统托盘图标：点击左上角的 `Foobar` 按钮，进入 `文件 > 参数选项 > 显示 > 分栏用户界面`，打开“通知区域”选项卡，勾选“使用自定义图标”，再点击“选择图标...”，选择 `[FOOBAR_PROFILE_DIRECTORY]\themes\eole\img\systray icons\white\uniEC4F.ico`。也可以从该文件夹中另选其他图标。
 
-## Useful to know
+到这里就全部完成了，接下来尽情享受音乐吧。
 
-- Eole uses a cover cache. The cover cache is built little by little: when a cover is displayed, if it isn't stored yet in the cache, it will be added to it. So on first display of any cover, it will be a little bit slow, but it will be a lot faster on subeequent displays. This cache is based on the `%album artist%` and `%album%` tags. After updating an existing cover, you must manually refresh it in foobar. Just right click on the cover needing to be refreshed and click `Refresh this image`.
+## 使用提示
 
-- The library browser panel has an option to load every cover from the image cache at startup, which is enabled by default and allows to browse your library without waiting for the covers to load. Foobar memory usage is higher when this option is enabled, because all the covers are loaded into memory. This option has an effect only once the image cache is already built, which is done little by little: when a cover is displayed, if it isn't stored yet in the cache, it will be added to the cache.
+- Eole 使用封面缓存。缓存是逐步建立的：每次显示封面时，如果它还没有存入缓存，就会被加入缓存。因此首次显示某张封面时会稍慢一些，以后再显示同一张封面就会快很多。缓存以 `%album artist%` 和 `%album%` 标签为依据。更新已有封面后，需要在 foobar2000 中手动刷新：在要刷新的封面上单击右键，选择“刷新此图像”。
 
-- Most panels have a settings menu which can be accessed with a right click. You can also look for the hamburger (3 dots) menu icons. And if you want to get your hands dirty and edit a panel, press `SHIFT` when right clicking and click `Configure` to see which files contain the related scripts.
+- 媒体库浏览器面板有一个选项，可在启动时载入图片缓存中的全部封面。该选项默认开启，启用后浏览媒体库时无需等待封面加载。不过，所有封面都会载入内存，foobar2000 的内存占用也会相应增加。这项设置只有在图片缓存已经建立后才会真正发挥作用；图片缓存本身是逐步生成的，每次显示封面时，尚未存入缓存的封面会被加入缓存。
 
-## Credits
-- [eepytofu](https://github.com/eepytofu/) - 64-bit port
-- [NeroWolfe75](https://github.com/NeroWolfe75) - HiDPI version
-- [dima-lur](https://github.com/dima-lur) — [JSplitter](https://github.com/dima-lur/jsplitter)
-- [TheQwertiest](https://github.com/TheQwertiest): original Spider Monkey Panel [foo_spider_monkey_panel](https://github.com/TheQwertiest/foo_spider_monkey_panel)
-- [marc2003](https://github.com/marc2k3): original [foo_jscript_panel](https://github.com/marc2k3/foo_jscript_panel)
-- [T.P. Wang](https://hydrogenaud.io/index.php?action=profile;u=44175): original [WSH Panel Mod](https://code.google.com/archive/p/foo-wsh-panel-mod).
-- [Br3tt aka Falstaff](https://www.deviantart.com/br3tt): original code for most of the panels
-- [WilB](https://github.com/Wil-B): original code of the [library tree panel](https://github.com/Wil-B/Library-Tree), and [biography panel](https://github.com/Wil-B/Biography)
+- 多数面板都有设置菜单，单击右键即可打开。也可以留意界面上的汉堡菜单（三个点）图标。如果你想自己动手修改某个面板，请先按住 `SHIFT` 再单击右键，然后点击“配置...”，即可查看相关脚本所在的具体文件。
+
+## 致谢
+
+- [eepytofu](https://github.com/eepytofu/)：64 位移植
+- [NeroWolfe75](https://github.com/NeroWolfe75)：HiDPI 版本
+- [dima-lur](https://github.com/dima-lur)：[JSplitter](https://github.com/dima-lur/jsplitter)
+- [TheQwertiest](https://github.com/TheQwertiest)：Spider Monkey Panel 原版项目 [foo_spider_monkey_panel](https://github.com/TheQwertiest/foo_spider_monkey_panel)
+- [marc2003](https://github.com/marc2k3)：原版 [foo_jscript_panel](https://github.com/marc2k3/foo_jscript_panel)
+- [T.P. Wang](https://hydrogenaud.io/index.php?action=profile;u=44175)：原版 [WSH Panel Mod](https://code.google.com/archive/p/foo-wsh-panel-mod)
+- [Br3tt aka Falstaff](https://www.deviantart.com/br3tt)：多数面板的原始代码
+- [WilB](https://github.com/Wil-B)：[媒体库树面板](https://github.com/Wil-B/Library-Tree)和[简介面板](https://github.com/Wil-B/Biography)的原始代码
