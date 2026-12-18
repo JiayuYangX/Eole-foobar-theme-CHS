@@ -1,11 +1,6 @@
 ﻿/**
- * Represents a bitmap image. Native errors reported by bitmap operations are exposed as JavaScript Error exceptions.
- * Accessing a bitmap after its ownership has been transferred to a Worker also throws Error.
- * Some methods retain explicit failure return values (for example, null from GetPixelData or false from SaveAs); see their individual contracts.
- *
  * @constructor
  * @param {D2DBitmap} arg
- * @throws {Error} If the source bitmap is invalid or detached, or the copy cannot be created.
  * @worker
  * @cloneable
  * @transferable
@@ -15,7 +10,6 @@ function D2DBitmap(arg) {
     /**
      * @type {number}
      * @readonly
-     * @throws {Error} If the bitmap is detached.
      * @worker
      */
     this.Height = undefined;// (uint) (read)
@@ -23,36 +17,13 @@ function D2DBitmap(arg) {
     /**
      * @type {number}
      * @readonly
-     * @throws {Error} If the bitmap is detached.
      * @worker
      */
     this.Width = undefined;// (uint) (read)
 
     /**
-     * Original encoded image format, as an uppercase string (e.g. "JPEG", "PNG", "WEBP" or "SVG").
-     * The format is determined by the decoder, not by the file extension. This also applies to embedded album artwork.
-     * Returns null for bitmaps created from scratch or raw pixel data, or when the original format is unknown.
-     * The original format is preserved by operations such as Clone, Resize and ApplyAlpha, as well as Worker cloning and transfer.
-     * Saving the bitmap does not change this property.
-     *
-     * Recognized formats: BMP, JPEG, PNG, GIF, TIFF, ICO, WEBP, SVG, WMF, EMF, WMP, DDS, HEIF, DNG, RAW and JXL.
-     * Actual format support depends on the backend and available image decoders.
-     *
-     * @type {?string}
-     * @readonly
-     * @example
-     * const img = d2d.Image('D:\\Images\\cover.png');
-     * if (img) console.log(img.SourceFormat); // "PNG"
-     * console.log(d2d.CreateImage(100, 100).SourceFormat); // null
-     * @throws {Error} If the bitmap is detached.
-     * @worker
-     */
-    this.SourceFormat = undefined;
-
-    /**
      * @param {number} alpha Valid values 0-255.
      * @return {D2DBitmap}
-     * @throws {Error} If the resulting bitmap cannot be created or the alpha operation fails.
      * @worker
      */
     this.ApplyAlpha = function (alpha) { }; // (D2DBitmap)
@@ -60,7 +31,6 @@ function D2DBitmap(arg) {
     /**
      * Applies alpha to the entire image. Unlike {@link D2DBitmap#ApplyAlpha ApplyAlpha}, it modifies the current object.
      * @param {number} alpha Valid values 0-255.
-     * @throws {Error} If the alpha operation fails.
      * @worker
      */
     this.ApplyAlphaIndirect = function (alpha) { }; // (void)
@@ -70,7 +40,6 @@ function D2DBitmap(arg) {
      *
      * @param {D2DBitmap} img
      *
-     * @throws {Error} If the mask is null, its dimensions or pixel format do not match, or the mask operation fails.
      * @sourceFile ../../component/samples/basic/ApplyMask.js
      * @worker
      */
@@ -82,7 +51,6 @@ function D2DBitmap(arg) {
      *
      * @param {D2DBitmap} mask
      * @return {D2DBitmap}
-     * @throws {Error} If the mask is null or its dimensions or pixel format do not match.
      * @worker
      */
     this.ApplyMaskNew = function (mask) { };
@@ -95,7 +63,6 @@ function D2DBitmap(arg) {
      * @param {number} w
      * @param {number} h
      * @return {D2DBitmap}
-     * @throws {Error} If the requested region cannot be copied.
      * @worker
      */
     this.Clone = function (x, y, w, h) { }; // (D2DBitmap)
@@ -104,35 +71,9 @@ function D2DBitmap(arg) {
      * Create clone bitmap from {@link D2DBitmap D2DBitmap} object
      *
      * @return {D2DBitmap}
-     * @throws {Error} If the raw bitmap cannot be created.
      * @worker
      */
     this.CreateRawBitmap = function () { }; // (D2DBitmap)
-
-    /**
-     * Creates a new bitmap containing a solid-colour silhouette of the current image.
-     * The source RGB channels are ignored; the alpha channel defines the shape, including antialiased edges.
-     * The resulting alpha is the source alpha multiplied by the alpha of the specified colour.
-     * With an opaque colour, the original transparency is preserved. Fully transparent pixels remain transparent.
-     * This is not a binary or luminance mask. The current bitmap is not modified.
-     * The new bitmap retains the original dimensions, DPI and {@link D2DBitmap#SourceFormat SourceFormat} metadata.
-     * The operation uses a native opacity mask without reading pixels back from the GPU.
-     * Premultiplied colour and alpha values may be subject to GPU rounding.
-     * Cache the result rather than creating a new bitmap on every {@link module:Callbacks.on_paint on_paint} call.
-     *
-     * @param {number=} [colour=0xFF000000] ARGB colour (0xAARRGGBB). Defaults to opaque black.
-     * @return {D2DBitmap} A new bitmap containing the silhouette.
-     * @throws {Error} If the mask cannot be created.
-     * @example
-     * const mask = img.CreateShapeMask();
-     * const icon = img.CreateShapeMask(0xFF4285F4);
-     * const shadow = img.CreateShapeMask(0x80000000);
-     * shadow.StackBlur(10);
-     * @sourceFile ../../component/samples/basic/CreateShapeMask.js
-     * @see D2DBitmap#ApplyMask
-     * @worker
-     */
-    this.CreateShapeMask = function (colour) { }; // (D2DBitmap) [, colour]
 
     /**
      * Returns up to max_count representative colours found in the image.<br>
@@ -141,8 +82,7 @@ function D2DBitmap(arg) {
      * or {@link D2DBitmap#GetColourSchemeJSONV2 GetColourSchemeJSONV2}.
      *
      * @param {number} max_count maximum number of colours to return
-     * @return {Array<number>} May be empty if no colours can be extracted.
-     * @throws {Error} If the bitmap is detached or an exception is raised while extracting colours.
+     * @return {Array<number>}
      * @worker
      */
     this.GetColourScheme = function (max_count) { }; // (Array)
@@ -156,9 +96,8 @@ function D2DBitmap(arg) {
      * need to resize before calling the method.
      *
      * @param {number} max_count maximum number of colours to return
-     * @return {string} JSON array string. May be "[]" if no colours can be extracted.
+     * @return {string}
      *
-     * @throws {Error} If the bitmap is detached or an exception is raised while extracting colours.
      * @example
      * // See docs\Helpers.js for "toRGB" function.
      * img = ... // use utils.GetAlbumArtV2 / gdi.Image / etc
@@ -181,9 +120,8 @@ function D2DBitmap(arg) {
      *
      * @param {number} max_count maximum number of colours to return
      * @param {number} [min_chroma=0.0] minimum Oklab chroma for pixels used as initial cluster centres
-     * @return {string} JSON array string. May be "[]" if no colours can be extracted.
+     * @return {string}
      *
-     * @throws {Error} If the bitmap is detached or an exception is raised while extracting colours.
      * @example
      * // See docs\Helpers.js for "toRGB" function.
      * img = ... // use utils.GetAlbumArtV2 / gdi.Image / etc
@@ -215,7 +153,6 @@ function D2DBitmap(arg) {
      * @param {number} [paletteSize=15] <b>Palette size.</b> Number of <b>K-means++</b> colour centroids used as the input palette.<br>
      * @returns {string} <b>JSON object string.</b> Contains <b>backgroundColor</b>, <b>textColor</b>, <b>playingBackgroundColor</b>, <b>focusFrameColor</b> and <b>selectionBackgroundColor</b>.<br>
      *
-     * @throws {Error} If the bitmap is detached or an exception is raised while generating the colour scheme.
      * @example
      * const colours = JSON.parse(image.GetThemeColourSchemeJSON());
      *
@@ -241,7 +178,6 @@ function D2DBitmap(arg) {
      * It is illegal to call any methods of {@link D2DBitmap D2DBitmap} object while working with the obtained {@link D2DGraphics D2DGraphics} object until {@link D2DBitmap#ReleaseGraphics ReleaseGraphics} is called.
      *
      * @return {D2DGraphics}
-     * @throws {Error} If a graphics object cannot be created.
      * @worker
      */
     this.GetGraphics = function () { };
@@ -255,48 +191,24 @@ function D2DBitmap(arg) {
      *   "rgba32"  32bpp RGBA<br>
      *   "bgr24"   24bpp BGR<br>
      *   "rgb24"   24bpp RGB<br>
-     * @returns {?Uint8Array} null if the requested format is unsupported or pixel extraction fails.
+     * @returns {Uint8Array} null if was an error (for example, bitmap in unsupported format or unsupported format specified)
      * 
-     * @throws {Error} If the bitmap is detached or a JavaScript exception occurs while preparing the result.
      * @sourceFile ../../component/samples/basic/CreateImageFromPixelData.js
      * @worker
      */
     this.GetPixelData = function(format) { };
 
     /**
-     * Checks whether the current bitmap contains at least one fully or partially transparent pixel (alpha less than 255).
-     * An image with an alpha channel may still be fully opaque. Unlike {@link D2DBitmap#SourceFormat SourceFormat}, this method checks the current pixel data, not the original image format.
-     * The result is not cached, so subsequent calls reflect changes to the bitmap.
-     * This operation may require reading bitmap data back from the GPU.
-     * No pixel array is created in JavaScript. Avoid calling this method repeatedly inside {@link module:Callbacks.on_paint on_paint}.
-     *
-     * @return {boolean} true if any pixel is not fully opaque; otherwise false.
-     * @throws {Error} If the required pixel data cannot be accessed.
-     * @example
-     * const img = d2d.Image('D:\\Images\\cover.png');
-     * if (img) {
-     *     const preview = img.Resize(200, 200);
-     *     const transparent = preview.HasTransparency();
-     *     preview.SaveAs(transparent ? 'D:\\preview.png' : 'D:\\preview.jpg',
-     *         transparent ? 'image/png' : 'image/jpeg');
-     * }
-     * @worker
-     */
-    this.HasTransparency = function () { }; // (boolean)
-
-    /**
      * Inverts the colours in a bitmap, to create a negative image.
      * i.e. White becomes black, black becomes white, etc.
      * @return {D2DBitmap}
-     * @throws {Error} If the inverted bitmap cannot be created.
      * @worker
      */
     this.InvertColours = function () { }; // (D2DBitmap)
 
     /**
      * @param {D2DGraphics} gr
-     * @return {number} HRESULT. S_OK (0) on success; E_POINTER or E_INVALIDARG for invalid graphics objects.
-     * @throws {Error} If finalizing the Direct2D drawing operation fails, or another exception is raised.
+     * @return {number}
      * @worker
      */
     this.ReleaseGraphics = function (gr) { }; // (HRESULT)
@@ -306,7 +218,6 @@ function D2DBitmap(arg) {
      * @param {number} h
      * @param {number=} [mode=0] See {@link module:Flags.InterpolationMode InterpolationMode}
      * @return {D2DBitmap}
-     * @throws {Error} If the resized bitmap cannot be created.
      * @worker
      */
     this.Resize = function (w, h, mode) { }; // (D2DBitmap)
@@ -320,7 +231,6 @@ function D2DBitmap(arg) {
      * @param {number=} [border_hard=false]
      * @param {number=} [cx=0] Scale center point x
      * @param {number=} [cy=0] Scale center point y
-     * @throws {Error} If resizing fails.
      * @worker
      */
     this.ResizeIndirect = function (w, h, mode) { }; // (void)
@@ -329,7 +239,6 @@ function D2DBitmap(arg) {
      * Changes will be saved in the current bitmap.
      *
      * @param {number} mode See {@link module:Flags.RotateFlipType RotateFlipType}
-     * @throws {Error} If the rotation or flip operation fails.
      * @worker
      */
     this.RotateFlip = function (mode) { }; // (void)
@@ -346,9 +255,8 @@ function D2DBitmap(arg) {
      *      "image/jpeg"<br>
      *      "image/gif"<br>
      *      "image/tiff"
-     * @return {boolean} true on success; false on an ordinary encoding or file-saving failure.
+     * @return {boolean}
      *
-     * @throws {Error} If the bitmap is detached or another exception is raised. Ordinary encoding or file-saving failures are reported as false.
      * @example
      * let img = utils.GetAlbumArtEmbedded(fb.GetFocusItem().RawPath, 0);
      * if (img) {
@@ -360,11 +268,9 @@ function D2DBitmap(arg) {
 
     /**
      * Changes will be saved in the current bitmap.
-     * A native blur failure may leave the bitmap unchanged without throwing.
      *
      * @param {number} radius Valid values 2-254.
      *
-     * @throws {Error} If the bitmap is detached or another exception is raised. Not every native blur failure is reported as an exception.
      * @example <caption>Blur image</caption>
      * // `samples/basic/StackBlur (image).js`
      *

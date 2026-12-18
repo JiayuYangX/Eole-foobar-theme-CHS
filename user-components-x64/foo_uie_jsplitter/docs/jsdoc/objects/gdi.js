@@ -1,11 +1,6 @@
 ﻿/**
- * Represents a bitmap image. Native errors reported by bitmap operations are exposed as JavaScript Error exceptions.
- * Accessing a bitmap after its ownership has been transferred to a Worker also throws Error.
- * Some methods retain explicit failure return values (for example, null from GetPixelData or false from SaveAs); see their individual contracts.
- *
  * @constructor
  * @param {GdiBitmap} arg
- * @throws {Error} If the source bitmap is invalid or detached, or the copy cannot be created.
  * @worker
  * @cloneable
  * @transferable
@@ -15,7 +10,6 @@ function GdiBitmap(arg) {
     /**
      * @type {number}
      * @readonly
-     * @throws {Error} If the bitmap is detached.
      * @worker
      */
     this.Height = undefined;// (uint) (read)
@@ -23,36 +17,13 @@ function GdiBitmap(arg) {
     /**
      * @type {number}
      * @readonly
-     * @throws {Error} If the bitmap is detached.
      * @worker
      */
     this.Width = undefined;// (uint) (read)
 
     /**
-     * Original encoded image format, as an uppercase string (e.g. "JPEG", "PNG", "WEBP" or "SVG").
-     * The format is determined by the decoder, not by the file extension. This also applies to embedded album artwork.
-     * Returns null for bitmaps created from scratch or raw pixel data, or when the original format is unknown.
-     * The original format is preserved by operations such as Clone, Resize and ApplyAlpha, as well as Worker cloning and transfer.
-     * Saving the bitmap does not change this property.
-     *
-     * Recognized formats: BMP, JPEG, PNG, GIF, TIFF, ICO, WEBP, SVG, WMF, EMF, WMP, DDS, HEIF, DNG, RAW and JXL.
-     * Actual format support depends on the backend and available image decoders.
-     *
-     * @type {?string}
-     * @readonly
-     * @example
-     * const img = gdi.Image('D:\\Images\\cover.png');
-     * if (img) console.log(img.SourceFormat); // "PNG"
-     * console.log(gdi.CreateImage(100, 100).SourceFormat); // null
-     * @throws {Error} If the bitmap is detached.
-     * @worker
-     */
-    this.SourceFormat = undefined;
-
-    /**
      * @param {number} alpha Valid values 0-255.
      * @return {GdiBitmap}
-     * @throws {Error} If the resulting bitmap cannot be created or the alpha operation fails.
      * @worker
      */
     this.ApplyAlpha = function (alpha) { }; // (GdiBitmap)
@@ -62,11 +33,10 @@ function GdiBitmap(arg) {
      *
      * @param {GdiBitmap} img
      *
-     * @throws {Error} If the mask is null, its dimensions do not match, or the mask operation fails.
      * @sourceFile ../../component/samples/basic/ApplyMask.js
      * @worker
      */
-    this.ApplyMask = function (img) { }; // (void)
+    this.ApplyMask = function (img) { }; // (boolean)
 
     /**
      * @param {number} x
@@ -74,7 +44,6 @@ function GdiBitmap(arg) {
      * @param {number} w
      * @param {number} h
      * @return {GdiBitmap}
-     * @throws {Error} If the requested region cannot be copied.
      * @worker
      */
     this.Clone = function (x, y, w, h) { }; // (GdiBitmap)
@@ -83,34 +52,9 @@ function GdiBitmap(arg) {
      * Create a DDB bitmap from {@link GdiBitmap GdiBitmap}, which is used in {@link GdiGraphics#GdiDrawBitmap GdiDrawBitmap}
      *
      * @return {GdiRawBitmap}
-     * @throws {Error} If the raw bitmap cannot be created.
      * @worker
      */
     this.CreateRawBitmap = function () { }; // (GdiRawBitmap)
-
-    /**
-     * Creates a new bitmap containing a solid-colour silhouette of the current image.
-     * The source RGB channels are ignored; the alpha channel defines the shape, including antialiased edges.
-     * The resulting alpha is the source alpha multiplied by the alpha of the specified colour.
-     * With an opaque colour, the original transparency is preserved. Fully transparent pixels remain transparent.
-     * This is not a binary or luminance mask. The current bitmap is not modified.
-     * The new bitmap retains the original dimensions, DPI and {@link GdiBitmap#SourceFormat SourceFormat} metadata.
-     * The operation is performed natively without creating a JavaScript pixel array.
-     * Cache the result rather than creating a new bitmap on every {@link module:Callbacks.on_paint on_paint} call.
-     *
-     * @param {number=} [colour=0xFF000000] ARGB colour (0xAARRGGBB). Defaults to opaque black.
-     * @return {GdiBitmap} A new bitmap containing the silhouette.
-     * @throws {Error} If the mask cannot be created.
-     * @example
-     * const mask = img.CreateShapeMask();
-     * const icon = img.CreateShapeMask(0xFF4285F4);
-     * const shadow = img.CreateShapeMask(0x80000000);
-     * shadow.StackBlur(10);
-     * @sourceFile ../../component/samples/basic/CreateShapeMask.js
-     * @see GdiBitmap#ApplyMask
-     * @worker
-     */
-    this.CreateShapeMask = function (colour) { }; // (GdiBitmap) [, colour]
 
     /**
      * Returns up to max_count representative colours found in the image.<br>
@@ -120,7 +64,6 @@ function GdiBitmap(arg) {
      *
      * @param {number} max_count maximum number of colours to return
      * @return {Array<number>}
-     * @throws {Error} If the bitmap is detached or the pixel data cannot be accessed.
      * @worker
      */
     this.GetColourScheme = function (max_count) { }; // (Array)
@@ -134,9 +77,8 @@ function GdiBitmap(arg) {
      * need to resize before calling the method.
      *
      * @param {number} max_count maximum number of colours to return
-     * @return {string} JSON array string. May be "[]" if no colours can be extracted.
+     * @return {string}
      *
-     * @throws {Error} If the bitmap is detached or an exception is raised while extracting colours.
      * @example
      * // See docs\Helpers.js for "toRGB" function.
      * img = ... // use utils.GetAlbumArtV2 / gdi.Image / etc
@@ -159,9 +101,8 @@ function GdiBitmap(arg) {
      *
      * @param {number} max_count maximum number of colours to return
      * @param {number} [min_chroma=0.0] minimum Oklab chroma for pixels used as initial cluster centres
-     * @return {string} JSON array string. May be "[]" if no colours can be extracted.
+     * @return {string}
      *
-     * @throws {Error} If the bitmap is detached or an exception is raised while extracting colours.
      * @example
      * // See docs\Helpers.js for "toRGB" function.
      * img = ... // use utils.GetAlbumArtV2 / gdi.Image / etc
@@ -193,7 +134,6 @@ function GdiBitmap(arg) {
      * @param {number} [paletteSize=15] <b>Palette size.</b> Number of <b>K-means++</b> colour centroids used as the input palette.<br>
      * @returns {string} <b>JSON object string.</b> Contains <b>backgroundColor</b>, <b>textColor</b>, <b>playingBackgroundColor</b>, <b>focusFrameColor</b> and <b>selectionBackgroundColor</b>.<br>
      *
-     * @throws {Error} If the bitmap is detached or an exception is raised while generating the colour scheme.
      * @example
      * const colours = JSON.parse(image.GetThemeColourSchemeJSON());
      *
@@ -218,14 +158,12 @@ function GdiBitmap(arg) {
      * Note: don't forget to use {@link GdiBitmap#ReleaseGraphics ReleaseGraphics} after work on {@link GdiGraphics GdiGraphics} is done!
      *
      * @return {GdiGraphics}
-     * @throws {Error} If a graphics object cannot be created.
      * @worker
      */
     this.GetGraphics = function () { };
 
     /**
-     * Extract raw pixels from bitmap as a byte array in specified pixel format.
-     * Indexed and other uncommon source pixel formats are converted when necessary, without modifying the original bitmap.
+     * Extract raw pixels from bitmap as a byte array in specified pixel format
      *
      * @param {string} [format="bgra32"] Pixel format string (default: "bgra32")
      * Supported formats:<br>
@@ -233,8 +171,7 @@ function GdiBitmap(arg) {
      *   "rgba32"  32bpp RGBA<br>
      *   "bgr24"   24bpp BGR<br>
      *   "rgb24"   24bpp RGB<br>
-     * @returns {?Uint8Array} null if the requested format is unsupported or pixel extraction or conversion fails.
-     * @throws {Error} If the bitmap is detached or a JavaScript exception occurs while preparing the result.
+     * @returns {Uint8Array} null if was an error (for example, bitmap in unsupported format or unsupported format specified)
      * @example
      * const img = gdi.Image(`${fb.ComponentPath}\\samples\\d2d\\images\\Field.jpg`);
      * 
@@ -254,50 +191,24 @@ function GdiBitmap(arg) {
     this.GetPixelData = function(format) { };
 
     /**
-     * Checks whether the current bitmap contains at least one fully or partially transparent pixel (alpha less than 255).
-     * An image with an alpha channel may still be fully opaque. Unlike {@link GdiBitmap#SourceFormat SourceFormat}, this method checks the current pixel data, not the original image format.
-     * The result is not cached, so subsequent calls reflect changes to the bitmap.
-     * Images without an alpha channel can be rejected without scanning their pixels.
-     * Indexed images are checked using the palette entries actually referenced by their pixels.
-     * No pixel array is created in JavaScript. Avoid calling this method repeatedly inside {@link module:Callbacks.on_paint on_paint}.
-     *
-     * @return {boolean} true if any pixel is not fully opaque; otherwise false.
-     * @throws {Error} If the required pixel data cannot be accessed.
-     * @example
-     * const img = gdi.Image('D:\\Images\\cover.png');
-     * if (img) {
-     *     const preview = img.Resize(200, 200);
-     *     const transparent = preview.HasTransparency();
-     *     preview.SaveAs(transparent ? 'D:\\preview.png' : 'D:\\preview.jpg',
-     *         transparent ? 'image/png' : 'image/jpeg');
-     * }
-     * @worker
-     */
-    this.HasTransparency = function () { }; // (boolean)
-
-    /**
      * Inverts the colours in a bitmap, to create a negative image.
      * i.e. White becomes black, black becomes white, etc.
      * @return {GdiBitmap}
-     * @throws {Error} If the inverted bitmap cannot be created.
      * @worker
      */
     this.InvertColours = function () { }; // (GdiBitmap)
 
     /**
      * @param {GdiGraphics} gr
-     * @return {number} HRESULT. S_OK (0) on success; E_POINTER or E_INVALIDARG for invalid graphics objects.
-     * @throws {Error} If a JavaScript exception occurs while handling the graphics object.
      * @worker
      */
-    this.ReleaseGraphics = function (gr) { }; // (HRESULT)
+    this.ReleaseGraphics = function (gr) { }; // (GdiGraphics)
 
     /**
      * @param {number} w
      * @param {number} h
      * @param {number=} [mode=0] See {@link module:Flags.InterpolationMode InterpolationMode}
      * @return {GdiBitmap}
-     * @throws {Error} If the resized bitmap cannot be created.
      * @worker
      */
     this.Resize = function (w, h, mode) { }; // (GdiBitmap) [, mode]
@@ -306,7 +217,6 @@ function GdiBitmap(arg) {
      * Changes will be saved in the current bitmap.
      *
      * @param {number} mode See {@link module:Flags.RotateFlipType RotateFlipType}
-     * @throws {Error} If the rotation or flip operation fails.
      * @worker
      */
     this.RotateFlip = function (mode) { }; // (void)
@@ -323,9 +233,8 @@ function GdiBitmap(arg) {
      *      "image/jpeg"<br>
      *      "image/gif"<br>
      *      "image/tiff"
-     * @return {boolean} true on success; false on an ordinary encoding or file-saving failure.
+     * @return {boolean}
      *
-     * @throws {Error} If the bitmap is detached or another exception is raised. Ordinary encoding or file-saving failures are reported as false.
      * @example
      * let img = utils.GetAlbumArtEmbedded(fb.GetFocusItem().RawPath, 0);
      * if (img) {
@@ -337,11 +246,9 @@ function GdiBitmap(arg) {
 
     /**
      * Changes will be saved in the current bitmap.
-     * A native blur failure may leave the bitmap unchanged without throwing.
      *
      * @param {number} radius Valid values 2-254.
      *
-     * @throws {Error} If the bitmap is detached or another exception is raised. Not every native blur failure is reported as an exception.
      * @example <caption>Blur image</caption>
      * // `samples/basic/StackBlur (image).js`
      *

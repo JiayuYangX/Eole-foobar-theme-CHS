@@ -138,26 +138,28 @@ function FbWindow() {
     /**
      * Hides the foobar2000 main menu bar.
      * <br><br>
-     * Supported only with Default User Interface (DUI). With Columns UI (CUI), reading this property returns false and writing it has no effect.
+     * Available only with Default User Interface (DUI). Reading or writing this property with Columns UI throws an error.
      *
      * Sample button: <b>Hide menu</b> / <b>Show menu</b>.
      *
      * @sourceFile ../../component/samples/basic/FbWindow.js
      *
      * @type {boolean}
+     * @throws {Error} When Columns UI is active.
      */
     this.MainMenuHidden = false;
 
     /**
      * Hides the foobar2000 status bar.
      * <br><br>
-     * Supported only with Default User Interface (DUI). With Columns UI (CUI), reading this property returns false and writing it has no effect.
+     * Available only with Default User Interface (DUI). Reading or writing this property with Columns UI throws an error.
      *
      * Sample button: <b>Hide status bar</b> / <b>Show status bar</b>.
      *
      * @sourceFile ../../component/samples/basic/FbWindow.js
      *
      * @type {boolean}
+     * @throws {Error} When Columns UI is active.
      */
     this.StatusBarHidden = false;
 
