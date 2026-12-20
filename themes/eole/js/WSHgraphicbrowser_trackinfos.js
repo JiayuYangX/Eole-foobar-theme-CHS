@@ -184,9 +184,10 @@ function chooseCoverTint(image) {
 			for(var g = 0; g < familyMembers.length; g++) { fr += familyMembers[g].r * familyMembers[g].freq; fg += familyMembers[g].g * familyMembers[g].freq; fb += familyMembers[g].b * familyMembers[g].freq; }
 			fr /= familyFreq; fg /= familyFreq; fb /= familyFreq;
 			var consensusHsl = coverTintHsl(fr, fg, fb), consensusHigh = Math.max(fr, fg, fb), consensusLow = Math.min(fr, fg, fb);
-			var familyConsensus = {h:consensusHsl.h, s:consensusHsl.s, l:consensusHsl.l, purity:consensusHigh > 0 ? (consensusHigh - consensusLow) / consensusHigh : 0, brightness:Math.sqrt(0.299 * fr * fr + 0.587 * fg * fg + 0.114 * fb * fb) / 255, range:consensusHigh - consensusLow, freq:familyFreq};
+			var familyConsensus = {h:consensusHsl.h, s:consensusHsl.s, l:consensusHsl.l, purity:consensusHigh > 0 ? (consensusHigh - consensusLow) / consensusHigh : 0, brightness:Math.sqrt(0.299 * fr * fr + 0.587 * fg * fg + 0.114 * fb * fb) / 255, range:consensusHigh - consensusLow, chroma:consensusHsl.s, freq:familyFreq, isFamily:true};
 		}
 	}
+	if(typeof familyConsensus !== 'undefined') palette.push(familyConsensus);
 	for(var j = 0; j < palette.length; j++) {
 		var p = palette[j];
 		if(p.freq / total < 0.02 || p.s < 0.10 || p.range < 18 || p.chroma < 0.03) continue;
@@ -194,9 +195,8 @@ function chooseCoverTint(image) {
 		if(tone < 0.5 && p.brightness < 0.32 && (p !== palette[0] || (p.brightness >= 0.10 && p.purity >= 0.50) || (tone >= 0.30 && p.brightness < 0.10))) score *= Math.max(0.15, p.brightness / 0.32);
 		if(tone >= 0.5 && p.brightness < 0.55 && p.purity < 0.55) score *= Math.max(0.2, p.brightness / 0.55);
 		if(score > bestScore) { bestScore = score; best = p; }
-		if(p.purity >= 0.45 && p.brightness >= 0.24 && p.freq / total >= 0.04) strong.push(p);
+		if(!p.isFamily && p.purity >= 0.45 && p.brightness >= 0.24 && p.freq / total >= 0.04) strong.push(p);
 	}
-	if(typeof familyConsensus !== 'undefined') best = familyConsensus;
 	// Comparable, vivid clusters in clearly different hue families leave no single dominant color; keep the largest neutral instead.
 	var families = [];
 	for(var m = 0; m < strong.length; m++) {
