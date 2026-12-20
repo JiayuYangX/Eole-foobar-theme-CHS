@@ -189,37 +189,26 @@ function chooseCoverTint(image) {
 	}
 	for(var j = 0; j < palette.length; j++) {
 		var p = palette[j];
-		// Ignore only tiny clusters, near-gray colors and noisy almost-black colors. Muted colors remain valid tint sources.
-		var mutedDominant = p === palette[0] && p.brightness >= 0.08 && p.range >= 8;
-		if(p.freq / total < 0.02 || p.s < 0.10 || (p.range < 18 && !mutedDominant) || p.chroma < 0.03) continue;
+		if(p.freq / total < 0.02 || p.s < 0.10 || p.range < 18 || p.chroma < 0.03) continue;
 		var score = Math.pow(p.freq / total, 0.75) * (0.35 + 0.65 * p.purity);
 		if(tone < 0.5 && p.brightness < 0.32 && (p !== palette[0] || (p.brightness >= 0.10 && p.purity >= 0.50) || (tone >= 0.30 && p.brightness < 0.10))) score *= Math.max(0.15, p.brightness / 0.32);
-		// On light covers, do not let a dark muddy cluster win and then get lifted into a different-looking pastel.
 		if(tone >= 0.5 && p.brightness < 0.55 && p.purity < 0.55) score *= Math.max(0.2, p.brightness / 0.55);
 		if(score > bestScore) { bestScore = score; best = p; }
 		if(p.purity >= 0.45 && p.brightness >= 0.24 && p.freq / total >= 0.04) strong.push(p);
 	}
 	if(typeof familyConsensus !== 'undefined') best = familyConsensus;
 	// Comparable, vivid clusters in clearly different hue families leave no single dominant color; keep the largest neutral instead.
-	var support = [], familyRGB = [], familyHasShade = [];
+	var families = [];
 	for(var m = 0; m < strong.length; m++) {
-		var member = strong[m], familyFreq = member.freq / total, familyWeight = member.freq, sumR = member.r * member.freq, sumG = member.g * member.freq, sumB = member.b * member.freq, extraFreq = 0;
-		// A darker continuous shade belongs to the same color family and strengthens it rather than acting as a separate competing color.
+		var member = strong[m], fam = {area:member.freq / total, weight:member.freq, r:member.r * member.freq, g:member.g * member.freq, b:member.b * member.freq, shade:0};
 		for(var d = 0; d < palette.length; d++) {
 			var shade = palette[d], shadeGap = Math.abs(shade.h - member.h) * 360;
-			if(shade !== member && shade.brightness < member.brightness && shade.purity >= 0.45 && shade.s >= 0.10 && (shade.range >= 18 || (shade === palette[0] && shade.brightness >= 0.08 && shade.range >= 8)) && Math.abs(shade.s - member.s) <= 0.12 && Math.min(shadeGap, 360 - shadeGap) <= 30 && !(shade.purity >= 0.45 && shade.brightness >= 0.24 && shade.freq / total >= 0.04)) { familyFreq += shade.freq / total; familyWeight += shade.freq; sumR += shade.r * shade.freq; sumG += shade.g * shade.freq; sumB += shade.b * shade.freq; extraFreq += shade.freq; }
+			if(shade !== member && shade.brightness < member.brightness && shade.purity >= 0.45 && shade.s >= 0.10 && (shade.range >= 18 || (shade === palette[0] && shade.brightness >= 0.08 && shade.range >= 8)) && Math.abs(shade.s - member.s) <= 0.12 && Math.min(shadeGap, 360 - shadeGap) <= 30 && !(shade.purity >= 0.45 && shade.brightness >= 0.24 && shade.freq / total >= 0.04)) { fam.area += shade.freq / total; fam.weight += shade.freq; fam.r += shade.r * shade.freq; fam.g += shade.g * shade.freq; fam.b += shade.b * shade.freq; fam.shade += shade.freq; }
 		}
-		support.push(familyFreq);
-		familyRGB.push({r:sumR / familyWeight, g:sumG / familyWeight, b:sumB / familyWeight});
-		familyHasShade.push(extraFreq >= member.freq);
+		fam.rgb = {r:fam.r / fam.weight, g:fam.g / fam.weight, b:fam.b / fam.weight}; families.push(fam);
 	}
 	var competing = false;
-	for(var m = 0; m < strong.length; m++) for(var n = m + 1; n < strong.length; n++) {
-		var a = strong[m], b = strong[n];
-		var balance = Math.min(support[m], support[n]) / Math.max(support[m], support[n]);
-		var hueGap = Math.abs(a.h - b.h) * 360;
-		if(balance >= 0.5 && Math.min(hueGap, 360 - hueGap) >= 90) competing = true;
-	}
+	for(var m = 0; m < strong.length; m++) for(var n = m + 1; n < strong.length; n++) { var hueGap = Math.abs(strong[m].h - strong[n].h) * 360; if(Math.min(families[m].area, families[n].area) / Math.max(families[m].area, families[n].area) >= 0.5 && Math.min(hueGap, 360 - hueGap) >= 90) competing = true; }
 	// One palette summary supplies neutral share, chroma strength, purity ceiling and mean OKLab colour.
 	var neutralShare = 0, chromaticMass = 0, chromaticWeight = 0, maxPurity = 0, meanA = 0, meanB = 0;
 	for(var q = 0; q < palette.length; q++) { var qp = palette[q], qshare = qp.freq / total; if(qp.chroma < 0.03) neutralShare = Math.max(neutralShare, qshare); else { chromaticMass += qshare * qp.chroma; chromaticWeight += qshare; } maxPurity = Math.max(maxPurity, qp.purity); meanA += qp.okA * qshare; meanB += qp.okB * qshare; }
@@ -244,23 +233,18 @@ function chooseCoverTint(image) {
 		}
 	}
 	if(!best || neutralBackdrop || (competing && neutralShare >= 0.25)) {
-		// Fall back only when neutral is genuinely dominant, or there is no usable color at all.
-		var dominant = null;
+			var dominant = null;
 		for(var k = 0; k < palette.length; k++) if(palette[k].chroma < 0.03 && (!dominant || palette[k].freq > dominant.freq)) dominant = palette[k];
 		if(!dominant) dominant = palette[0];
 		var neutralH = dominant.h * 100, neutralS = dominant.s * 100, neutralL = dominant.l * 100;
-		// A dark neutral fallback keeps its own depth instead of snapping to pure black; dampen only its residual tint so gray/sepia backgrounds stay calm.
 		if(neutralL < 65) neutralS *= 0.40;
 		return coverTintHslResult(neutralH, neutralS, neutralL);
 	}
-	// Use the frequency-weighted RGB of a continuous family when darker eligible shades contributed to the winning color.
 	var blended = null;
-	for(var f = 0; f < strong.length; f++) if(best === strong[f] && familyHasShade[f] && best.brightness < 0.40) blended = familyRGB[f];
+	for(var f = 0; f < strong.length; f++) if(best === strong[f] && families[f].shade >= strong[f].freq && best.brightness < 0.40) blended = families[f].rgb;
 	var outH = best.h * 100, outS = best.s * 100, outL = best.l * 100;
 	if(blended) { var blendedHsl = coverTintHsl(blended.r, blended.g, blended.b); outH = blendedHsl.h * 100; outS = blendedHsl.s * 100; outL = blendedHsl.l * 100; }
-	// Perceived cover brightness (weighted HSP) chooses the readable zone: dark/mid covers end below about L41, bright covers above L72.
 	var bright = tone >= 0.5, share = best.freq / total;
-	// Hue-agnostic color paths: enough chroma, brightness, dominance and contrast decide which treatment a candidate receives.
 	var saturated = best.s >= 0.50 && best.brightness >= 0.40;
 	var dominantMidBright = bright && share >= 0.25 && best.s >= 0.32 && best.brightness >= 0.40;
 	var substantialDarkAccent = bright && share >= 0.20 && best.s >= 0.65 && best.purity >= 0.65 && best.brightness >= 0.15;
@@ -272,8 +256,7 @@ function chooseCoverTint(image) {
 	var deepWeight = Math.max(0, Math.min(1, (0.60 - best.brightness) / 0.07));
 	var minL = bright && !vividLight ? 72 + Math.min(1, (tone - 0.5) / 0.5) * 6 : 0;
 	var maxL = bright || vividLight ? 95 : 20 + tone * 36;
-	var mutedTint = best === palette[0] && best.range < 18;
-	var rawS = mutedTint ? outS * 0.40 : outS;
+	var rawS = outS;
 	var colorFactor = 1, lightCap = 96, saturationCap = bright || vividLight ? 75 : 46;
 	if(vividLight) {
 		if(!bright && hotWeight > 0) {
