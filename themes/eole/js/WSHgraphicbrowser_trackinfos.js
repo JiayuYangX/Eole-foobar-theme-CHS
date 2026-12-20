@@ -244,35 +244,24 @@ function chooseCoverTint(image) {
 	for(var f = 0; f < strong.length; f++) if(best === strong[f] && families[f].shade >= strong[f].freq && best.brightness < 0.40) blended = families[f].rgb;
 	var outH = best.h * 100, outS = best.s * 100, outL = best.l * 100;
 	if(blended) { var blendedHsl = coverTintHsl(blended.r, blended.g, blended.b); outH = blendedHsl.h * 100; outS = blendedHsl.s * 100; outL = blendedHsl.l * 100; }
-	var bright = tone >= 0.5, share = best.freq / total;
-	var saturated = best.s >= 0.50 && best.brightness >= 0.40;
-	var dominantMidBright = bright && share >= 0.25 && best.s >= 0.32 && best.brightness >= 0.40;
-	var substantialDarkAccent = bright && share >= 0.20 && best.s >= 0.65 && best.purity >= 0.65 && best.brightness >= 0.15;
-	var dominantDeepColor = !bright && share >= 0.30 && best.s >= 0.65 && best.purity >= 0.70 && best.brightness >= 0.20;
-	var vividLight = tone >= 0.20 && (saturated || dominantMidBright || substantialDarkAccent || dominantDeepColor);
-	// Continuous chroma/tone curve for vivid dark covers. Perceived brightness decides how much tempering is needed; HSV purity only modulates that same curve. There are no neon/hot/deep switches.
-	var purityDrive = Math.max(0, Math.min(1, (best.purity - 0.60) / 0.25));
-	var hotWeight = Math.max(0, Math.min(1, (best.brightness - 0.55) / 0.10));
-	var deepWeight = Math.max(0, Math.min(1, (0.60 - best.brightness) / 0.07));
-	var minL = bright && !vividLight ? 72 + Math.min(1, (tone - 0.5) / 0.5) * 6 : 0;
-	var maxL = bright || vividLight ? 95 : 20 + tone * 36;
-	var rawS = outS;
-	var colorFactor = 1, lightCap = 96, saturationCap = bright || vividLight ? 75 : 46;
-	if(vividLight) {
-		if(!bright && hotWeight > 0) {
-			var hotSaturation = 0.88 + 0.065 * purityDrive;
-			colorFactor = 1 + (hotSaturation - 1) * hotWeight;
-			lightCap = 96 + ((44 - 8.75 * purityDrive) - 96) * hotWeight;
-			saturationCap = 75 + 10 * purityDrive * hotWeight;
-		} else if(deepWeight > 0) {
-			colorFactor = 1 - 0.05 * deepWeight;
-			lightCap = 96 + (37 - 96) * deepWeight;
-		}
+	// Light-environment rule: substantial pale, low-chroma area turns a selected hue into a very light pastel close to white. This overrides dark-accent preservation: a pink-white background can match a bright white cover just as well as deep red does.
+	var lightMass = 0;
+	for(var lm = 0; lm < palette.length; lm++) if(palette[lm].okLightness >= 0.62 && palette[lm].chroma <= 0.09) lightMass += palette[lm].freq / total;
+	// Do not wash already-soft pastels or low-chroma midtone fields; pastelize deep saturated accents or bright illustrations with large pale area.
+	if(lightMass >= 0.20 && (outS >= 45 || lightMass < 0.40)) {
+		// Once the cover qualifies as a light pastel environment, converge all qualifying accents to one controlled soft-light band instead of washing them toward white as lightMass grows.
+		var pastelStrength = Math.max(0, Math.min(1, (lightMass - 0.20) / 0.10));
+		var pastelSat = 20 + 2 * pastelStrength, pastelLum = 89 - 1 * pastelStrength;
+		return coverTintHslResult(outH, pastelSat, pastelLum);
 	}
-	var h = outH, s = Math.min(saturationCap, vividLight ? rawS * colorFactor : (bright ? rawS * 1.15 : rawS));
-	var l = Math.max(minL, Math.min(maxL, vividLight ? Math.min(outL, lightCap) : outL));
-	return coverTintHslResult(h, s, l);
-}
+	var bright = tone >= 0.5, share = best.freq / total;
+	// Natural tone by default: keep the selected colour's own lightness and hue, cap only excess chroma, and deepen dark-cover selections with the common ceiling. Deep saturated colours need no separate vivid class.
+	var h = outH, s = Math.min(75, outS), l = bright ? outL : Math.min(outL, 20 + tone * 36);
+	// A deep saturated accent on an otherwise bright cover keeps its depth too; mid-light muted fields stay natural.
+	if(bright && s > 50 && best.brightness < 0.53) l = Math.min(l, 20 + tone * 36);
+	// Bright covers whose selected accent is a soft low-chroma tint use the near-white pastel band; dominant midtone fields remain natural.
+	if(bright && share < 0.25 && s >= 15 && s <= 45) return coverTintHslResult(h, 22, 88);
+	return coverTintHslResult(h, s, l);}
 
 
 var g_showlist = null;
