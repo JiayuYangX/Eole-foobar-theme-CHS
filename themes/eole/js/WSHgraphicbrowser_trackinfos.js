@@ -175,7 +175,7 @@ function chooseCoverTint(image) {
 		familyMembers.push(gm); familyFreq += gm.freq;
 		if(gm.freq / total > largestChromatic) largestChromatic = gm.freq / total;
 	}
-	if(tone >= 0.25 && tone < 0.5 && familyMembers.length >= 3 && familyFreq / total >= 0.50) {
+	if(tone >= 0.25 && tone < 0.5 && familyFreq / total >= 0.50) {
 		// Perceptual continuity: order by OKLab lightness and measure the actual OKLab distance between neighbours. A gradual colour ramp has no large local gap; the old hue/saturation span windows are no longer needed.
 		var track = familyMembers.slice().sort(function(a, b) { return a.okLightness - b.okLightness; }), maxStep = 0;
 		for(var g = 1; g < track.length; g++) { var dl = track[g].okLightness - track[g-1].okLightness, da = track[g].okA - track[g-1].okA, db = track[g].okB - track[g-1].okB, step = Math.sqrt(dl*dl + da*da + db*db); if(step > maxStep) maxStep = step; }
