@@ -191,8 +191,8 @@ function chooseCoverTint(image) {
 		var p = palette[j];
 		if(p.freq / total < 0.02 || p.s < 0.10 || p.range < 18 || p.chroma < 0.03) continue;
 		var score = Math.pow(p.freq / total, 0.75) * (0.35 + 0.65 * p.purity);
-		if(tone < 0.5 && p.brightness < 0.32 && (p !== palette[0] || (p.brightness >= 0.10 && p.purity >= 0.50) || (tone >= 0.30 && p.brightness < 0.10))) score *= Math.max(0.15, p.brightness / 0.32);
-		if(tone >= 0.5 && p.brightness < 0.55 && p.purity < 0.55) score *= Math.max(0.2, p.brightness / 0.55);
+		// Dark candidates are down-weighted continuously by brightness; there are no special exemptions for the largest cluster.
+		score *= Math.max(0.15, Math.min(1, p.brightness / 0.32));
 		if(score > bestScore) { bestScore = score; best = p; }
 		if(p.purity >= 0.45 && p.brightness >= 0.24 && p.freq / total >= 0.04) strong.push(p);
 	}
@@ -256,7 +256,6 @@ function chooseCoverTint(image) {
 	var deepWeight = Math.max(0, Math.min(1, (0.60 - best.brightness) / 0.07));
 	var minL = bright && !vividLight ? 72 + Math.min(1, (tone - 0.5) / 0.5) * 6 : 0;
 	var maxL = bright || vividLight ? 95 : 20 + tone * 36;
-	var rawS = outS;
 	var colorFactor = 1, lightCap = 96, saturationCap = bright || vividLight ? 75 : 46;
 	if(vividLight) {
 		if(!bright && hotWeight > 0) {
@@ -269,7 +268,7 @@ function chooseCoverTint(image) {
 			lightCap = 96 + (37 - 96) * deepWeight;
 		}
 	}
-	var h = outH, s = Math.min(saturationCap, vividLight ? rawS * colorFactor : (bright ? rawS * 1.15 : rawS));
+	var h = outH, s = Math.min(saturationCap, vividLight ? outS * colorFactor : (bright ? outS * 1.15 : outS));
 	var l = Math.max(minL, Math.min(maxL, vividLight ? Math.min(outL, lightCap) : outL));
 	return coverTintHslResult(h, s, l);
 }
