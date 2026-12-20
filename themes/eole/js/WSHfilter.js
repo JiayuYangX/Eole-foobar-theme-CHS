@@ -988,7 +988,7 @@ oTagSwitcherBar = function() {
 			}
 		,
 			function() {
-				g_tagswitcherbar.activeItem = 1;
+				g_tagswitcherbar.activeItem = 1 - (properties.showLibraryTreeSwitch ? 0 : 1);
 				properties.tagMode = 1;
 				window.SetProperty("_PROPERTY: Tag Mode", properties.tagMode);
 				window.NotifyOthers("left_filter_state","album");
@@ -1008,7 +1008,7 @@ oTagSwitcherBar = function() {
 			}
 		,
 			function() {
-				g_tagswitcherbar.activeItem = 2;
+				g_tagswitcherbar.activeItem = 2 - (properties.showLibraryTreeSwitch ? 0 : 1);
 				properties.tagMode = 2;
 				window.SetProperty("_PROPERTY: Tag Mode", properties.tagMode);
 				window.NotifyOthers("left_filter_state","artist");
@@ -1028,7 +1028,7 @@ oTagSwitcherBar = function() {
 			}
 		,
 			function() {
-				g_tagswitcherbar.activeItem = 3;
+				g_tagswitcherbar.activeItem = 3 - (properties.showLibraryTreeSwitch ? 0 : 1);
 				properties.tagMode = 3;
 				window.SetProperty("_PROPERTY: Tag Mode", properties.tagMode);
 				window.NotifyOthers("left_filter_state","genre");
@@ -1116,7 +1116,7 @@ oTagSwitcherBar = function() {
 	this.getImages();
 	this.on_init = function() {
 		this.setItems_infos();
-		this.activeItem = properties.tagMode+((properties.showLibraryTreeSwitch)?0:1);
+		this.activeItem = properties.tagMode - ((properties.showLibraryTreeSwitch)?0:1);
     };
 	this.on_init();
 
@@ -5555,7 +5555,7 @@ function on_notify_data(name, info) {
             break;
 		case "libraryFilter_tagMode":
 			if(properties.ParentName=="Library" && properties.tagMode != info){
-				g_tagswitcherbar.activeItem = info;
+				g_tagswitcherbar.activeItem = info - ((properties.showLibraryTreeSwitch)?0:1);
 				properties.tagMode = info;
 				window.SetProperty("_PROPERTY: Tag Mode", properties.tagMode);
 				switch(properties.tagMode) {
