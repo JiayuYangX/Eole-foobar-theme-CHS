@@ -79,6 +79,210 @@ var FocusOnNowPlaying=false;
 var Update_Required_function="";
 var randomStartTime = 0;
 
+// Album-art list tint: keep the cover's overall light/dark mood, but choose a usable color instead of blindly trusting its largest cluster.
+function coverTintHsl(r, g, b) {
+	var max = Math.max(r, g, b) / 255, min = Math.min(r, g, b) / 255;
+	var l = (max + min) / 2, d = max - min, h = 0, sat = 0;
+	if(d > 0) {
+		sat = d / (1 - Math.abs(2 * l - 1));
+		if(max === r / 255) h = ((g - b) / 255 / d % 6 + 6) % 6;
+		else if(max === g / 255) h = (b - r) / 255 / d + 2;
+		else h = (r - g) / 255 / d + 4;
+		h /= 6;
+	}
+	return {h:h, s:sat, l:l};
+}
+function readCoverTintPalette(image, maxColors) {
+	var list = [];
+	if(typeof image.GetColourSchemeJSONV2 === "function") {
+		try { list = JSON.parse(image.GetColourSchemeJSONV2(maxColors)) || []; } catch(e) { list = []; }
+	}
+	if(!list.length && typeof image.GetColourSchemeJSON === "function") {
+		try { list = JSON.parse(image.GetColourSchemeJSON(maxColors)) || []; } catch(e) { list = []; }
+	}
+	if(!list.length) {
+		try { list = (image.GetColourScheme(maxColors) || []).map(function(col) { return {col:col, freq:1}; }); } catch(e) { list = []; }
+	}
+	var palette = [];
+	for(var i = 0; i < list.length; i++) {
+		var entry = list[i], col = typeof entry === "number" ? entry : entry && entry.col;
+		if(typeof col !== "number") continue;
+		var r = getRed(col), g = getGreen(col), b = getBlue(col), hsl = coverTintHsl(r, g, b);
+		var freq = entry && typeof entry === "object" ? Number(entry.freq) : NaN;
+		if(!(freq > 0)) freq = 1;
+		var brightness = Math.sqrt(0.299 * r * r + 0.587 * g * g + 0.114 * b * b) / 255;
+		var high = Math.max(r, g, b), low = Math.min(r, g, b);
+		// Perceptual chroma (OKLab/OKLCH): stable for dark colors, unlike HSL saturation.
+		var lin = [r / 255, g / 255, b / 255];
+		for(var c = 0; c < 3; c++) lin[c] = lin[c] <= 0.04045 ? lin[c] / 12.92 : Math.pow((lin[c] + 0.055) / 1.055, 2.4);
+		var okL = Math.cbrt(0.4122214708 * lin[0] + 0.5363325363 * lin[1] + 0.0514459929 * lin[2]), okM = Math.cbrt(0.2119034982 * lin[0] + 0.6806995451 * lin[1] + 0.1073969566 * lin[2]), okS = Math.cbrt(0.0883024619 * lin[0] + 0.2817188376 * lin[1] + 0.6299787005 * lin[2]);
+		var okA = 1.9779984951 * okL - 2.428592205 * okM + 0.4505937099 * okS, okB = 0.0259040371 * okL + 0.7827717662 * okM - 0.808675766 * okS;
+		palette.push({r:r, g:g, b:b, h:hsl.h, s:hsl.s, l:hsl.l, purity:high > 0 ? (high - low) / high : 0, brightness:brightness, range:high - low, chroma:Math.sqrt(okA * okA + okB * okB), okHue:(Math.atan2(okB, okA) * 180 / Math.PI + 360) % 360, okLightness:0.2104542553 * okL + 0.793617785 * okM - 0.0040720468 * okS, okA:okA, okB:okB, freq:freq});
+	}
+	return palette;
+}
+function coverTintLuma(color) {
+	var c = [getRed(color) / 255, getGreen(color) / 255, getBlue(color) / 255];
+	for(var i = 0; i < 3; i++) c[i] = c[i] <= 0.04045 ? c[i] / 12.92 : Math.pow((c[i] + 0.055) / 1.055, 2.4);
+	return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+}
+function chooseCoverTint(image) {
+	var palette = readCoverTintPalette(image, 8), total = 0, tone = 0, best = null, strong = [], bestScore = 0;
+	for(var i = 0; i < palette.length; i++) { total += palette[i].freq; tone += palette[i].freq * palette[i].brightness; }
+	if(!palette.length || !(total > 0)) return null;
+	tone /= total;
+	// Low-key covers: when the palette is very dark and all of its clear chroma points in one circular hue direction, keep that hue in a common deep, gently saturated tone range. This is hue-agnostic and never adds a family the palette does not already have.
+	var lowKey = tone < 0.5, lowNeon = false, lowWeight = 0, lowChroma = 0, lowR = 0, lowG = 0, lowB = 0, hueX = 0, hueY = 0;
+	if(lowKey) {
+		for(var u = 0; u < palette.length; u++) {
+			var cp = palette[u];
+			if(cp.chroma < 0.03 || cp.freq / total < 0.01) continue;
+			if(cp.purity >= 0.80 && cp.s >= 0.80 && cp.freq / total >= 0.02) lowNeon = true;
+			var hueRad = cp.okHue * Math.PI / 180;
+			hueX += cp.freq * Math.cos(hueRad); hueY += cp.freq * Math.sin(hueRad);
+			lowWeight += cp.freq; lowChroma += cp.chroma * cp.freq; lowR += cp.r * cp.freq; lowG += cp.g * cp.freq; lowB += cp.b * cp.freq;
+		}
+		// Two equivalent cases: a very dark cover with any coherent color cue, or a muted mid/dark cover whose chroma is only a coherent accent family rather than a full chromatic palette.
+		var lowEvidence = lowWeight / total;
+		// A large neutral-black anchor also calls for the deep range: it is real darkness on the cover, not empty space to brighten a small highlight.
+		var blackAnchor = palette[0].chroma < 0.01 && palette[0].brightness < 0.05 && palette[0].freq / total >= 0.25;
+		var accentChroma = lowWeight > 0 ? lowChroma / lowWeight : 0;
+		// Muted mid/dark covers only follow their accent hue when that accent is actually chromatically strong; faint beige skin/light reflections should not stain the whole background.
+		if(!(tone <= 0.22 || (tone >= 0.30 && lowEvidence <= 0.30 && accentChroma >= 0.07) || (tone <= 0.30 && blackAnchor && lowEvidence >= 0.05))) lowKey = false;
+		if(lowKey && lowEvidence >= 0.05) {
+			var meanHueX = hueX / lowWeight, meanHueY = hueY / lowWeight, weightedHue = Math.atan2(meanHueY, meanHueX) * 180 / Math.PI; if(weightedHue < 0) weightedHue += 360;
+			for(var u = 0; u < palette.length && lowKey; u++) {
+				var cp = palette[u];
+				if(cp.chroma < 0.03 || cp.freq / total < 0.01) continue;
+				var hueDelta = Math.abs(cp.okHue - weightedHue) % 360; if(hueDelta > 180) hueDelta = 360 - hueDelta;
+				if(hueDelta > 45) lowKey = false;
+			}
+		}
+		else lowKey = false;
+		if(lowKey && !lowNeon) {
+			var lowBase = coverTintHsl(lowR / lowWeight, lowG / lowWeight, lowB / lowWeight);
+			var lowBack = HSL2RGB(lowBase.h * 100, 38, 24, "RGB");
+			return {h:lowBase.h * 100, s:38, l:24, lightBg:coverTintLuma(lowBack) > 0.20};
+		}
+	}
+	var familyMembers = [], familyFreq = 0, familyNeon = false, largestChromatic = 0;
+	for(var g = 0; g < palette.length; g++) {
+		var gm = palette[g], gmMutedDominant = gm === palette[0] && gm.brightness >= 0.08 && gm.range >= 8;
+		if(gm.freq / total < 0.02 || gm.s < 0.10 || (gm.range < 18 && !gmMutedDominant)) continue;
+		familyMembers.push(gm); familyFreq += gm.freq;
+		if(gm.freq / total > largestChromatic) largestChromatic = gm.freq / total;
+		if(gm.purity >= 0.80 && gm.s >= 0.80) familyNeon = true;
+	}
+	if(tone >= 0.35 && tone < 0.5 && familyMembers.length >= 4 && familyFreq / total >= 0.60 && largestChromatic < 0.30 && !familyNeon) {
+		var familyHues = [], familySMin = 1, familySMax = 0;
+		for(var g = 0; g < familyMembers.length; g++) {
+			familyHues.push(familyMembers[g].h * 360);
+			if(familyMembers[g].s < familySMin) familySMin = familyMembers[g].s;
+			if(familyMembers[g].s > familySMax) familySMax = familyMembers[g].s;
+		}
+		familyHues.sort(function(a, b) { return a - b; });
+		var largestHueGap = 360 - familyHues[familyHues.length - 1] + familyHues[0];
+		for(var g = 1; g < familyHues.length; g++) if(familyHues[g] - familyHues[g - 1] > largestHueGap) largestHueGap = familyHues[g] - familyHues[g - 1];
+		if(360 - largestHueGap <= 35 && familySMax - familySMin <= 0.40) {
+			var fr = 0, fg = 0, fb = 0;
+			for(var g = 0; g < familyMembers.length; g++) { fr += familyMembers[g].r * familyMembers[g].freq; fg += familyMembers[g].g * familyMembers[g].freq; fb += familyMembers[g].b * familyMembers[g].freq; }
+			fr /= familyFreq; fg /= familyFreq; fb /= familyFreq;
+			var consensusHsl = coverTintHsl(fr, fg, fb), consensusHigh = Math.max(fr, fg, fb), consensusLow = Math.min(fr, fg, fb);
+			var familyConsensus = {r:fr, g:fg, b:fb, h:consensusHsl.h, s:consensusHsl.s, l:consensusHsl.l, purity:consensusHigh > 0 ? (consensusHigh - consensusLow) / consensusHigh : 0, brightness:Math.sqrt(0.299 * fr * fr + 0.587 * fg * fg + 0.114 * fb * fb) / 255, range:consensusHigh - consensusLow, freq:familyFreq};
+		}
+	}
+	for(var j = 0; j < palette.length; j++) {
+		var p = palette[j];
+		// Ignore only tiny clusters, near-gray colors and noisy almost-black colors. Muted colors remain valid tint sources.
+		var mutedDominant = p === palette[0] && p.brightness >= 0.08 && p.range >= 8;
+		if(p.freq / total < 0.02 || p.s < 0.10 || (p.range < 18 && !mutedDominant) || p.chroma < 0.03) continue;
+		var score = Math.pow(p.freq / total, 0.75) * (0.35 + 0.65 * p.purity);
+		if(tone < 0.5 && p.brightness < 0.32 && (p !== palette[0] || (p.brightness >= 0.10 && p.purity >= 0.50) || (tone >= 0.30 && p.brightness < 0.10))) score *= Math.max(0.15, p.brightness / 0.32);
+		// On light covers, do not let a dark muddy cluster win and then get lifted into a different-looking pastel.
+		if(tone >= 0.5 && p.brightness < 0.55 && p.purity < 0.55) score *= Math.max(0.2, p.brightness / 0.55);
+		// On dark covers, a small but highly pure neon accent has strong visual salience; weight its actual brightness instead of silently replacing the winner later.
+		if(tone < 0.5 && p.purity >= 0.80 && p.s >= 0.80 && p.freq / total >= 0.02) score *= Math.pow(Math.max(0.15, p.brightness / 0.32), 1.3);
+		if(score > bestScore) { bestScore = score; best = p; }
+		if(p.purity >= 0.45 && p.brightness >= 0.24 && p.freq / total >= 0.04) strong.push(p);
+	}
+	if(typeof familyConsensus !== 'undefined') { best = familyConsensus; bestScore = 1; }
+	// Comparable, vivid clusters in clearly different hue families leave no single dominant color; keep the largest neutral instead.
+	var support = [], familyRGB = [], familyHasShade = [];
+	for(var m = 0; m < strong.length; m++) {
+		var member = strong[m], familyFreq = member.freq / total, familyWeight = member.freq, sumR = member.r * member.freq, sumG = member.g * member.freq, sumB = member.b * member.freq, extraFreq = 0;
+		// A darker continuous shade belongs to the same color family and strengthens it rather than acting as a separate competing color.
+		for(var d = 0; d < palette.length; d++) {
+			var shade = palette[d], shadeGap = Math.abs(shade.h - member.h) * 360;
+			if(shade !== member && shade.brightness < member.brightness && shade.purity >= 0.45 && shade.s >= 0.10 && (shade.range >= 18 || (shade === palette[0] && shade.brightness >= 0.08 && shade.range >= 8)) && Math.abs(shade.s - member.s) <= 0.12 && Math.min(shadeGap, 360 - shadeGap) <= 30 && !(shade.purity >= 0.45 && shade.brightness >= 0.24 && shade.freq / total >= 0.04)) { familyFreq += shade.freq / total; familyWeight += shade.freq; sumR += shade.r * shade.freq; sumG += shade.g * shade.freq; sumB += shade.b * shade.freq; extraFreq += shade.freq; }
+		}
+		support.push(familyFreq);
+		familyRGB.push({r:sumR / familyWeight, g:sumG / familyWeight, b:sumB / familyWeight});
+		familyHasShade.push(extraFreq >= member.freq);
+	}
+	var competing = false;
+	for(var m = 0; m < strong.length; m++) for(var n = m + 1; n < strong.length; n++) {
+		var a = strong[m], b = strong[n];
+		var balance = Math.min(support[m], support[n]) / Math.max(support[m], support[n]);
+		var hueGap = Math.abs(a.h - b.h) * 360;
+		if(balance >= 0.5 && Math.min(hueGap, 360 - hueGap) >= 90) competing = true;
+	}
+	var neutralShare = 0;
+	for(var q = 0; q < palette.length; q++) if(palette[q].chroma < 0.03 && palette[q].freq / total > neutralShare) neutralShare = palette[q].freq / total;
+	var chromaticMass = 0, chromaticWeight = 0;
+	for(var q = 0; q < palette.length; q++) if(palette[q].chroma >= 0.03) { chromaticMass += palette[q].freq / total * palette[q].chroma; chromaticWeight += palette[q].freq / total; }
+	var accentChromaMean = chromaticWeight > 0 ? chromaticMass / chromaticWeight : 0;
+	// A neutral backdrop with only faint color traces falls back to its own neutral tone instead of promoting weak warm/cool artifacts.
+	var neutralBackdrop = tone < 0.5 && palette[0].chroma < 0.03 && (chromaticMass < 0.008 || (accentChromaMean < 0.07 && chromaticMass < 0.012));
+	// A weak, chromatically incoherent accent should not elect one of its pieces or collapse to charcoal. Mix the whole muted palette by area in OKLab so the result is the cover's perceptual neutral composite.
+	if(neutralBackdrop && chromaticMass >= 0.008) {
+		var mixL = 0, mixA = 0, mixB = 0;
+		for(var x = 0; x < palette.length; x++) { var mx = palette[x], mw = mx.freq / total; mixL += mx.okLightness * mw; mixA += mx.okA * mw; mixB += mx.okB * mw; }
+		var ml = Math.pow(mixL + 0.3963377774 * mixA + 0.2158037573 * mixB, 3), mm = Math.pow(mixL - 0.1055613458 * mixA - 0.0638541728 * mixB, 3), ms = Math.pow(mixL - 0.0894841775 * mixA - 1.291485548 * mixB, 3);
+		var linearMix = [4.0767416621 * ml - 3.3077115913 * mm + 0.2309699292 * ms, -1.2684380046 * ml + 2.6097574011 * mm - 0.3413193965 * ms, -0.0041960863 * ml - 0.7034186147 * mm + 1.707614701 * ms];
+		var mixedRGB = [];
+		for(var x = 0; x < 3; x++) { var gv = linearMix[x], gamma = gv <= 0.0031308 ? 12.92 * gv : 1.055 * Math.pow(Math.max(0, gv), 1 / 2.4) - 0.055; mixedRGB.push(Math.max(0, Math.min(255, Math.round(255 * gamma)))); }
+		var mixedHsl = coverTintHsl(mixedRGB[0], mixedRGB[1], mixedRGB[2]), mixedBack = HSL2RGB(mixedHsl.h * 100, mixedHsl.s * 100, mixedHsl.l * 100, "RGB");
+		return {h:mixedHsl.h * 100, s:mixedHsl.s * 100, l:mixedHsl.l * 100, lightBg:coverTintLuma(mixedBack) > 0.20};
+	}
+	if(!best || neutralBackdrop || (competing && neutralShare >= 0.25)) {
+		// Fall back only when neutral is genuinely dominant, or there is no usable color at all.
+		var dominant = null;
+		for(var k = 0; k < palette.length; k++) if(palette[k].chroma < 0.03 && (!dominant || palette[k].freq > dominant.freq)) dominant = palette[k];
+		if(!dominant) dominant = palette[0];
+		var neutralH = dominant.h * 100, neutralS = dominant.s * 100, neutralL = dominant.l * 100;
+		// A dark neutral fallback keeps its own depth instead of snapping to pure black; dampen only its residual tint so gray/sepia backgrounds stay calm.
+		if(neutralL < 65) neutralS *= 0.40;
+		var neutralBack = HSL2RGB(neutralH, neutralS, neutralL, "RGB");
+		return {h:neutralH, s:neutralS, l:neutralL, lightBg:coverTintLuma(neutralBack) > 0.20};
+	}
+	// Use the frequency-weighted RGB of a continuous family when darker eligible shades contributed to the winning color.
+	var blended = null;
+	for(var f = 0; f < strong.length; f++) if(best === strong[f] && familyHasShade[f] && best.brightness < 0.40) blended = familyRGB[f];
+	var outH = best.h * 100, outS = best.s * 100, outL = best.l * 100;
+	if(blended) { var blendedHsl = coverTintHsl(blended.r, blended.g, blended.b); outH = blendedHsl.h * 100; outS = blendedHsl.s * 100; outL = blendedHsl.l * 100; }
+	// Perceived cover brightness (weighted HSP) chooses the readable zone: dark/mid covers end below about L41, bright covers above L72.
+	var bright = tone >= 0.5, share = best.freq / total;
+	// Hue-agnostic color paths: enough chroma, brightness, dominance and contrast decide which treatment a candidate receives.
+	var saturated = best.s >= 0.50 && best.brightness >= 0.40;
+	var dominantMidBright = bright && share >= 0.25 && best.s >= 0.32 && best.brightness >= 0.40;
+	var substantialDarkAccent = bright && share >= 0.20 && best.s >= 0.65 && best.purity >= 0.65 && best.brightness >= 0.15;
+	var dominantDeepColor = !bright && share >= 0.30 && best.s >= 0.65 && best.purity >= 0.70 && best.brightness >= 0.20;
+	var vividLight = tone >= 0.20 && (saturated || dominantMidBright || substantialDarkAccent || dominantDeepColor);
+	var neon = vividLight && !bright && best.brightness > 0.53 && best.purity >= 0.80 && best.s >= 0.80;
+	var hotLight = vividLight && !bright && !neon && best.brightness > 0.65;
+	var deepLight = vividLight && best.brightness < 0.53;
+	var minL = bright && !vividLight ? 72 + Math.min(1, (tone - 0.5) / 0.5) * 6 : 0;
+	var maxL = bright || vividLight ? 95 : 20 + tone * 36;
+	var mutedTint = best === palette[0] && best.range < 18;
+	var rawS = mutedTint ? outS * 0.40 : outS;
+	var vividS = neon ? rawS * 0.94 : (hotLight ? rawS * 0.88 : (deepLight ? rawS * 0.95 : rawS));
+	var naturalL = outL;
+	var h = outH, s = Math.min(neon ? 85 : (bright || vividLight ? 75 : 46), vividLight ? vividS : (bright ? rawS * 1.15 : rawS)), l = Math.max(minL, Math.min(maxL, neon ? Math.min(naturalL, 36) : (hotLight ? Math.min(naturalL, 44) : (deepLight ? Math.min(naturalL, 37) : naturalL))));
+	var back = HSL2RGB(h, s, l, "RGB");
+	var result = {h:h, s:s, l:l, lightBg:coverTintLuma(back) > 0.20};
+	return result;
+}
+
 var g_showlist = null;
 
 var g_genre_cache = null;
@@ -1529,36 +1733,18 @@ oShowList = function(parentPanelName) {
         if(!isImage(this.showlist_img)) this.setCover();
 		if(!isImage(this.showlist_img)) return;
 
-		if(properties.circleMode && !properties.CoverGridNoText)
-			image = brw.groups[this.idx].cover_img;
-		else
-			image = brw.groups[this.idx].cover_img_thumb;
-
-		image = this.showlist_img;
-
-		var colorScheme_array = image.GetColourScheme(1);
-
-		var tmp_HSL_colour = RGB2HSL(colorScheme_array[0]);
-
-		if(tmp_HSL_colour.S>70 && tmp_HSL_colour.L>40){
-			this.light_bg = true;
-			var new_H = tmp_HSL_colour.H;
-			var new_S = Math.min(85,tmp_HSL_colour.S);
-			var new_L = Math.min(96,tmp_HSL_colour.L+(100-tmp_HSL_colour.L)/3);
-			this.colorSchemeBack = HSL2RGB(new_H, new_S, new_L, "RGB");
-		} else if(tmp_HSL_colour.L>60) {
-			this.light_bg = true;
-			var new_H = tmp_HSL_colour.H;
-			var new_S = Math.min(85,tmp_HSL_colour.S);
-			var new_L = Math.min(96,tmp_HSL_colour.L);
-			this.colorSchemeBack = HSL2RGB(new_H, new_S, new_L, "RGB");
-		} else {
-			this.light_bg = false;
-			var new_H = tmp_HSL_colour.H;
-			var new_S = Math.min(70,tmp_HSL_colour.S);
-			var new_L = Math.min(30,tmp_HSL_colour.L);
-			this.colorSchemeBack = HSL2RGB(new_H, new_S, new_L, "RGB");
+		var tint = chooseCoverTint(this.showlist_img);
+		this.getColorSchemeFromImageDone = true;
+		if(!tint) {
+			this.light_bg = !properties.darklayout;
+			// showlist_bg can be a translucent wallpaper overlay in the album-art themes; cover-colored rows still need an opaque background.
+			this.colorSchemeBack = setAlpha(colors.showlist_bg, 255);
+			this.setColors();
+			return;
 		}
+		this.light_bg = tint.lightBg;
+		var new_H = tint.h, new_S = tint.s, new_L = tint.l;
+		this.colorSchemeBack = HSL2RGB(new_H, new_S, new_L, "RGB");
 		this.setColors();
 		if(properties.AlbumArtProgressbar && this.light_bg){
 			this.progressbar_color_bg_on = setAlpha(HSL2RGB(new_H, Math.min(new_S*0.45,100), Math.min(40,new_L*0.75), "RGB"),200);
@@ -1568,9 +1754,11 @@ oShowList = function(parentPanelName) {
 			this.progressbar_color_bg_on = HSL2RGB(new_H, Math.min(new_S*0.35,100), new_L+13, "RGB");
 		}
 		if(this.light_bg) {
-			this.colorSchemeTextFaded = HSL2RGB(new_H, Math.min(new_S*0.55,50), Math.min(30,new_L), "RGB");
+			if(new_L < 60) this.colorSchemeTextFaded = GetGrey(20);
+			else this.colorSchemeTextFaded = HSL2RGB(new_H, Math.min(new_S*0.55,50), Math.min(30,new_L), "RGB");
 		} else {
-			this.colorSchemeTextFaded = HSL2RGB(new_H, (new_L<10?Math.min(new_S*new_L/100,30):Math.min(new_S*0.65,15)), Math.max(70,new_L), "RGB");
+			if(new_L <= 45 && new_S > 50) this.colorSchemeTextFaded = GetGrey(210);
+			else this.colorSchemeTextFaded = HSL2RGB(new_H, (new_L<10?Math.min(new_S*new_L/100,30):Math.min(new_S*0.65,15)), Math.max(70,new_L), "RGB");
 			//Math.min(new_S*new_L/100,30)
 		}
 		this.getColorSchemeFromImageDone = true;
