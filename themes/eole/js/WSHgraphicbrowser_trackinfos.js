@@ -247,7 +247,7 @@ function chooseCoverTint(image) {
 	if(blended) { var blendedHsl = coverTintHsl(blended.r, blended.g, blended.b); outH = blendedHsl.h * 100; outS = blendedHsl.s * 100; outL = blendedHsl.l * 100; }
 	// Light-environment rule: substantial pale, low-chroma area turns a selected hue into a very light pastel close to white. This overrides dark-accent preservation: a pink-white background can match a bright white cover just as well as deep red does.
 	var lightMass = 0;
-	for(var lm = 0; lm < palette.length; lm++) if(palette[lm].okLightness >= 0.62 && palette[lm].chroma <= 0.09) lightMass += palette[lm].freq / total;
+	for(var lm = 0; lm < palette.length; lm++) if(palette[lm].okLightness >= 0.82 && palette[lm].chroma <= 0.06) lightMass += palette[lm].freq / total;
 	// Do not wash already-soft pastels or low-chroma midtone fields; pastelize deep saturated accents or bright illustrations with large pale area.
 	if(lightMass >= 0.20 && (outS >= 45 || lightMass < 0.40)) {
 		// Once the cover qualifies as a light pastel environment, converge all qualifying accents to one controlled soft-light band instead of washing them toward white as lightMass grows.
@@ -261,7 +261,7 @@ function chooseCoverTint(image) {
 	// A deep saturated accent on an otherwise bright cover keeps its depth too; mid-light muted fields stay natural.
 	if(bright && s > 50 && best.brightness < 0.53) l = Math.min(l, 20 + tone * 36);
 	// Bright covers whose selected accent is a soft low-chroma tint use the near-white pastel band; dominant midtone fields remain natural.
-	if(bright && share < 0.25 && s >= 15 && s <= 45) return coverTintHslResult(h, 22, 88);
+	if(lightMass >= 0.20 && bright && share < 0.25 && s >= 15 && s <= 45) return coverTintHslResult(h, 22, 88);
 	return coverTintHslResult(h, s, l);}
 
 
