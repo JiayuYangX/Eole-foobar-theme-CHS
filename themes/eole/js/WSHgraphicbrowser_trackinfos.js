@@ -165,6 +165,19 @@ function chooseCoverTint(image) {
 			return {h:lowBase.h * 100, s:38, l:24, lightBg:coverTintLuma(lowBack) > 0.20};
 		}
 	}
+	// A nearly black cover with several incompatible bright accent hues: the black is a stage, not a tint. Among sufficiently chromatic accents, coverage decides first (purity only breaks ties); brightness must not let a smaller highlight outweigh a larger vivid color area. Then apply the deep saturated-highlight treatment.
+	if(tone <= 0.22 && blackAnchor && palette[0].freq / total >= 0.40 && typeof familyConsensus === 'undefined') {
+		var emblem = null;
+		for(var e = 0; e < palette.length; e++) { var ep = palette[e]; if(ep.freq / total < 0.02 || ep.chroma < 0.03 || ep.purity < 0.45) continue; if(!emblem || ep.freq > emblem.freq || (ep.freq === emblem.freq && ep.purity > emblem.purity)) emblem = ep; }
+		if(emblem) {
+			// Large black areas mute the accent's chroma, not its readability: keep the winning hue bright enough to identify while avoiding raw vivid red.
+			var emblemS = 65, emblemL = 37, emblemHue = emblem.h * 100;
+			// The sampled highlight is magenta-leaning red (HSL ~348). When chroma is reduced, keeping that artificial HSL hue makes it look purple; rotate magenta-side reds toward warm pure red.
+			if(emblemHue >= 335 && emblemHue < 352) emblemHue = 0;
+			var emblemBack = HSL2RGB(emblemHue, emblemS, emblemL, "RGB");
+			return {h:emblemHue, s:emblemS, l:emblemL, lightBg:coverTintLuma(emblemBack) > 0.20};
+		}
+	}
 	var familyMembers = [], familyFreq = 0, familyNeon = false, largestChromatic = 0;
 	for(var g = 0; g < palette.length; g++) {
 		var gm = palette[g], gmMutedDominant = gm === palette[0] && gm.brightness >= 0.08 && gm.range >= 8;
@@ -173,18 +186,12 @@ function chooseCoverTint(image) {
 		if(gm.freq / total > largestChromatic) largestChromatic = gm.freq / total;
 		if(gm.purity >= 0.80 && gm.s >= 0.80) familyNeon = true;
 	}
-	if(tone >= 0.35 && tone < 0.5 && familyMembers.length >= 4 && familyFreq / total >= 0.60 && largestChromatic < 0.30 && !familyNeon) {
-		var familyHues = [], familySMin = 1, familySMax = 0;
-		for(var g = 0; g < familyMembers.length; g++) {
-			familyHues.push(familyMembers[g].h * 360);
-			if(familyMembers[g].s < familySMin) familySMin = familyMembers[g].s;
-			if(familyMembers[g].s > familySMax) familySMax = familyMembers[g].s;
-		}
-		familyHues.sort(function(a, b) { return a - b; });
-		var largestHueGap = 360 - familyHues[familyHues.length - 1] + familyHues[0];
-		for(var g = 1; g < familyHues.length; g++) if(familyHues[g] - familyHues[g - 1] > largestHueGap) largestHueGap = familyHues[g] - familyHues[g - 1];
-		if(360 - largestHueGap <= 35 && familySMax - familySMin <= 0.40) {
-			var fr = 0, fg = 0, fb = 0;
+	if(tone >= 0.25 && tone < 0.5 && familyMembers.length >= 3 && familyFreq / total >= 0.50 && largestChromatic < 0.35 && !familyNeon) {
+		// Perceptual continuity: order by OKLab lightness and measure the actual OKLab distance between neighbours. A gradual colour ramp has no large local gap; the old hue/saturation span windows are no longer needed.
+		var track = familyMembers.slice().sort(function(a, b) { return a.okLightness - b.okLightness; }), maxStep = 0;
+		for(var g = 1; g < track.length; g++) { var dl = track[g].okLightness - track[g-1].okLightness, da = track[g].okA - track[g-1].okA, db = track[g].okB - track[g-1].okB, step = Math.sqrt(dl*dl + da*da + db*db); if(step > maxStep) maxStep = step; }
+		if(maxStep <= 0.18) {
+		var fr = 0, fg = 0, fb = 0;
 			for(var g = 0; g < familyMembers.length; g++) { fr += familyMembers[g].r * familyMembers[g].freq; fg += familyMembers[g].g * familyMembers[g].freq; fb += familyMembers[g].b * familyMembers[g].freq; }
 			fr /= familyFreq; fg /= familyFreq; fb /= familyFreq;
 			var consensusHsl = coverTintHsl(fr, fg, fb), consensusHigh = Math.max(fr, fg, fb), consensusLow = Math.min(fr, fg, fb);
@@ -234,15 +241,27 @@ function chooseCoverTint(image) {
 	// A neutral backdrop with only faint color traces falls back to its own neutral tone instead of promoting weak warm/cool artifacts.
 	var neutralBackdrop = tone < 0.5 && palette[0].chroma < 0.03 && (chromaticMass < 0.008 || (accentChromaMean < 0.07 && chromaticMass < 0.012));
 	// A weak, chromatically incoherent accent should not elect one of its pieces or collapse to charcoal. Mix the whole muted palette by area in OKLab so the result is the cover's perceptual neutral composite.
-	if(neutralBackdrop && chromaticMass >= 0.008) {
+	if(neutralBackdrop) {
 		var mixL = 0, mixA = 0, mixB = 0;
 		for(var x = 0; x < palette.length; x++) { var mx = palette[x], mw = mx.freq / total; mixL += mx.okLightness * mw; mixA += mx.okA * mw; mixB += mx.okB * mw; }
+		if(Math.sqrt(mixA * mixA + mixB * mixB) >= 0.005) {
 		var ml = Math.pow(mixL + 0.3963377774 * mixA + 0.2158037573 * mixB, 3), mm = Math.pow(mixL - 0.1055613458 * mixA - 0.0638541728 * mixB, 3), ms = Math.pow(mixL - 0.0894841775 * mixA - 1.291485548 * mixB, 3);
 		var linearMix = [4.0767416621 * ml - 3.3077115913 * mm + 0.2309699292 * ms, -1.2684380046 * ml + 2.6097574011 * mm - 0.3413193965 * ms, -0.0041960863 * ml - 0.7034186147 * mm + 1.707614701 * ms];
 		var mixedRGB = [];
 		for(var x = 0; x < 3; x++) { var gv = linearMix[x], gamma = gv <= 0.0031308 ? 12.92 * gv : 1.055 * Math.pow(Math.max(0, gv), 1 / 2.4) - 0.055; mixedRGB.push(Math.max(0, Math.min(255, Math.round(255 * gamma)))); }
 		var mixedHsl = coverTintHsl(mixedRGB[0], mixedRGB[1], mixedRGB[2]), mixedBack = HSL2RGB(mixedHsl.h * 100, mixedHsl.s * 100, mixedHsl.l * 100, "RGB");
 		return {h:mixedHsl.h * 100, s:mixedHsl.s * 100, l:mixedHsl.l * 100, lightBg:coverTintLuma(mixedBack) > 0.20};
+		}
+	}
+	// In a truly multicoloured dark cover, a neutral shadow is only background, not a result colour. If clear chromatic clusters cover at least a quarter of the cover, preserve their combined hue in a deep muted rose/plum-like range instead of letting the darkest neutral veto the colour.
+	if(competing && neutralShare >= 0.25 && palette[0].brightness < 0.20) {
+		var colourArea = 0, colourR = 0, colourG = 0, colourB = 0;
+		for(var z = 0; z < palette.length; z++) { var zp = palette[z]; if(zp.chroma >= 0.03 && zp.freq / total >= 0.02) { colourArea += zp.freq / total; colourR += zp.r * zp.freq; colourG += zp.g * zp.freq; colourB += zp.b * zp.freq; } }
+		if(colourArea >= 0.25) {
+			var chromaticBase = coverTintHsl(colourR / (colourArea * total), colourG / (colourArea * total), colourB / (colourArea * total));
+			var chromaticBack = HSL2RGB(chromaticBase.h * 100, 32, 28, "RGB");
+			return {h:chromaticBase.h * 100, s:32, l:28, lightBg:coverTintLuma(chromaticBack) > 0.20};
+		}
 	}
 	if(!best || neutralBackdrop || (competing && neutralShare >= 0.25)) {
 		// Fall back only when neutral is genuinely dominant, or there is no usable color at all.
@@ -268,16 +287,29 @@ function chooseCoverTint(image) {
 	var substantialDarkAccent = bright && share >= 0.20 && best.s >= 0.65 && best.purity >= 0.65 && best.brightness >= 0.15;
 	var dominantDeepColor = !bright && share >= 0.30 && best.s >= 0.65 && best.purity >= 0.70 && best.brightness >= 0.20;
 	var vividLight = tone >= 0.20 && (saturated || dominantMidBright || substantialDarkAccent || dominantDeepColor);
-	var neon = vividLight && !bright && best.brightness > 0.53 && best.purity >= 0.80 && best.s >= 0.80;
-	var hotLight = vividLight && !bright && !neon && best.brightness > 0.65;
-	var deepLight = vividLight && best.brightness < 0.53;
+	// Continuous chroma/tone curve for vivid dark covers. Perceived brightness decides how much tempering is needed; HSV purity only modulates that same curve. There are no neon/hot/deep switches.
+	var purityDrive = Math.max(0, Math.min(1, (best.purity - 0.60) / 0.25));
+	var hotWeight = Math.max(0, Math.min(1, (best.brightness - 0.55) / 0.10));
+	var deepWeight = Math.max(0, Math.min(1, (0.60 - best.brightness) / 0.07));
 	var minL = bright && !vividLight ? 72 + Math.min(1, (tone - 0.5) / 0.5) * 6 : 0;
 	var maxL = bright || vividLight ? 95 : 20 + tone * 36;
 	var mutedTint = best === palette[0] && best.range < 18;
 	var rawS = mutedTint ? outS * 0.40 : outS;
-	var vividS = neon ? rawS * 0.94 : (hotLight ? rawS * 0.88 : (deepLight ? rawS * 0.95 : rawS));
+	var colorFactor = 1, lightCap = 96, saturationCap = bright || vividLight ? 75 : 46;
+	if(vividLight) {
+		if(!bright && hotWeight > 0) {
+			var hotSaturation = 0.88 + 0.065 * purityDrive;
+			colorFactor = 1 + (hotSaturation - 1) * hotWeight;
+			lightCap = 96 + ((44 - 8.75 * purityDrive) - 96) * hotWeight;
+			saturationCap = 75 + 10 * purityDrive * hotWeight;
+		} else if(deepWeight > 0) {
+			colorFactor = 1 - 0.05 * deepWeight;
+			lightCap = 96 + (37 - 96) * deepWeight;
+		}
+	}
 	var naturalL = outL;
-	var h = outH, s = Math.min(neon ? 85 : (bright || vividLight ? 75 : 46), vividLight ? vividS : (bright ? rawS * 1.15 : rawS)), l = Math.max(minL, Math.min(maxL, neon ? Math.min(naturalL, 36) : (hotLight ? Math.min(naturalL, 44) : (deepLight ? Math.min(naturalL, 37) : naturalL))));
+	var h = outH, s = Math.min(saturationCap, vividLight ? rawS * colorFactor : (bright ? rawS * 1.15 : rawS));
+	var l = Math.max(minL, Math.min(maxL, vividLight ? Math.min(naturalL, lightCap) : naturalL));
 	var back = HSL2RGB(h, s, l, "RGB");
 	var result = {h:h, s:s, l:l, lightBg:coverTintLuma(back) > 0.20};
 	return result;
