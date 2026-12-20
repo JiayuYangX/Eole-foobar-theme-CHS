@@ -148,8 +148,10 @@ function chooseCoverTint(image) {
 	var meanHue = Math.atan2(hueY, hueX) * 180 / Math.PI; if(meanHue < 0) meanHue += 360;
 	var coherent = chromaMass > 0 && Math.sqrt(hueX * hueX + hueY * hueY) / chromaMass >= 0.707;
 	for(var i = 0; i < ev.length && coherent; i++) { var dh = Math.abs(ev[i].okHue - meanHue); if(dh > 180) dh = 360 - dh; if(dh > 45) coherent = false; }
-	// If the cover is mostly a flat pure-black field with only a small coloured emblem, black is the background. A genuinely dark overall tone that is also neutral-dominant is not a tinted dark theme like the Halo OST covers.
-	if(palette[0].brightness < 0.03 && palette[0].chroma < 0.01 && palette[0].freq / total >= 0.50 && chromaMass < 0.015) return coverTintHslResult(0, 0, 0);
+	// Mostly-black fields with only a small coloured emblem stay black. Count the whole dark neutral field rather than requiring an exact RGB(0,0,0) cluster; dark, genuinely tinted covers have stronger chromatic evidence and do not qualify.
+	var darkNeutralMass = 0;
+	for(var dn = 0; dn < palette.length; dn++) if(palette[dn].brightness < 0.08 && palette[dn].chroma < 0.02) darkNeutralMass += palette[dn].freq / total;
+	if(darkNeutralMass >= 0.70 && chromaMass < 0.015) return coverTintHslResult(0, 0, 0);
 	var blackAnchor = palette[0].chroma < 0.01 && palette[0].brightness < 0.05 && palette[0].freq / total >= 0.25;
 	function evidenceColor() { var r = 0, g = 0, b = 0; for(var n = 0; n < ev.length; n++) { r += ev[n].r * ev[n].freq; g += ev[n].g * ev[n].freq; b += ev[n].b * ev[n].freq; } var sum = 0; for(var n = 0; n < ev.length; n++) sum += ev[n].freq; return coverTintHsl(r / sum, g / sum, b / sum); }
 	function deepResult(hue, sat) { return coverTintHslResult(hue * 100, sat, 24); }
