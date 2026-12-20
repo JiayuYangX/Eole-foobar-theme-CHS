@@ -154,8 +154,8 @@ let properties = [
 
 	['Double-Click Toggle', false, 'dblClickToggle'],
 	['Expand Lists', true, 'expandLists'],
-	['Fallback Text Biography: Heading|No Heading', 'Nothing Found|There is no biography to display', 'bioFallbackText'],
-	['Fallback Text Review: Heading|No Heading', 'Nothing Found|There is no review to display', 'revFallbackText'],
+	['Fallback Text Biography: Heading|No Heading', '未找到内容|暂无可显示的传记内容', 'bioFallbackText'],
+	['Fallback Text Review: Heading|No Heading', '未找到内容|暂无可显示的评论内容', 'revFallbackText'],
 
 	['Filmstrip Autofit', true, 'filmStripAutofit'],
 	['Filmstrip Cover Regular-0 Auto-Fill-1 Circular-2', 1, 'filmCoverStyle'],
@@ -190,10 +190,10 @@ let properties = [
 	['Heading Show Button Red Lfm', false, 'hdShowRedLfm'],
 	['Heading Show Title', true, 'hdShowTitle'],
 	['Heading Style', 2, 'headFontStyle'],
-	['Heading Title Format Album Review', '$if2(%BIO_ALBUMARTIST%,Artist Unknown) - $if2(%BIO_ALBUM%,Album Unknown)', 'revHeading'],
-	['Heading Title Format Biography', '$if2(%BIO_ARTIST%,Artist Unknown)', 'bioHeading'],
-	['Heading Title Format Track Review', '> $if2(%BIO_ARTIST%,Artist Unknown) - $if2(%BIO_TITLE%,Title Unknown)', 'trkHeading'],
-	['Heading Title Format Lyrics', '$if2(%BIO_ARTIST%,Artist Unknown) - $if2(%BIO_TITLE%,Title Unknown)', 'lyricHeading'],
+	['Heading Title Format Album Review', '$if2(%BIO_ALBUMARTIST%,未知艺术家) - $if2(%BIO_ALBUM%,未知专辑)', 'revHeading'],
+	['Heading Title Format Biography', '$if2(%BIO_ARTIST%,未知艺术家)', 'bioHeading'],
+	['Heading Title Format Track Review', '> $if2(%BIO_ARTIST%,未知艺术家) - $if2(%BIO_TITLE%,未知标题)', 'trkHeading'],
+	['Heading Title Format Lyrics', '$if2(%BIO_ARTIST%,未知艺术家) - $if2(%BIO_TITLE%,未知标题)', 'lyricHeading'],
 
 	['Highlight Heading Button', false, 'highlightHdBtn'],
 	['Highlight Heading Text', true, 'highlightHdText'],
@@ -350,7 +350,7 @@ let properties = [
 	['Stub Path Front [No TF Bar %profile% & %storage_folder%]', '', 'panelFrontStub'],
 	['Stub Path Icon [No TF Bar %profile% & %storage_folder%]', '', 'panelIconStub'],
 
-	['Subheading [Track Review] Title Format', '> $if2(%BIO_ARTIST%,Artist Unknown) - $if2(%BIO_TITLE%,Title Unknown)', 'trackSubHeading'],
+	['Subheading [Track Review] Title Format', '> $if2(%BIO_ARTIST%,未知艺术家) - $if2(%BIO_TITLE%,未知标题)', 'trackSubHeading'],
 	['Subheading Source Hide-0 Auto-1 Show-2', 1, 'sourceHeading'],
 	['Subheading Source Style', 4, 'sourceStyle'],
 	['Subheading Track Hide-0 Auto-1 Show-2', 1, 'trackHeading'],
@@ -439,6 +439,19 @@ let properties = [
 const ppt = new PanelProperties;
 ppt.init('auto', properties);
 properties = undefined;
+
+// CHS: localize the upstream English fallback defaults, including panels whose values were already saved in an older configuration.
+[
+	['bioFallbackText', 'Nothing Found|There is no biography to display'],
+	['revFallbackText', 'Nothing Found|There is no review to display'],
+	['revHeading', '$if2(%BIO_ALBUMARTIST%,Artist Unknown) - $if2(%BIO_ALBUM%,Album Unknown)'],
+	['bioHeading', '$if2(%BIO_ARTIST%,Artist Unknown)'],
+	['trkHeading', '> $if2(%BIO_ARTIST%,Artist Unknown) - $if2(%BIO_TITLE%,Title Unknown)'],
+	['lyricHeading', '$if2(%BIO_ARTIST%,Artist Unknown) - $if2(%BIO_TITLE%,Title Unknown)'],
+	['trackSubHeading', '> $if2(%BIO_ARTIST%,Artist Unknown) - $if2(%BIO_TITLE%,Title Unknown)']
+].forEach(([id, oldValue]) => {
+	if (ppt[id] === oldValue) ppt[id] = ppt[id + '_internal'].default_value;
+});
 
 if (ppt.get('Update Properties', true)) { // ~22.7.22
 	ppt.nmTxtReader7 = 'item properties';

@@ -676,8 +676,8 @@ class Images {
 					g.FillGradRect(-1, 0, sz + 5, sz, 90, ui.col.bg & 0xbbffffff, ui.col.bg, 1.0);
 				}
 				g.SetTextRenderingHint(3);
-				g.DrawString('NO', i == 2 ? font3 : font1, tcol & 0x25ffffff, 0, 0, sz, sz * 275 / 500, cc);
-				g.DrawString(['COVER', 'PHOTO', 'SELECTION'][i], i == 2 ? font4 : font2, tcol & 0x20ffffff, 0, sz * 166 / 500, sz, sz * 275 / 500, cc);
+				g.DrawString('无', i == 2 ? font3 : font1, tcol & 0x25ffffff, 0, 0, sz, sz * 275 / 500, cc);
+				g.DrawString(['封面', '照片', '选择'][i], i == 2 ? font4 : font2, tcol & 0x20ffffff, 0, sz * 166 / 500, sz, sz * 275 / 500, cc);
 				g.FillSolidRect((sz - 380) / 2, sz * 400 / 500, 380, 20, tcol & 0x15ffffff);
 			});
 			this.mask.circular = $.gr(500, 500, true, g => {
