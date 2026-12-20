@@ -4929,8 +4929,6 @@ function get_colors() {
 var images = Array();
 function get_images() {
 	var gb;
-	var w = treePx(18);
-	var reset_icon_color = properties.darklayout ? GetGrey(255) : GetGrey(0);
 
 	if(properties.darklayout) icon_theme_subfolder = "\\white";
 	else icon_theme_subfolder = "";
@@ -4962,34 +4960,11 @@ function get_images() {
 		gb.FillSolidRect(treePx(11),treePx(16),2,2,colors.normal_txt);
 	images.settings_hover.ReleaseGraphics(gb);
 
-	// Draw the reset cross directly at physical size with the same geometry and colors as the filter panels.
-	var resetIcon_off_size = treePx(5);
-	images.resetIcon_off = gdi.CreateImage(w, w);
-	gb = images.resetIcon_off.GetGraphics();
-		gb.SetSmoothingMode(2);
-		gb.DrawLine(resetIcon_off_size, resetIcon_off_size, w-resetIcon_off_size, w-resetIcon_off_size, 1.0, reset_icon_color);
-		gb.DrawLine(resetIcon_off_size, w-resetIcon_off_size, w-resetIcon_off_size, resetIcon_off_size, 1.0, reset_icon_color);
-		gb.SetSmoothingMode(0);
-	images.resetIcon_off.ReleaseGraphics(gb);
-
-	var resetIcon_ov_size = treePx(3);
-	images.resetIcon_ov = gdi.CreateImage(w, w);
-	gb = images.resetIcon_ov.GetGraphics();
-		gb.SetSmoothingMode(2);
-		gb.DrawLine(resetIcon_ov_size, resetIcon_ov_size, w-resetIcon_ov_size, w-resetIcon_ov_size, 1.0, reset_icon_color);
-		gb.DrawLine(resetIcon_ov_size, w-resetIcon_ov_size, w-resetIcon_ov_size, resetIcon_ov_size, 1.0, reset_icon_color);
-		gb.SetSmoothingMode(0);
-	images.resetIcon_ov.ReleaseGraphics(gb);
-
-	images.resetIcon_dn = gdi.CreateImage(w, w);
-	gb = images.resetIcon_dn.GetGraphics();
-		gb.SetSmoothingMode(2);
-		gb.DrawLine(resetIcon_off_size, resetIcon_off_size, w-resetIcon_off_size, w-resetIcon_off_size, 1.0, colors.reseticon_down);
-		gb.DrawLine(resetIcon_off_size, w-resetIcon_off_size, w-resetIcon_off_size, resetIcon_off_size, 1.0, colors.reseticon_down);
-		gb.SetSmoothingMode(0);
-	images.resetIcon_dn.ReleaseGraphics(gb);
-
-	reset_bt = new button(images.resetIcon_off, images.resetIcon_ov, images.resetIcon_dn,"reset_bt", "重置过滤");
+	// Reuse the shared DPI-native normal/hover/red-pressed icons used by the filter and playlist search controls.
+	reset_bt = createFilterClearButton(properties.darklayout, colors.reseticon_down, "reset_bt");
+	images.resetIcon_off = reset_bt.img[0];
+	images.resetIcon_ov = reset_bt.img[1];
+	images.resetIcon_dn = reset_bt.img[2];
 };
 function on_notify_data(name, info) {
     if (name === "side_panels_resized") { repaintSideResize(); return; }

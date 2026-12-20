@@ -2397,7 +2397,7 @@ function createFilterClearButton(dark, pressedColor, name) {
         image.ReleaseGraphics(gr);
         return image;
     }
-    return new button(raster(5, normalColor), raster(3, normalColor), raster(5, pressedColor), name, "Reset filter");
+    return new button(raster(5, normalColor), raster(3, normalColor), raster(5, pressedColor), name, "重置过滤");
 }
 
 function drawFilterClearButton(gr, resetButton, textX, y) {
