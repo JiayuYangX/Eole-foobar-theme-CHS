@@ -2782,7 +2782,7 @@ oBrowser = function(name) {
 											var progress_elapsed = (g_progress_seconds !== null && isFinite(g_progress_seconds)) ? g_progress_seconds : elapsed_seconds;
 											var ratio = Math.min(1, Math.max(0, progress_elapsed/total_seconds));
 											if(track_time_part == "ON AIR" || elapsed_seconds == "ON AIR") var current_size = properties.track_gradient_size+total_size-1;
-											else var current_size =  properties.track_gradient_size+total_size*ratio;
+											else var current_size =  properties.track_gradient_size+Math.round(total_size*ratio);
 											if(properties.doubleRowShowCover) var text_limit = current_size-34;
 											else var text_limit = current_size-23;
 											if(isNaN(current_size) || current_size<0) current_size = properties.track_gradient_size+total_size-1;
@@ -3143,7 +3143,7 @@ oBrowser = function(name) {
 											var progress_elapsed = (g_progress_seconds !== null && isFinite(g_progress_seconds)) ? g_progress_seconds : elapsed_seconds;
 											var ratio = Math.min(1, Math.max(0, progress_elapsed/total_seconds));
 											if(track_time_part == "ON AIR" || elapsed_seconds == "ON AIR") var current_size =  progress_start + total_size;
-											else var current_size =  progress_start + total_size*ratio;
+											else var current_size =  progress_start + Math.round(total_size*ratio);
 											if(isNaN(current_size) || current_size<0) current_size = progress_start + total_size;
 
 											if(properties.AlbumArtProgressbar) {

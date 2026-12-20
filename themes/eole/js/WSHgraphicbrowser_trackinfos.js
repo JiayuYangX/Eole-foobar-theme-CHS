@@ -1050,7 +1050,7 @@ oRow = function(metadb,itemIndex) {
 			if(this.length=="ON AIR") {
 				var current_size = track_gradient_size+total_size;
 				duration = '广播';
-			} else var current_size = track_gradient_size+total_size*ratio;
+			} else var current_size = track_gradient_size+Math.round(total_size*ratio);
 			if(isNaN(current_size) || current_size<0) current_size = track_gradient_size+total_size;
 		}
 		if(typeof brw.max_duration_length == 'undefined' || brw.max_duration_length==0) brw.max_duration_length = gr.CalcTextWidth("00:00:00", browserFonts.normal);
