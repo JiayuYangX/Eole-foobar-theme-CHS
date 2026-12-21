@@ -137,6 +137,27 @@ function coverTintResult(rgb) {
 	var hsl = coverTintHsl(rgb[0], rgb[1], rgb[2]), back = HSL2RGB(hsl.h * 100, hsl.s * 100, hsl.l * 100, "RGB");
 	return {h:hsl.h * 100, s:hsl.s * 100, l:hsl.l * 100, lightBg:coverTintLuma(back) > 0.20};
 }
+function coverTintNeutralMix(palette, total, light) {
+	// One neutral-substrate model for both ends: neutral area forms the actual base colour; the strongest small chromatic contributor is the dye. Dark substrates accept a little more dye so it stays visible on near-black; light substrates accept less so the result stays near-white. Mixing happens in OKLab, so a black base becomes a very dark tint and a white base becomes a pale tint with the same rule.
+	var baseW = 0, baseL = 0, baseA = 0, baseB = 0, accent = null, accentScore = 0;
+	for(var i = 0; i < palette.length; i++) {
+		var p = palette[i], w = p.freq / total, neutral = light ? p.okLightness >= 0.82 && p.chroma <= 0.06 : p.brightness < 0.08 && p.chroma < 0.02;
+		if(neutral) { baseW += w; baseL += w * p.okLightness; baseA += w * p.okA; baseB += w * p.okB; }
+		if(w >= 0.01 && p.chroma >= 0.03 && w * p.chroma > accentScore) { accentScore = w * p.chroma; accent = p; }
+	}
+	if(!(baseW > 0) || !accent) return null;
+	var baseMeanL = baseL / baseW, baseMeanA = baseA / baseW, baseMeanB = baseB / baseW;
+	// Same mixture on both ends. On a light base, chroma-proportional dye is enough. On a dark base the dye amount is raised to reach a very dark perceptual lightness, retaining only 17% of its chroma. Substrate lightness blends the two continuously.
+	var dyeGain = 0.90 + 0.03 * (1 - baseMeanL), alpha = Math.min(0.16, accent.chroma * dyeGain);
+	var lightL = (1 - alpha) * baseMeanL + alpha * accent.okLightness, lightA = (1 - alpha) * baseMeanA + alpha * accent.okA, lightB = (1 - alpha) * baseMeanB + alpha * accent.okB;
+	var targetDarkL = 0.10 + 0.055 * accent.okLightness, darkWeight = Math.max(0, Math.min(0.8, (targetDarkL - baseMeanL) / Math.max(0.001, accent.okLightness - baseMeanL)));
+	var darkL = (1 - darkWeight) * baseMeanL + darkWeight * accent.okLightness, darkA = (1 - darkWeight) * baseMeanA + darkWeight * accent.okA, darkB = (1 - darkWeight) * baseMeanB + darkWeight * accent.okB;
+	var darkChroma = Math.sqrt(darkA * darkA + darkB * darkB), targetDarkC = accent.chroma * 0.17; if(darkChroma > 0) { darkA *= targetDarkC / darkChroma; darkB *= targetDarkC / darkChroma; }
+	var darkInfluence = Math.max(0, Math.min(1, (0.55 - baseMeanL) / 0.40));
+	var mixL = lightL + (darkL - lightL) * darkInfluence, mixA = lightA + (darkA - lightA) * darkInfluence, mixB = lightB + (darkB - lightB) * darkInfluence;
+	var mixed = coverTintFromOkLab(mixL, mixA, mixB, true);
+	return mixed ? coverTintResult(mixed) : null;
+}
 function chooseCoverTint(image) {
 	var palette = readCoverTintPalette(image, 8), total = 0, tone = 0, best = null, strong = [], bestScore = 0;
 	for(var i = 0; i < palette.length; i++) { total += palette[i].freq; tone += palette[i].freq * palette[i].brightness; }
@@ -148,13 +169,9 @@ function chooseCoverTint(image) {
 	var meanHue = Math.atan2(hueY, hueX) * 180 / Math.PI; if(meanHue < 0) meanHue += 360;
 	var coherent = chromaMass > 0 && Math.sqrt(hueX * hueX + hueY * hueY) / chromaMass >= 0.707;
 	for(var i = 0; i < ev.length && coherent; i++) { var dh = Math.abs(ev[i].okHue - meanHue); if(dh > 180) dh = 360 - dh; if(dh > 45) coherent = false; }
-	// Mostly-black fields with only a small coloured emblem stay black. Count the whole dark neutral field rather than requiring an exact RGB(0,0,0) cluster; dark, genuinely tinted covers have stronger chromatic evidence and do not qualify.
-	var darkNeutralMass = 0, largestDarkNeutral = null;
-	for(var dn = 0; dn < palette.length; dn++) if(palette[dn].brightness < 0.08 && palette[dn].chroma < 0.02) {
-		darkNeutralMass += palette[dn].freq / total;
-		if(!largestDarkNeutral || palette[dn].freq > largestDarkNeutral.freq) largestDarkNeutral = palette[dn];
-	}
-	if(darkNeutralMass >= 0.70 && chromaMass < 0.015) return coverTintResult([largestDarkNeutral.r, largestDarkNeutral.g, largestDarkNeutral.b]);
+	// Neutral-accent mix: a dominant black/neutral field keeps its actual dark base and takes only a restrained amount of the strongest small accent as dye.
+	var darkNeutralMass = 0; for(var dn = 0; dn < palette.length; dn++) if(palette[dn].brightness < 0.08 && palette[dn].chroma < 0.02) darkNeutralMass += palette[dn].freq / total;
+	if(darkNeutralMass >= 0.80) { var darkMix = coverTintNeutralMix(palette, total, false); if(darkMix) return darkMix; }
 	var blackAnchor = palette[0].chroma < 0.01 && palette[0].brightness < 0.05 && palette[0].freq / total >= 0.25;
 	function evidenceColor() { var r = 0, g = 0, b = 0; for(var n = 0; n < ev.length; n++) { r += ev[n].r * ev[n].freq; g += ev[n].g * ev[n].freq; b += ev[n].b * ev[n].freq; } var sum = 0; for(var n = 0; n < ev.length; n++) sum += ev[n].freq; return coverTintHsl(r / sum, g / sum, b / sum); }
 	function deepResult(hue, sat) { return coverTintHslResult(hue * 100, sat, 24); }
@@ -252,26 +269,16 @@ function chooseCoverTint(image) {
 	for(var f = 0; f < strong.length; f++) if(best === strong[f] && families[f].shade >= strong[f].freq && best.brightness < 0.40) blended = families[f].rgb;
 	var outH = best.h * 100, outS = best.s * 100, outL = best.l * 100;
 	if(blended) { var blendedHsl = coverTintHsl(blended.r, blended.g, blended.b); outH = blendedHsl.h * 100; outS = blendedHsl.s * 100; outL = blendedHsl.l * 100; }
-	// Light-environment rule: substantial pale, low-chroma area turns a selected hue into a very light pastel close to white. This overrides dark-accent preservation: a pink-white background can match a bright white cover just as well as deep red does.
+	// The same neutral-substrate mixture handles a pale environment: enough genuinely near-white, low-chroma area selects the light neutral base. Dark-neutral environments were handled by the same helper above.
 	var lightMass = 0;
 	for(var lm = 0; lm < palette.length; lm++) if(palette[lm].okLightness >= 0.82 && palette[lm].chroma <= 0.06) lightMass += palette[lm].freq / total;
-	// Do not wash already-soft pastels or low-chroma midtone fields; pastelize deep saturated accents or bright illustrations with large pale area.
-	if(lightMass >= 0.20 && (outS >= 45 || lightMass < 0.40)) {
-		// Once the cover qualifies as a light pastel environment, converge all qualifying accents to one controlled soft-light band instead of washing them toward white as lightMass grows.
-		var pastelStrength = Math.max(0, Math.min(1, (lightMass - 0.20) / 0.10));
-		var pastelSat = 20 + 2 * pastelStrength, pastelLum = 89 - 1 * pastelStrength;
-		return coverTintHslResult(outH, pastelSat, pastelLum);
-	}
+	if(lightMass >= 0.20) { var lightMix = coverTintNeutralMix(palette, total, true); if(lightMix) return lightMix; }
 	var bright = tone >= 0.5, share = best.freq / total;
 	// Natural tone by default: keep the selected colour's own lightness and hue, cap only excess chroma, and deepen dark-cover selections with the common ceiling. Deep saturated colours need no separate vivid class.
 	var h = outH, s = Math.min(75, outS), l = bright ? outL : Math.min(outL, 20 + tone * 36);
 	// A deep saturated accent on an otherwise bright cover keeps its depth too; mid-light muted fields stay natural.
 	if(bright && s > 50 && best.brightness < 0.53) l = Math.min(l, 20 + tone * 36);
-	// Bright covers whose selected accent is a soft low-chroma tint use the near-white pastel band; dominant midtone fields remain natural.
-	if(lightMass >= 0.20 && bright && share < 0.25 && s >= 15 && s <= 45) return coverTintHslResult(h, 22, 88);
 	return coverTintHslResult(h, s, l);}
-
-
 
 var g_showlist = null;
 
