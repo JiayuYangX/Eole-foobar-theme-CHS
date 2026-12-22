@@ -150,12 +150,13 @@ function coverTintNeutralMix(palette, total, light) {
 	// Same mixture on both ends. On a light base, chroma-proportional dye is enough. On a dark base the dye amount is raised to reach a very dark perceptual lightness, retaining only 17% of its chroma. Substrate lightness blends the two continuously.
 	var dyeGain = 0.90 + 0.03 * (1 - baseMeanL), alpha = Math.min(0.16, accent.chroma * dyeGain);
 	var lightL = (1 - alpha) * baseMeanL + alpha * accent.okLightness, lightA = (1 - alpha) * baseMeanA + alpha * accent.okA, lightB = (1 - alpha) * baseMeanB + alpha * accent.okB;
-	var targetDarkL = 0.10 + 0.055 * accent.okLightness, darkWeight = Math.max(0, Math.min(0.8, (targetDarkL - baseMeanL) / Math.max(0.001, accent.okLightness - baseMeanL)));
+	var targetDarkL = 0.120 + 0.072 * accent.okLightness, darkWeight = Math.max(0, Math.min(0.8, (targetDarkL - baseMeanL) / Math.max(0.001, accent.okLightness - baseMeanL)));
 	var darkL = (1 - darkWeight) * baseMeanL + darkWeight * accent.okLightness, darkA = (1 - darkWeight) * baseMeanA + darkWeight * accent.okA, darkB = (1 - darkWeight) * baseMeanB + darkWeight * accent.okB;
-	var darkChroma = Math.sqrt(darkA * darkA + darkB * darkB), targetDarkC = accent.chroma * 0.17; if(darkChroma > 0) { darkA *= targetDarkC / darkChroma; darkB *= targetDarkC / darkChroma; }
+	var darkChroma = Math.sqrt(darkA * darkA + darkB * darkB), targetDarkC = accent.chroma * 0.24; if(darkChroma > 0) { darkA *= targetDarkC / darkChroma; darkB *= targetDarkC / darkChroma; }
 	var darkInfluence = Math.max(0, Math.min(1, (0.55 - baseMeanL) / 0.40));
 	var mixL = lightL + (darkL - lightL) * darkInfluence, mixA = lightA + (darkA - lightA) * darkInfluence, mixB = lightB + (darkB - lightB) * darkInfluence;
 	var mixed = coverTintFromOkLab(mixL, mixA, mixB, true);
+	if(mixed && darkInfluence > 0) for(var mc = 0; mc < 3; mc++) mixed[mc] = mixed[mc] >= 252 ? 255 : Math.round(mixed[mc] / 4) * 4;
 	return mixed ? coverTintResult(mixed) : null;
 }
 function chooseCoverTint(image) {
