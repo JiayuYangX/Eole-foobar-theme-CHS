@@ -59,6 +59,8 @@ var properties = {
 	bio_dark_theme: window.GetProperty("BIO dark theme", false),
 	bio_stick2darklayout: window.GetProperty("BIO stick to Dark layout",false),
 	lyrics_dark_theme: window.GetProperty("LYRICS dark theme", false),
+	lyrics_follow_background: window.GetProperty("LYRICS panel background follows theme", true),
+	lyrics_follow_text: window.GetProperty("LYRICS panel text follows theme", true),
 	visualization_dark_theme: window.GetProperty("VISUALIZATION dark theme", false),
 	minimode_dark_theme: window.GetProperty("MINIMODE dark theme", false),
 	show_visualization: window.GetProperty("_PROPERTY show visualization tab", true),
@@ -2058,6 +2060,13 @@ function draw_main_menu(x,y){
 	control_bar.AppendMenuItem(MF_STRING, 5105, "适应主面板颜色");
 	control_bar.CheckMenuItem(5101+globalProperties.colorsControls, true);
 
+	var lyrics_panel_colors = window.CreatePopupMenu();
+	lyrics_panel_colors.AppendMenuItem(MF_STRING, 5401, "背景颜色跟随深浅色");
+	lyrics_panel_colors.AppendMenuItem(MF_STRING, 5402, "文本颜色跟随深浅色");
+	lyrics_panel_colors.CheckMenuItem(5401, properties.lyrics_follow_background);
+	lyrics_panel_colors.CheckMenuItem(5402, properties.lyrics_follow_text);
+	lyrics_panel_colors.AppendTo(colors_menu, MF_STRING, "歌词面板");
+
 	colors_menu.AppendMenuItem(MF_STRING, 5301, "深浅色跟随 CUI 设置");
 	colors_menu.CheckMenuItem(5301, properties.darklayout_follow_cui);
 
@@ -2478,6 +2487,16 @@ function draw_main_menu(x,y){
 		properties.darklayout_follow_cui = !properties.darklayout_follow_cui;
 		window.SetProperty("_DISPLAY: Dark layout follow CUI", properties.darklayout_follow_cui);
 		on_colours_changed();
+		break;
+	case (idx == 5401):
+		properties.lyrics_follow_background = !properties.lyrics_follow_background;
+		window.SetProperty("LYRICS panel background follows theme", properties.lyrics_follow_background);
+		window.NotifyOthers("lyrics_follow_background", properties.lyrics_follow_background);
+		break;
+	case (idx == 5402):
+		properties.lyrics_follow_text = !properties.lyrics_follow_text;
+		window.SetProperty("LYRICS panel text follows theme", properties.lyrics_follow_text);
+		window.NotifyOthers("lyrics_follow_text", properties.lyrics_follow_text);
 		break;
     }
 
