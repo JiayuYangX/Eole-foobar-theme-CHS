@@ -2557,7 +2557,7 @@ Number.prototype.toHHMMSS = function () {
     return hours+minutes+':'+seconds;
 }
 String.prototype.toHHMMSS = function () {
-	if(this=='ON AIR') return this;
+	if(this=='广播') return this;
     var sec_num = parseInt(this, 10); // don't forget the second param
     var hours   = Math.floor(sec_num / 3600);
     var minutes = Math.floor((sec_num - (hours * 3600)) / 60);

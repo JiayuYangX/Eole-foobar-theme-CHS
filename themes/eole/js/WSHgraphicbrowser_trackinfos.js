@@ -1261,7 +1261,7 @@ oRow = function(metadb,itemIndex) {
 			var elapsed_seconds = g_seconds;
 			var progress_elapsed = (globalProperties.smoothProgress === true && g_progress_seconds !== null && isFinite(g_progress_seconds)) ? g_progress_seconds : elapsed_seconds;
 			var ratio = Math.min(1, Math.max(0, progress_elapsed/this.length_seconds));
-			if(this.length=="ON AIR") {
+			if(this.length=="广播") {
 				var current_size = track_gradient_size+total_size;
 				duration = '广播';
 			} else var current_size = track_gradient_size+Math.round(total_size*ratio);

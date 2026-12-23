@@ -876,7 +876,7 @@ function get_text(metadb) {
 			g_text_artist =  "";
 			if(!mini_controlbar.isActive() && properties.twoLinesDetails) g_text_second_line = properties.tf_custom_secondRow.Eval();
 		}
-		if(TimeTotal=="ON AIR") {
+		if(TimeTotal=="广播") {
 			if(!mini_controlbar.isActive() && properties.twoLinesDetails) g_text_second_line = metadb.RawPath;
 			else if(g_text_artist == "") g_text_artist = " -  "+metadb.RawPath;
 			g_text_title_prefix = "";
@@ -1197,7 +1197,7 @@ function on_mouse_lbtn_down(x,y,m){
 
 	var seekClick = is_hover_progress(x,y) && g_length_progress > 0;
 	//Time Display
-    if (!seekClick && is_hover_time_elapsed(x,y) && TimeTotalSeconds!="ON AIR") {
+    if (!seekClick && is_hover_time_elapsed(x,y) && TimeTotalSeconds!="广播") {
         window.SetProperty("Show remaining time",!properties.remaining_time);
         window.NotifyOthers("remaingingToggle",properties.remaining_time);
 		properties.remaining_time=!properties.remaining_time;
@@ -1327,8 +1327,8 @@ function on_mouse_move(x,y,m){
 			setVolume(x);	
 		}
 	}
-    var seekHover = is_hover_progress(x,y) && TimeTotalSeconds!="ON AIR";
-	if(!seekHover && !progress_vars.drag && is_hover_time_elapsed(x,y) && TimeTotalSeconds!="ON AIR"){
+    var seekHover = is_hover_progress(x,y) && TimeTotalSeconds!="广播";
+	if(!seekHover && !progress_vars.drag && is_hover_time_elapsed(x,y) && TimeTotalSeconds!="广播"){
 		if(g_cursor.getCursor()!=IDC_HAND){
 			g_cursor.setCursor(IDC_HAND,"time");
 		}
@@ -1838,7 +1838,7 @@ function evalTimeDisplayed(time,first_eval){
 	}
 	if(typeof time !== 'undefined' && time!=''){
 		TimeElapsed = time.toHHMMSS();
-		if(TimeTotalSeconds=="ON AIR") {
+		if(TimeTotalSeconds=="广播") {
 			TimeRemaining = TimeElapsed;
 		} else {
 			TimeRemaining = TimeTotalSeconds - time;

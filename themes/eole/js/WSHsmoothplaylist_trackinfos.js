@@ -171,7 +171,7 @@ var properties_common = {
     tf_artist: fb.TitleFormat("%artist%"),
     tf_albumartist: fb.TitleFormat("%album artist%"),
     tf_groupkey: fb.TitleFormat("$if2(%album%$ifgreater(%totaldiscs%,1,[' - 光碟 '%discnumber%],),$if(%length%,'?',%path%)) ^^ $if2(%album artist%,$if(%length%,'未知艺术家',%title%)) ^^ %discnumber% ## $if2(%artist%,$if(%length%,'未知艺术家',%path%)) ^^ %title% ^^ [%genre%] ^^ [%date%]"),
-    tf_track: fb.TitleFormat("%tracknumber% ^^ $if(%length%,%length%,ON AIR) ^^ $if2(" + (globalProperties.use_ratings_file_tags ? "$meta(rating)" : "%rating%") + ",0) ^^ %mood% ^^ " + tf_play_count + " ^^ %bitrate% ^^ %codec%"),
+    tf_track: fb.TitleFormat("%tracknumber% ^^ $if(%length%,%length%,'广播') ^^ $if2(" + (globalProperties.use_ratings_file_tags ? "$meta(rating)" : "%rating%") + ",0) ^^ %mood% ^^ " + tf_play_count + " ^^ %bitrate% ^^ %codec%"),
     tf_path: fb.TitleFormat("$directory_path(%path%)\\"),
     tf_time_remaining: fb.TitleFormat("$if(%length%,-%playback_time_remaining%,'广播')"),
     tf_elapsed_seconds: fb.TitleFormat("$if(%length%,%playback_time_seconds%,'广播')"),
@@ -2638,7 +2638,7 @@ oBrowser = function(name) {
                                 var track_title_part = arr_e[1];
                                 var track_time_part = arr_t[1];
                                 if(properties.showArtistAlways || !properties.showGroupHeaders || arr_e[0].toLowerCase() != arr_groupinfo[1].toLowerCase() || properties.doubleRowText) {
-                                    var track_artist_part = ((properties.doubleRowText || track_time_part == "ON AIR")?"":" - ")+arr_e[0]+add_infos;
+                                    var track_artist_part = ((properties.doubleRowText || track_time_part == "广播")?"":" - ")+arr_e[0]+add_infos;
                                 } else {
                                     var track_artist_part = " "+add_infos;
                                 };
@@ -2735,7 +2735,7 @@ oBrowser = function(name) {
 											} else this.rows[i].tooltip = false;
 										}
 
-                                        if(track_time_part == "ON AIR") {
+                                        if(track_time_part == "广播") {
                                             gr.GdiDrawText(g_radio_title, smoothFonts.normal, colors.normal_txt, tx+10, ay_1, tw-cColumns.track_time_part-15-(this.rows[i].rating_length+10), ah_1, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
                                             gr.GdiDrawText(g_radio_artist,smoothFonts.min1, colors.faded_txt, tx+10, ay_2, artist_text_w, ah_2, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
                                         } else {
@@ -2753,7 +2753,7 @@ oBrowser = function(name) {
 											if(total_seconds==0) total_seconds = 2
 											var progress_elapsed = (globalProperties.smoothProgress === true && g_progress_seconds !== null && isFinite(g_progress_seconds)) ? g_progress_seconds : elapsed_seconds;
 											var ratio = Math.min(1, Math.max(0, progress_elapsed/total_seconds));
-											if(track_time_part == "ON AIR" || elapsed_seconds == "ON AIR") var current_size = properties.track_gradient_size+total_size-1;
+											if(track_time_part == "广播" || elapsed_seconds == "广播") var current_size = properties.track_gradient_size+total_size-1;
 											else var current_size =  properties.track_gradient_size+Math.round(total_size*ratio);
 											if(properties.doubleRowShowCover) var text_limit = current_size-34;
 											else var text_limit = current_size-23;
@@ -2777,7 +2777,7 @@ oBrowser = function(name) {
 
 												gr.DrawImage(playingText, progress_x, ay, progress_w, ah, 0, 0, current_size+3, ah, 0, 255);
 												gr.DrawRect(ax+22-properties.track_gradient_size, ay, ax+current_size+6, ah-1,1,colors.albumartprogressbar_rectline)
-												if(track_time_part == "ON AIR") {
+												if(track_time_part == "广播") {
 													gr.GdiDrawText(g_radio_title, smoothFonts.normal, colors.albumartprogressbar_txt, tx+11, ay_1, Math.min(text_limit,tw-cColumns.track_time_part-15-this.rows[i].rating_length), ah_1, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_NOPREFIX);
 													gr.GdiDrawText((g_radio_artist!=""?g_radio_artist:track_artist_part), smoothFonts.italicmin1, colors.albumartprogressbar_txt, tx+11, ay_2, Math.min(text_limit,artist_text_w), ah_2, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_NOPREFIX);
 												} else {
@@ -3038,7 +3038,7 @@ oBrowser = function(name) {
 											gr.DrawRect(-1, ay, ww+2, ah-1, 1.0, colors.flash_rectline);
 										}
                                         //
-                                        if(track_time_part == "ON AIR") {
+                                        if(track_time_part == "广播") {
                                             if(g_radio_artist.length > 0) {
                                                 g_radio_artist_final = " - " + g_radio_artist;
                                             } else g_radio_artist_final = ""
@@ -3053,7 +3053,7 @@ oBrowser = function(name) {
                                         var tx = ax + cColumns.track_num_part;
                                         var tw = aw - cColumns.track_num_part;
 
-                                        if(track_time_part == "ON AIR") {
+                                        if(track_time_part == "广播") {
 											if(g_radio_title==""){
 												track_part1 = track_artist_part;
 											} else {
@@ -3091,14 +3091,14 @@ oBrowser = function(name) {
 
 										show_track_part2 = (tw-this.rows[i].track_part1-cColumns.track_time_part-5-(this.rows[i].rating_length+5)>13);
                                         if(this.rows[i].track_part1 > 0) {
-                                            if(track_time_part == "ON AIR") {
+                                            if(track_time_part == "广播") {
                                                 gr.GdiDrawText(track_part1, smoothFonts.normal, colors.normal_txt, tx+10, ay, tw-cColumns.track_time_part-15-(this.rows[i].rating_length+5), ah, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
                                             } else {
                                                 gr.GdiDrawText(track_part1, smoothFonts.normal, track_part1_color, tx+13, ay, tw-cColumns.track_time_part-15-(this.rows[i].rating_length+5), ah, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
                                             };
                                         };
 
-                                        if(track_time_part == "ON AIR") {
+                                        if(track_time_part == "广播") {
                                             gr.GdiDrawText(g_radio_artist_final, smoothFonts.normal, colors.faded_txt, tx+this.rows[i].artist_part_w+10, ay, tw-this.rows[i].artist_part_w-cColumns.track_time_part-5-(this.rows[i].rating_length+5), ah, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
                                         } else if(show_track_part2) {
                                             gr.GdiDrawText(track_part2, smoothFonts.lightmin1, colors.faded_txt, tx+this.rows[i].track_part1+8, ay, tw-this.rows[i].track_part1-cColumns.track_time_part-5-(this.rows[i].rating_length+5), ah, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
@@ -3114,7 +3114,7 @@ oBrowser = function(name) {
 											var total_seconds =  g_total_seconds;
 											var progress_elapsed = (globalProperties.smoothProgress === true && g_progress_seconds !== null && isFinite(g_progress_seconds)) ? g_progress_seconds : elapsed_seconds;
 											var ratio = Math.min(1, Math.max(0, progress_elapsed/total_seconds));
-											if(track_time_part == "ON AIR" || elapsed_seconds == "ON AIR") var current_size =  progress_start + total_size;
+											if(track_time_part == "广播" || elapsed_seconds == "广播") var current_size =  progress_start + total_size;
 											else var current_size =  progress_start + Math.round(total_size*ratio);
 											if(isNaN(current_size) || current_size<0) current_size = progress_start + total_size;
 
@@ -3135,7 +3135,7 @@ oBrowser = function(name) {
 												gr.DrawImage(playingText, progress_x, ay, progress_w, ah, 0, 0, current_size+3, ah, 0, 255);
 												gr.DrawRect(ax+22-properties.track_gradient_size, ay, ax+current_size+4, ah-1,1,colors.albumartprogressbar_rectline)
 
-												if(track_time_part == "ON AIR") {
+												if(track_time_part == "广播") {
 														gr.GdiDrawText(g_radio_title, smoothFonts.normal, colors.albumartprogressbar_txt, tx+13, ay, Math.min(current_size-35,tw-cColumns.track_time_part-15-this.rows[i].rating_length), ah, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_NOPREFIX);
 														//gr.GdiDrawText(g_radio_artist, smoothFonts.light, colors.albumartprogressbar_txt, tx+this.rows[i].artist_part_w+18, ay, Math.min(current_size-this.rows[i].artist_part_w-22,tw-this.rows[i].artist_part_w-cColumns.track_time_part-5-this.rows[i].rating_length), ah, DT_LEFT | DT_VCENTER | DT_CALCRECT | DT_NOPREFIX);
 												} else {
@@ -3196,7 +3196,7 @@ oBrowser = function(name) {
                                         var tx = ax + cColumns.track_num_part;
                                         var tw = aw - cColumns.track_num_part;
                                         gr.GdiDrawText(track_num_part, smoothFonts.light, colors.tracknumber_txt, ax+10, ay, cColumns.track_num_part, ah, DT_RIGHT | DT_VCENTER | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
-										if(track_time_part == "ON AIR"){
+										if(track_time_part == "广播"){
 											 track_part1 = track_artist_part;
 											 if(!isDefined(this.rows[i].track_part1)) this.rows[i].track_part1 = track_part1.length > 0 ? gr.CalcTextWidth(track_part1 + " - ", smoothFonts.normal) + 5 : 5;
 											 track_part2 = "";
@@ -6227,7 +6227,7 @@ function on_playback_pause(state) {
 function on_playback_dynamic_info_track() {
 	g_radio_title = TF.title.Eval(true);
 	g_radio_artist = TF.artist.Eval(true);
-	if(g_time_remaining=="ON AIR" || g_total_seconds=="ON AIR") {
+	if(g_time_remaining=="广播" || g_total_seconds=="广播") {
 		g_radio_title = g_radio_title + ((g_radio_artist.length>0)?' - '+g_radio_artist:'');
 		g_radio_artist = "";
 	}
@@ -6271,7 +6271,7 @@ function on_playback_new_track(metadb) {
 			brw.showNowPlaying();
 		}
 		g_total_seconds =  properties.tf_total_seconds.Eval(true);
-		if(g_total_seconds!="ON AIR") g_time_remaining = "-"+g_total_seconds.toHHMMSS();
+		if(g_total_seconds!="广播") g_time_remaining = "-"+g_total_seconds.toHHMMSS();
 		else {
 			g_time_remaining = "广播";
 			on_playback_dynamic_info_track();
@@ -6292,7 +6292,7 @@ function on_playback_time(time) {
 	g_elapsed_seconds = time;
 	if(globalProperties.smoothProgress === true && !g_progress_timer) startSmoothProgressTimer();
 	if(window.IsVisible && plman.PlayingPlaylist==g_active_playlist){
-		if(g_total_seconds>0 && g_total_seconds!="ON AIR"){
+		if(g_total_seconds>0 && g_total_seconds!="广播"){
 			g_time_remaining = g_total_seconds - time;
 			g_time_remaining = "-"+g_time_remaining.toHHMMSS();
 		} else {
