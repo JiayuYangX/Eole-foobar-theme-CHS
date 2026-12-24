@@ -4,7 +4,7 @@ Eole 是一款由社区维护的 [foobar2000](https://www.foobar2000.org) 主题
 
 ## 汉化说明
 
-本汉化版基于 [Eole-foobar-theme](https://github.com/Ottodix/Eole-foobar-theme) 的最新上游源码修改而来，替换了主题本体和专辑面板（Biography）中的界面字符串，并随仓库附带了汉化版组件。
+本汉化版基于 [Eole-foobar-theme](https://github.com/Ottodix/Eole-foobar-theme) 的最新上游源码修改而来，替换了主题本体和[简介面板（Biography）](https://github.com/Wil-B/Biography)中的界面字符串，并随仓库附带了汉化版组件。
 
 部分脚本依赖 foobar2000 的汉化菜单项才能正常工作，因此建议搭配 [Asion](https://www.cnblogs.com/asionwu) 的 foobar2000 汉化版使用；使用原版或其他汉化版本可能导致部分菜单命令及面板设置无法正常调用。
 
