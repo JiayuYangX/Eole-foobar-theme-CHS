@@ -3025,6 +3025,8 @@ function on_size(w, h) {
 		} else update_wallpaper = true;
 		update_size = false;
 		first_on_size = false;
+		// Repaint shortly after each resize so exposed pixels from a sibling panel are cleared while the host commits the new rectangle.
+		setTimeout(function() { window.Repaint(); }, 50);
 	} else update_size = true;
 }
 
