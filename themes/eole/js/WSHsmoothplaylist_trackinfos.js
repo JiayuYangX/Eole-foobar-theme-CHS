@@ -7126,7 +7126,7 @@ function on_drag_drop(action, x, y, mask) {
 		return;
 	}
     if(g_active_playlist >=0 && plman.IsAutoPlaylist(g_active_playlist)) {
-		if(g_dragndrop_drop_forbidden) fb.ShowPopupMessage("当前播放列表是自动生成的播放列表（自动播放列表）：无法手动添加音轨到自动播放列表中。", "错误");
+		if(g_dragndrop_drop_forbidden) fb.ShowPopupMessage("当前播放列表是智能列表：无法手动向智能列表添加音轨。", "错误");
         g_dragndrop_drop_forbidden = false;
 		action.Effect = 0;
         g_dragndrop_hover_playlistManager = false;

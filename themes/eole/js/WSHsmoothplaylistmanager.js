@@ -194,10 +194,10 @@ function renamePlaylist() {
 
 function CreateAutoPlaylist(pl_place, pl_name, query) {
 	try {
-		result = utils.InputBox(window.ID, "命名播放列表。", "创建新自动播放列表", "新建自动播放列表", true);
+		result = utils.InputBox(window.ID, "命名播放列表。", "创建新智能列表", "新建智能列表", true);
 		if (result){
 			if (result == "") {
-				plman.CreateAutoPlaylist(pl_place, "新建自动播放列表", query);
+				plman.CreateAutoPlaylist(pl_place, "新建智能列表", query);
 			} else plman.CreateAutoPlaylist(pl_place, result, query);
 			on_playlist_switch();
 			plman.ShowAutoPlaylistUI(plman.PlaylistCount-1);
@@ -1726,7 +1726,7 @@ oBrowser = function(name) {
             _newplaylist.AppendTo(_menu, (g_filterbox.inputbox.text.length > 0 ? MF_GRAYED | MF_DISABLED : MF_STRING), "添加...");
         };
         _newplaylist.AppendMenuItem(MF_STRING, 100, "新建播放列表");
-        _newplaylist.AppendMenuItem(MF_STRING, 101, "新建自动播放列表");
+        _newplaylist.AppendMenuItem(MF_STRING, 101, "新建智能列表");
         _autoplaylist.AppendTo(_newplaylist, MF_STRING, "预设播放列表");
         //_autoplaylist.AppendMenuItem(MF_STRING, 200, "Media Library (full)");
         _autoplaylist.AppendMenuItem(MF_STRING, 205, "历史记录（最近几周播放的音轨）");
@@ -1752,7 +1752,7 @@ oBrowser = function(name) {
 
             if(plman.IsAutoPlaylist(this.rows[id].idx)) {
                 _menu.AppendMenuItem(MF_SEPARATOR, 0, "");
-                _menu.AppendMenuItem(MF_STRING, 6, "自动播放列表属性...");
+                _menu.AppendMenuItem(MF_STRING, 6, "智能列表属性...");
                 _menu.AppendMenuItem(MF_STRING, 7, "转换为普通播放列表");
             };
 
@@ -3165,7 +3165,7 @@ function on_drag_drop(action, x, y, mask) {
             drop_done = true;
 			if(g_dragndrop_targetPlaylistId > -1 && brw.rows[g_dragndrop_targetPlaylistId].isAutoPlaylist) {
 				action.Effect = 0;
-				HtmlMsg("错误", "'"+plman.GetPlaylistName(g_dragndrop_targetPlaylistId)+" 是自动生成的播放列表（自动播放列表）。\n无法手动添加音轨到自动播放列表中", "确定");
+				HtmlMsg("错误", "'"+plman.GetPlaylistName(g_dragndrop_targetPlaylistId)+" 是智能列表。\n无法手动向智能列表添加音轨", "确定");
             } else if(g_dragndrop_targetPlaylistId > -1 && brw.rows[g_dragndrop_targetPlaylistId].idx>-1) {
                 action.Effect = 1;
                 action.Playlist = brw.rows[g_dragndrop_targetPlaylistId].idx;
