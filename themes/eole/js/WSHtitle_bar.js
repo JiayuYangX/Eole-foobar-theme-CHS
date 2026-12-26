@@ -70,7 +70,7 @@ var properties = {
 	wallpaperblurvalue: window.GetProperty("_DISPLAY: Wallpaper Blur Value", 1.05),
 	wallpaperdisplay: window.GetProperty("_DISPLAY: Wallpaper 0=Filling 1=Adjust 2=Stretch", 0),
 	darklayout: window.GetProperty("_DISPLAY: Dark layout", false),
-	darklayout_follow_cui: window.GetProperty("_DISPLAY: Dark layout follow CUI", false),
+	darklayout_follows_host: window.GetProperty("_DISPLAY: Dark layout follows host", false),
 	tracktitle_ontop: window.GetProperty("_DISPLAY: Track title", true),
 	tracktitle_format: window.GetProperty("_DISPLAY: Track title format", "[%artist%  -  ][%album%[  -  %tracknumber%] : ]%title%[  -  %date%]"),
 	showRightSidebarBtn: window.GetProperty("_DISPLAY: show right sidebar btn", true),
@@ -2067,8 +2067,8 @@ function draw_main_menu(x,y){
 	lyrics_panel_colors.CheckMenuItem(5402, properties.lyrics_follow_text);
 	lyrics_panel_colors.AppendTo(colors_menu, MF_STRING, "歌词面板");
 
-	colors_menu.AppendMenuItem(MF_STRING, 5301, "深浅色跟随 CUI 设置");
-	colors_menu.CheckMenuItem(5301, properties.darklayout_follow_cui);
+	colors_menu.AppendMenuItem(MF_STRING, 5301, "深浅色跟随宿主设置");
+	colors_menu.CheckMenuItem(5301, properties.darklayout_follows_host);
 
 	/*appearance_menu.AppendMenuItem(MF_STRING, 4025, "Enable disk cover cache");
 	appearance_menu.CheckMenuItem(4025, globalProperties.enableDiskCache);
@@ -2484,8 +2484,8 @@ function draw_main_menu(x,y){
 		window.Repaint();
         break;
 	case (idx == 5301):
-		properties.darklayout_follow_cui = !properties.darklayout_follow_cui;
-		window.SetProperty("_DISPLAY: Dark layout follow CUI", properties.darklayout_follow_cui);
+		properties.darklayout_follows_host = !properties.darklayout_follows_host;
+		window.SetProperty("_DISPLAY: Dark layout follows host", properties.darklayout_follows_host);
 		on_colours_changed();
 		break;
 	case (idx == 5401):
@@ -3228,6 +3228,10 @@ function on_init(){
 	g_genre_cache = new oGenreCache();
 	g_genre_cache.build_from_library();
 	g_uihacks.setFrameStyle(3);
+	if (window.InstanceType === 1) {
+		fb.Window.MainMenuHidden = true;
+		fb.Window.StatusBarHidden = true;
+	}
 	window.SetTimeout(function () {
 		// Columns UI can retain framed client dimensions after an in-place layout import.
 		if (fb.Window.IsMinimized || fb.Window.IsMaximized || fb.Window.Fullscreen || window.Width === fb.Window.Width) return;
@@ -3263,13 +3267,14 @@ function on_init(){
 on_init();
 
 function on_colours_changed() {
-	if (!properties.darklayout_follow_cui) return;
-    var col = window.GetColourCUI(3);
+	if (!properties.darklayout_follows_host) return;
+	var isDui = window.InstanceType === 1;
+    var col = isDui ? window.GetColourDUI(1) : window.GetColourCUI(3);
     var r = (col >> 16) & 0xFF;
     var g = (col >> 8) & 0xFF;
     var b = col & 0xFF;
-    var cuiDark = r + g + b < 383;
-    if (cuiDark !== properties.darklayout) {
+    var hostDark = r + g + b < 383;
+    if (hostDark !== properties.darklayout) {
         Lightswitch(true);
     }
 }
