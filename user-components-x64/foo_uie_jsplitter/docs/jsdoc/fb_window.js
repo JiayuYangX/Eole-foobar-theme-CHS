@@ -29,7 +29,7 @@
  *
  * If you intend to use these methods, uninstall such components first. Running them together may cause conflicting behavior and is not a supported configuration.
  * </div>
- * <b>Interactive sample:</b> <b>samples/basic/FbWindow.js</b> demonstrates frame styles, custom minimize/maximize/close buttons, Windows 11 Snap Layouts, pseudo-caption dragging, fullscreen, window geometry, size limits, and DUI-only menu/status-bar visibility.
+ * <b>Interactive sample:</b> <b>samples/basic/FbWindow.js</b> demonstrates frame styles, custom minimize/maximize/close buttons, Windows 11 Snap Layouts, pseudo-caption dragging, fullscreen, window geometry, monitor work areas, size limits, and DUI-only menu/status-bar visibility.
  *
  * @hideconstructor
  * @sourceFile ../../component/samples/basic/FbWindow.js
@@ -138,28 +138,26 @@ function FbWindow() {
     /**
      * Hides the foobar2000 main menu bar.
      * <br><br>
-     * Available only with Default User Interface (DUI). Reading or writing this property with Columns UI throws an error.
+     * Supported only with Default User Interface (DUI). With Columns UI (CUI), reading this property returns false and writing it has no effect.
      *
      * Sample button: <b>Hide menu</b> / <b>Show menu</b>.
      *
      * @sourceFile ../../component/samples/basic/FbWindow.js
      *
      * @type {boolean}
-     * @throws {Error} When Columns UI is active.
      */
     this.MainMenuHidden = false;
 
     /**
      * Hides the foobar2000 status bar.
      * <br><br>
-     * Available only with Default User Interface (DUI). Reading or writing this property with Columns UI throws an error.
+     * Supported only with Default User Interface (DUI). With Columns UI (CUI), reading this property returns false and writing it has no effect.
      *
      * Sample button: <b>Hide status bar</b> / <b>Show status bar</b>.
      *
      * @sourceFile ../../component/samples/basic/FbWindow.js
      *
      * @type {boolean}
-     * @throws {Error} When Columns UI is active.
      */
     this.StatusBarHidden = false;
 
@@ -236,6 +234,27 @@ function FbWindow() {
      * @type {number}
      */
     this.MaxHeight = 0;
+
+    /**
+     * Returns the current work area of the monitor containing the largest part of the main foobar2000 window.
+     * Windows uses the nearest monitor if the window is off-screen and the previous window rectangle if it is minimized.
+     *
+     * The work area excludes space reserved by the taskbar and other desktop toolbars, even in fullscreen mode.
+     * Coordinates use the same virtual desktop pixels as {@link FbWindow#Move Move}. X and Y can be negative.
+     * Each call returns a fresh snapshot. Query again after moving the window or changing the display configuration.
+     *
+     * Sample button: <b>Work area</b>.
+     *
+     * @sourceFile ../../component/samples/basic/FbWindow.js
+     * @return {?Object} An object with X, Y, Width and Height, or <b>null</b> if the main window or its work area is unavailable.
+     *
+     * @example
+     * const area = fb.Window.GetWorkArea();
+     * if (area) {
+     *     console.log(area.X, area.Y, area.Width, area.Height);
+     * }
+     */
+    this.GetWorkArea = function () { };
 
     /**
      * Moves and resizes the main foobar2000 window in one operation.

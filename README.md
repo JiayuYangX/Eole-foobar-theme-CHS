@@ -1,6 +1,6 @@
-# Eole Foobar 主题 — x64 HiDPI 简体中文版
+# Eole Foobar 主题 — HiDPI 简体中文版
 
-Eole 是一款由社区维护的 [foobar2000](https://www.foobar2000.org) 主题，本仓库提供的是它的简体中文版本。主题需要 64 位 foobar2000 2.26 或更高版本。安装时请参照[下方说明](#安装)。
+Eole 是一款由社区维护的 [foobar2000](https://www.foobar2000.org) 主题，本仓库提供的是它的简体中文版本。主题需要 foobar2000 2.26 或更高版本，支持 32 位和 64 位版本。安装时请参照[下方说明](#安装)。
 
 ## 汉化说明
 
@@ -20,7 +20,9 @@ Eole 是一款由社区维护的 [foobar2000](https://www.foobar2000.org) 主题
 
 1. 请先关闭 foobar2000。
 
-2. 下载[本仓库](https://github.com/JiayuYangX/Eole-foobar-theme-CHS)的压缩包，将其中的 `user-components-x64`、`themes` 和 `milkdrop2` 文件夹复制到 foobar2000 的配置目录。
+2. 下载[本仓库](https://github.com/JiayuYangX/Eole-foobar-theme-CHS)的压缩包，将对应的文件夹复制到 foobar2000 的配置目录（`themes` 和 `milkdrop2`，以及对应架构的组件文件夹）：
+   - 64 位 foobar2000：`user-components-x64`
+   - 32 位 foobar2000：`user-components`
    - 标准安装的配置目录位于 `%AppData%\foobar2000` 或 `%AppData%\foobar2000-v2`。
    - 便携版的配置目录为安装目录下的 `profile` 文件夹。
 

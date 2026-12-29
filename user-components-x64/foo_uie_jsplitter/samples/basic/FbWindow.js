@@ -32,13 +32,7 @@ let message = 'Select NoCaption or NoBorder to try Snap Layouts (Windows 11).';
 let contentBottom = 0;
 
 function isDUI() {
-    // MainMenuHidden/StatusBarHidden are not available in Columns UI.
-    try {
-        void host.MainMenuHidden;
-        return true;
-    } catch (_) {
-        return false;
-    }
+    return window.InstanceType === UIInstanceType.DefaultUI;
 }
 
 function addButton(id, text, x, y, w, h = 36) {
@@ -144,7 +138,8 @@ function layout() {
         { id: 'maxSize', text: 'Max 1400x800', w: 158 },
         { id: 'resetLimits', text: 'Clear limits', w: 120 },
         { id: 'moveLeft', text: 'Move -40', w: 110 },
-        { id: 'moveRight', text: 'Move +40', w: 110 }
+        { id: 'moveRight', text: 'Move +40', w: 110 },
+        { id: 'workArea', text: 'Work area', w: 120 }
     ], y);
     contentBottom = y;
 }
@@ -237,6 +232,13 @@ function activate(id) {
                 host.MinWidth = host.MinHeight = 0;
                 host.MaxWidth = host.MaxHeight = 0;
                 break;
+            case 'workArea': {
+                const area = host.GetWorkArea();
+                setMessage(area
+                    ? `Work area  ${area.Width}x${area.Height}  at (${area.X}, ${area.Y})`
+                    : 'Work area unavailable');
+                return;
+            }
             case 'moveLeft': host.Move(host.X - 40, host.Y, host.Width, host.Height); break;
             case 'moveRight': host.Move(host.X + 40, host.Y, host.Width, host.Height); break;
         }

@@ -11,7 +11,7 @@
 // The dB magnitude scale is relative to the FFT output; it is not a calibrated
 // dBFS meter.
 
-vis.UpdateIntervalMs = 16; // Default: 16 ms; allowed: unsigned integer 1..4294967295 ms.
+vis.UpdateIntervalMs = 16; // Engine update interval. Default: 16 ms; allowed: unsigned integer 1..4294967295 ms.
 
 // Default colors are resolved from the current DUI/CUI text color.
 const textColor = window.InstanceType === UIInstanceType.DefaultUI ?
@@ -22,10 +22,13 @@ const backgroundColor = window.InstanceType === UIInstanceType.DefaultUI ?
     window.GetColourDUI(ColourTypeDUI.background) : window.GetColourCUI(ColourTypeCUI.background);
 
 const spectrum = vis.Create(VisSourceType.Spectrum, {
-        
+        active: false, // Start analysis only when the panel has a visible area.
         channel: "mix", // Default: "mix"; also accepts a vis.AudioFormat channel name or unsigned PCM index.
 
         fftSize: 4096, // Default: 4096; allowed: power of two, 256..16384.
+        fftWindow: "nuttall4b", // Default: "nuttall4b"; allowed: "nuttall4b" or "hann". FFT window function.
+        fftWindowDurationMs: 0, // Default: 0; allowed: integer 0..2000 ms (0 = automatic). Shorter PCM windows are zero-padded to fftSize.
+        fftRateDivisor: 1, // Default: 1; allowed: integer 1..64. FFT every N engine ticks; dynamics update every tick.
         bands: 64, // Default: 64; allowed: integer 4..4096.
 
         minFrequency: 40, // Default: 40 Hz; allowed: 0 < value < maxFrequency.
@@ -69,4 +72,27 @@ function on_paint(gr) {
     if (w > 0 && h > 0) spectrum.Draw(gr, 0, 0, w, h);
 }
 
-setInterval(() => window.Repaint(), 33);
+let frameTimer = null;
+
+function updateActivity(visible) {
+    const active = visible && window.Width > 0 && window.Height > 0;
+    if (spectrum.Active === active) return;
+    spectrum.Active = active;
+    if (active) {
+        frameTimer = setInterval(() => window.Repaint(), 33);
+        window.Repaint();
+    } else {
+        clearInterval(frameTimer);
+        frameTimer = null;
+    }
+}
+
+function on_visibility_changed(visible) {
+    updateActivity(visible);
+}
+
+function on_size() {
+    updateActivity(window.IsVisible);
+}
+
+updateActivity(window.IsVisible);
