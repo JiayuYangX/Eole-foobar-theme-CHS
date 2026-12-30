@@ -52,7 +52,7 @@ class PopUpBox {
 
 	input(title, msg, ok_callback, input, def) {
 		utils.ShowHtmlDialog(0, this.inputHtmlCode, {
-			data: [title, msg, 'Cancel', ok_callback, input, def]
+			data: [title, msg, '取消', ok_callback, input, def]
 		});
 	}
 	
@@ -88,19 +88,19 @@ class PopUpBox {
 
 		ppt.isHtmlDialogSupported = this.soFeat.gecko && this.soFeat.clipboard || this.isIEInstalled() ? 1 : 0;
 		if (!ppt.isHtmlDialogSupported) {
-		const caption = 'Show HTML Dialog';
+		const caption = '显示 HTML 对话框';
 			const prompt = 
-`A feature check indicates that Spider Monkey Panel show html dialog isn't supported by the current operating system.
+`功能检查显示，当前操作系统不支持 Spider Monkey Panel 的 HTML 对话框功能。
 
-This is used to display options. The console will show alternatives on closing this dialog.
+此功能用于显示选项。关闭此对话框后，控制台会显示备选方案。
 
-Occassionally, the feature check may give the wrong answer.
+有时功能检查可能会给出错误结果。
 
-If you're using windows and have Internet Explorer support it should work, so enter 1 and press OK.
+如果您使用的是 Windows，并且系统支持 Internet Explorer，那么该功能应该可以正常工作，请输入 1 并按“确定”。
 
-The setting is saved in panel properties as the first item and can be changed there later.
+此设置会作为第一项保存在面板属性中，之后也可以在那里更改。
 
-Supported-1; unsupported-0`;
+支持：请输入 1；不支持：请输入 0。`;
 			let ns = '';
 			let status = 'ok'
 			try {

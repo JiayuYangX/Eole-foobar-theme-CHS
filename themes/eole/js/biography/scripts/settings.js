@@ -654,9 +654,9 @@ class Settings {
 						else tag.write(handles);
 					}
 				}
-				const caption = 'Tag Files:';
-				const prompt = handles.Count < 2000 ? `Update ${handles.Count} ${handles.Count > 1 ? 'tracks' : 'track'}.\n\nContinue?` : `Update ${handles.Count} tracks.\n\nADVISORY: This operation analyses a lot of data.\n\nContinue?`;
-				const wsh = popUpBox.isHtmlDialogSupported() ? popUpBox.confirm(caption, prompt, 'OK', 'Cancel', '', '', continue_confirmation) : true;
+				const caption = '写入文件标签：';
+				const prompt = handles.Count < 2000 ? `将更新 ${handles.Count} 条音轨。\n\n是否继续？` : `将更新 ${handles.Count} 条音轨。\n\n注意：此操作需要分析大量数据。\n\n是否继续？`;
+				const wsh = popUpBox.isHtmlDialogSupported() ? popUpBox.confirm(caption, prompt, '确定', '取消', '', '', continue_confirmation) : true;
 				if (wsh) continue_confirmation('ok', $.wshPopup(prompt, caption));
 				break;
 			}

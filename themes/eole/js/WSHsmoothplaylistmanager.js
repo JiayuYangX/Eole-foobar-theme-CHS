@@ -244,7 +244,7 @@ function DeletePlaylist(delete_pid) {
 	};
 
 	parsed_tabname = plman.GetPlaylistName(delete_pid);
-	HtmlDialog("删除播放列表", "删除播放列表 '"+parsed_tabname+"'吗？", '是', '否', delete_confirmation);
+	HtmlDialog("删除播放列表", "是否删除播放列表 '"+parsed_tabname+"' ？", '是', '否', delete_confirmation);
 }
 /*
 ===================================================================================================

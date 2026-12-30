@@ -452,9 +452,9 @@ class Panel {
 				ns = input;
 			}
 		}
-		const caption = 'Create New Layout';
-		const prompt = 'This copies the current layout style & saves it to the entered name\n\nThe copy is in freestyle format that offers fully flexible drag style positioning of image & text boxes + overlay effects\n\nContinue?';
-		const fallback = popUpBox.isHtmlDialogSupported() ? popUpBox.input(caption, prompt, ok_callback, '', 'My Style') : true;
+		const caption = '创建新样式';
+		const prompt = '将复制当前布局样式，并以输入的名称保存。\n\n副本采用自由式格式，可自由拖动图像和文本框，并支持叠加效果。\n\n是否继续？';
+		const fallback = popUpBox.isHtmlDialogSupported() ? popUpBox.input(caption, prompt, ok_callback, '', '我的样式') : true;
 		if (fallback) {
 			try {
 				ns = utils.InputBox(0, prompt, caption, 'My Style', true);
@@ -591,9 +591,9 @@ class Panel {
 				else filmStrip.set(ppt.filmStripPos);
 			}
 		}
-		const caption = 'Delete Current Style';
-		const prompt = 'Delete: ' + this.style.name[n] + '\n\nStyle will be set to top';
-		const wsh = popUpBox.isHtmlDialogSupported() ? popUpBox.confirm(caption, prompt, 'OK', 'Cancel', '', '', continue_confirmation) : true;
+		const caption = '删除当前样式';
+		const prompt = '删除：' + this.style.name[n] + '\n\n删除后，当前样式将切换为“顶部”。';
+		const wsh = popUpBox.isHtmlDialogSupported() ? popUpBox.confirm(caption, prompt, '确定', '取消', '', '', continue_confirmation) : true;
 		if (wsh) continue_confirmation('ok', $.wshPopup(prompt, caption));
 	}
 
@@ -643,9 +643,9 @@ class Panel {
 				window.NotifyOthers('bio_customStyle', JSON.stringify(this.style.free[n - 6]));
 			}
 		}
-		const caption = 'Export Current Style To Other Biography Panels';
-		const prompt = 'Export: ' + this.style.name[n];
-		const wsh = popUpBox.isHtmlDialogSupported() ? popUpBox.confirm(caption, prompt, 'OK', 'Cancel', '', '', continue_confirmation) : true;
+		const caption = '将当前样式导出到其他简介面板';
+		const prompt = '导出：' + this.style.name[n];
+		const wsh = popUpBox.isHtmlDialogSupported() ? popUpBox.confirm(caption, prompt, '确定', '取消', '', '', continue_confirmation) : true;
 		if (wsh) continue_confirmation('ok', $.wshPopup(prompt, caption));
 	}
 
@@ -1202,8 +1202,8 @@ class Panel {
 				window.Repaint();
 			}
 		}
-		const caption = 'Rename Current Style';
-		const prompt = 'Rename style: ' + this.style.name[n] + '\n\nEnter new name\n\nContinue?';
+		const caption = '重命名当前样式';
+		const prompt = '重命名样式：' + this.style.name[n] + '\n\n请输入新名称\n\n是否继续？';
 		const fallback = popUpBox.isHtmlDialogSupported() ? popUpBox.input(caption, prompt, ok_callback, '', this.style.name[n]) : true;
 		if (fallback) {
 			let ns = '';
@@ -1255,9 +1255,9 @@ class Panel {
 				txt.refresh(3);
 			}
 		}
-		const caption = 'Reset Current Style';
-		const prompt = 'Reset to Default ' + (ppt.style < 5 ? this.style.name[n] : 'Overlay') + ' Style.\n\nContinue?'
-		const wsh = popUpBox.isHtmlDialogSupported() ? popUpBox.confirm(caption, prompt, 'OK', 'Cancel', '', '', continue_confirmation) : true;
+		const caption = '重置当前样式';
+		const prompt = '将当前样式重置为默认的“' + (ppt.style < 5 ? this.style.name[n] : '叠加') + '”样式。\n\n是否继续？'
+		const wsh = popUpBox.isHtmlDialogSupported() ? popUpBox.confirm(caption, prompt, '确定', '取消', '', '', continue_confirmation) : true;
 		if (wsh) continue_confirmation('ok', $.wshPopup(prompt, caption));
 	}
 

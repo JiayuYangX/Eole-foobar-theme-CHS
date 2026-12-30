@@ -1955,7 +1955,7 @@
 			}
 
 			window.btn_reset.onclick = function () {
-				var msg = cur.tab == 'PanelCfg' ? '将面板设置重置为默认值\n继续？' : '将服务器设置重置为默认值\n\n原始（'+  cfg.cfgBaseName +'.cfg）将备份\n\n继续？';
+				var msg = cur.tab == 'PanelCfg' ? '将面板设置重置为默认值\n是否继续？' : '将服务器设置重置为默认值\n\n原始（'+  cfg.cfgBaseName +'.cfg）将备份\n\n是否继续？';
 				var r = window.confirm(msg);
 				if (r == true) {
 					var new_cur = JSON.stringify(cur);

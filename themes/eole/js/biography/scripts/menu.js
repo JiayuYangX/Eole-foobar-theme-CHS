@@ -119,7 +119,7 @@ class MenuItems {
 		this.docTxt = '';
 		this.handles = new FbMetadbHandleList();
 		this.openName = [];
-		this.popUpTitle = 'Missing Data:';
+		this.popUpTitle = '缺少数据：';
 		this.right_up = false;
 		this.shift = false;
 		this.sources = [];
@@ -928,7 +928,7 @@ class MenuItems {
 		}
 		const caption = this.popUpTitle;
 		const prompt = this.popUpText(n2, n3);
-		const wsh = popUpBox.isHtmlDialogSupported() ? popUpBox.confirm(caption, prompt, 'OK', 'Cancel', '', '', continue_confirmation) : true;
+		const wsh = popUpBox.isHtmlDialogSupported() ? popUpBox.confirm(caption, prompt, '确定', '取消', '', '', continue_confirmation) : true;
 		if (wsh) continue_confirmation('ok', $.wshPopup(prompt, caption));
 	}
 
@@ -961,7 +961,7 @@ class MenuItems {
 		}
 		const caption = this.popUpTitle;
 		const prompt = this.popUpText(n2, n3);
-		const wsh = popUpBox.isHtmlDialogSupported() ? popUpBox.confirm(caption, prompt, 'OK', 'Cancel', '', '', continue_confirmation) : true;
+		const wsh = popUpBox.isHtmlDialogSupported() ? popUpBox.confirm(caption, prompt, '确定', '取消', '', '', continue_confirmation) : true;
 		if (wsh) continue_confirmation('ok', $.wshPopup(prompt, caption));
 	}
 
@@ -1005,7 +1005,7 @@ class MenuItems {
 		}
 		const caption = this.popUpTitle;
 		const prompt = this.popUpText(n2, n3);
-		const wsh = popUpBox.isHtmlDialogSupported() ? popUpBox.confirm(caption, prompt, 'OK', 'Cancel', '', '', continue_confirmation) : true;
+		const wsh = popUpBox.isHtmlDialogSupported() ? popUpBox.confirm(caption, prompt, '确定', '取消', '', '', continue_confirmation) : true;
 		if (wsh) continue_confirmation('ok', $.wshPopup(prompt, caption));
 	}
 
@@ -1019,7 +1019,7 @@ class MenuItems {
 	}
 
 	popUpText(n2, n3) {
-		return `Check media library and create playlist: ${n2} ${n3} Missing\n\nServer settings will be used.\n\nADVISORY: This operation analyses a lot of data. It may trigger an "Unresponsive script" pop-up. If that happens choose "Continue" or "Don't ask me again". Choosing "Stop script" will trigger an error.\n\nContinue?`;
+		return `检查媒体库并创建播放列表：缺少 ${n2} ${n3}\n\n将使用服务器设置进行检查。\n\n注意：此操作需要分析大量数据，可能会触发“无响应脚本”弹窗。如果出现这种情况，请选择“继续”或“不要再询问”。选择“停止脚本”将导致出错。\n\n是否继续？`;
 	}
 
 	rbtn_up(x, y) {

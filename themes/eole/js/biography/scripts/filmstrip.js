@@ -591,9 +591,9 @@ class FilmStrip {
 				const continue_confirmation = (status, confirmed) => {
 					if (confirmed) ppt.filmStripSize = 0.15;
 				}
-				const caption = 'Reset Filmstrip To Default Size';
-				const prompt = 'Continue?';
-				const wsh = popUpBox.isHtmlDialogSupported() ? popUpBox.confirm(caption, prompt, 'Yes', 'No', '', '', continue_confirmation) : true;
+				const caption = '将胶片条重置为默认大小';
+				const prompt = '是否继续？';
+				const wsh = popUpBox.isHtmlDialogSupported() ? popUpBox.confirm(caption, prompt, '是', '否', '', '', continue_confirmation) : true;
 				if (wsh) continue_confirmation('ok', $.wshPopup(prompt, caption));
 				break;
 			}
