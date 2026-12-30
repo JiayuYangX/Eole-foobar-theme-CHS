@@ -3973,7 +3973,7 @@ oBrowser = function(name) {
                         case 1:
 							try {
 								customFilterGrouping(properties.tagMode
-													,"<div class='titleBig'>自定义过滤器</div><div class='separator'></div><br/>请输入标题格式化脚本。\n此处可使用完整的 foobar2000 标题格式化语法。<br/><a href=\"http://tinyurl.com/lwhay6f\" target=\"_blank\">点击此处</a> 了解 foobar 标题格式化。 (http://tinyurl.com/lwhay6f)<br/>"
+													,"<div class='titleBig'>自定义过滤器</div><div class='separator'></div><br/>请输入标题格式化脚本。\n此处可使用完整的 foobar2000 标题格式化语法。<br/><a href=\"http://tinyurl.com/lwhay6f\" target=\"_blank\">点击此处</a>了解 foobar 标题格式化。(http://tinyurl.com/lwhay6f)<br/>"
 													,''
 													,'名称（最多 20 字）：##分组规则（留空恢复默认）：##排序规则（留空恢复默认）：'
 													,properties.album_label+'##'+properties.tf_groupkey_album+'##'+((properties.tf_sort_album=='')?properties.tf_sort_album_default:properties.tf_sort_album));
@@ -3992,7 +3992,7 @@ oBrowser = function(name) {
                         case 2:
 							try {
 								customFilterGrouping(properties.tagMode
-													,"<div class='titleBig'>自定义过滤器</div><div class='separator'></div><br/>请输入标题格式化脚本。\n此处可使用完整的 foobar2000 标题格式化语法。<br/><a href=\"http://tinyurl.com/lwhay6f\" target=\"_blank\">点击此处</a> 了解 foobar 标题格式化。 (http://tinyurl.com/lwhay6f)<br/>"
+													,"<div class='titleBig'>自定义过滤器</div><div class='separator'></div><br/>请输入标题格式化脚本。\n此处可使用完整的 foobar2000 标题格式化语法。<br/><a href=\"http://tinyurl.com/lwhay6f\" target=\"_blank\">点击此处</a>了解 foobar 标题格式化。(http://tinyurl.com/lwhay6f)<br/>"
 													,''
 													,'名称（最多 20 字）：##分组规则（留空恢复默认）：##排序规则（留空恢复默认）：'
 													,properties.artist_label+'##'+properties.tf_groupkey_artist+'##'+((properties.tf_sort_artist=='')?properties.tf_sort_artist_default:properties.tf_sort_artist));
@@ -4011,7 +4011,7 @@ oBrowser = function(name) {
                         case 3:
 							try {
 								customFilterGrouping(properties.tagMode
-													,"<div class='titleBig'>自定义过滤器</div><div class='separator'></div><br/>请输入标题格式化脚本。\n此处可使用完整的 foobar2000 标题格式化语法。<br/><a href=\"http://tinyurl.com/lwhay6f\" target=\"_blank\">点击此处</a> 了解 foobar 标题格式化。 (http://tinyurl.com/lwhay6f)<br/>"
+													,"<div class='titleBig'>自定义过滤器</div><div class='separator'></div><br/>请输入标题格式化脚本。\n此处可使用完整的 foobar2000 标题格式化语法。<br/><a href=\"http://tinyurl.com/lwhay6f\" target=\"_blank\">点击此处</a>了解 foobar 标题格式化。(http://tinyurl.com/lwhay6f)<br/>"
 													,''
 													,'名称（最多 20 字）：##分组规则（留空恢复默认）：##排序规则（留空恢复默认）：'
 													,properties.genre_label+'##'+properties.tf_groupkey_genre+'##'+((properties.tf_sort_genre=='')?properties.tf_sort_genre_default:properties.tf_sort_genre));

@@ -3358,7 +3358,7 @@ oHeaderBar = function(name) {
 			try {
 				var currrent_grouping_splitted = brw.current_grouping.split(" ^^ ");
 				customGraphicBrowserGrouping("自定义分组"
-									,"<div class='titleBig'>自定义分组</div><div class='separator'></div><br/>为分组的每一行文字输入标题格式化脚本。注意：它不会对音轨排序，而是在相邻两行内容相同时把这两首音轨归为一组。\n此处可使用完整的 foobar2000 标题格式化语法。<br/><a href=\"http://tinyurl.com/lwhay6f\" target=\"_blank\">点击此处</a> 了解 foobar 标题格式化。 (http://tinyurl.com/lwhay6f)<br/>"
+									,"<div class='titleBig'>自定义分组</div><div class='separator'></div><br/>为分组的每一行文字输入标题格式化脚本。注意：它不会对音轨排序，而是在相邻两行内容相同时把这两首音轨归为一组。\n此处可使用完整的 foobar2000 标题格式化语法。<br/><a href=\"http://tinyurl.com/lwhay6f\" target=\"_blank\">点击此处</a>了解 foobar 标题格式化。(http://tinyurl.com/lwhay6f)<br/>"
 									,''
 									,'分组第一行（默认为 %album artist%）：##第二行（默认为 %album%，留空则显示音轨数量）：'
 									,currrent_grouping_splitted[0]+'##'+currrent_grouping_splitted[1]);
@@ -3927,7 +3927,7 @@ function draw_settings_menu(x,y,right_align,sort_group){
 			break;		
 		case (idx == 61):
 			customTracklistDetails("自定义第二行"
-								,"<div class='titleBig'>自定义第二行</div><div class='separator'></div><br/>请输入标题格式化脚本。\n此处可使用完整的 foobar2000 标题格式化语法。<br/><a href=\"http://tinyurl.com/lwhay6f\" target=\"_blank\">点击此处</a> 了解 foobar 标题格式化。<br/>"
+								,"<div class='titleBig'>自定义第二行</div><div class='separator'></div><br/>请输入标题格式化脚本。\n此处可使用完整的 foobar2000 标题格式化语法。<br/><a href=\"http://tinyurl.com/lwhay6f\" target=\"_blank\">点击此处</a>了解 foobar 标题格式化。<br/>"
 								,'默认为 %artist% - %play_count% - %codec% - %bitrate%。'
 								,'第二行标题格式化脚本：'
 								,properties.show2linesCustomTag);

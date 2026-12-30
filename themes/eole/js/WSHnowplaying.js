@@ -2025,7 +2025,7 @@ function draw_settings_menu(x,y){
 					var customInfos_splitted = properties.customInfos.split(" ^^ ");
 					if(typeof customInfos_splitted[1] === "undefined") customInfos_splitted[1] = "";
 					customNowPlayingInfos("编辑显示信息"
-										,"<div class='titleBig'>编辑显示的信息</div><div class='separator'></div><br/>为每一行显示的信息输入标题格式化脚本。将两行都留空以使用默认信息。默认信息为：\n\n     第一行：%artist%  |  %album% (%date%)\n     第二行：%codec% | %codec_profile% | %bitrate%K | %play_count%\n\n此处可使用完整的 foobar2000 标题格式化语法。<br/><a href=\"http://tinyurl.com/lwhay6f\" target=\"_blank\">点击此处</a>了解 foobar 标题格式化的信息。(http://tinyurl.com/lwhay6f)<br/>"
+										,"<div class='titleBig'>编辑显示的信息</div><div class='separator'></div><br/>为每一行显示的信息输入标题格式化脚本。将两行都留空以使用默认信息。默认信息为：\n\n     第一行：%artist%  |  %album% (%date%)\n     第二行：%codec% | %codec_profile% | %bitrate%K | %play_count%\n\n此处可使用完整的 foobar2000 标题格式化语法。<br/><a href=\"http://tinyurl.com/lwhay6f\" target=\"_blank\">点击此处</a>了解 foobar 标题格式化。(http://tinyurl.com/lwhay6f)<br/>"
 										,''
 										,'第一行：##第二行：'
 										,customInfos_splitted[0]+'##'+customInfos_splitted[1]);

@@ -3583,7 +3583,7 @@ function draw_settings_menu(x,y){
 			case (idx == 3031):
 				try {
 					customControlDetails("自定义显示字段"
-										,"<div class='titleBig'>自定义显示字段</div><div class='separator'></div><br/>为每一行显示内容输入标题格式化脚本。\n此处可使用完整的 foobar2000 标题格式化语法。<br/><a href=\"http://tinyurl.com/lwhay6f\" target=\"_blank\">点击此处</a> 了解 foobar 标题格式化。 (http://tinyurl.com/lwhay6f)<br/>"
+										,"<div class='titleBig'>自定义显示字段</div><div class='separator'></div><br/>为每一行显示内容输入标题格式化脚本。\n此处可使用完整的 foobar2000 标题格式化语法。<br/><a href=\"http://tinyurl.com/lwhay6f\" target=\"_blank\">点击此处</a>了解 foobar 标题格式化。(http://tinyurl.com/lwhay6f)<br/>"
 										,''
 										,'第一行（默认为 %title% - %artist%）：##第二行，启用该选项时显示（默认为 %album% (%date%)）：'
 										,properties.custom_firstRow+'##'+properties.custom_secondRow);
