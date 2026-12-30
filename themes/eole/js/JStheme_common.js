@@ -1948,7 +1948,7 @@ function removeItems(plist_items, plist_Idx, ask_for_confirmation){
 				plman.ClearPlaylist(plist_Idx)
 			}
 		}
-        var QuestionString = "确定移除所有文件 ("+plman.PlaylistItemCount(plist_Idx)+") 从播放列表 ("+plman.GetPlaylistName(plist_Idx)+") ?";
+        var QuestionString = "是否从播放列表 ("+plman.GetPlaylistName(plist_Idx)+") 中移除所有文件 ("+plman.PlaylistItemCount(plist_Idx)+") ？";
 		HtmlDialog("请确认", QuestionString, '是', '否', delete_confirmation);
     } else {
 		if(ask_for_confirmation){
@@ -1957,7 +1957,7 @@ function removeItems(plist_items, plist_Idx, ask_for_confirmation){
 					plman.RemovePlaylistSelection(plist_Idx)
 				}
 			}
-			var QuestionString = "确定移除所选 "+plist_items.Count+" 文件"+"从播放列表 ("+plman.GetPlaylistName(plist_Idx)+") ?";
+			var QuestionString = "是否从播放列表 ("+plman.GetPlaylistName(plist_Idx)+") 中移除所选的 "+plist_items.Count+" 个文件？";
 			HtmlDialog("请确认", QuestionString, '是', '否', delete_confirmation);
 		} else plman.RemovePlaylistSelection(plist_Idx)
     }
@@ -2899,7 +2899,7 @@ function delete_full_cache(){
 				fb.Exit();
 			}
 		}
-		var QuestionString = "确定要完全重置图像缓存吗？\n\n若确认，图像缓存将在下次启动刷新。foobar 将会退出，请手动重新启动。";
+		var QuestionString = "是否要完全重置图像缓存？\n\n若确认，图像缓存将在下次启动刷新。foobar 将会退出，请手动重新启动。";
 		HtmlDialog("请确认", QuestionString, '是', '否', delete_confirmation);
 	}
 }

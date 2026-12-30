@@ -8222,7 +8222,7 @@ function on_key_down(vkey) {
 							plman.SetPlaylistSelectionSingle(brw.getSourcePlaylist(), plman.GetPlaylistFocusItemIndex(brw.getSourcePlaylist()), true);
 						}
 					}
-					var QuestionString = '确定从当前媒体库选择中删除 '+metadblist_selection.Count+' 个文件吗？';
+					var QuestionString = '是否从当前媒体库选择中删除 '+metadblist_selection.Count+' 个文件？';
 					HtmlDialog("请确认", QuestionString, '是', '否', delete_confirmation);
 				};
 			}
