@@ -1,6 +1,6 @@
 # Eole Foobar 主题 — HiDPI 简体中文版
 
-Eole 是一款由社区维护的 [foobar2000](https://www.foobar2000.org) 主题，本仓库提供的是它的简体中文版本。主题需要 foobar2000 2.26 或更高版本，支持 32 位和 64 位版本。安装时请参照[下方说明](#安装)。
+Eole 是一款由社区维护的 [foobar2000](https://www.foobar2000.org) 主题，本仓库提供的是它的简体中文版本。主题需要 foobar2000 2.26 或更高版本，支持 32 位和 64 位版本，并同时支持 Columns UI（分栏用户界面，CUI）和 Default UI（默认用户界面，DUI）两种用户界面。安装时请参照[下方说明](#安装)。
 
 ## 汉化说明
 
@@ -20,16 +20,24 @@ Eole 是一款由社区维护的 [foobar2000](https://www.foobar2000.org) 主题
 
 1. 请先关闭 foobar2000。
 
-2. 下载[本仓库](https://github.com/JiayuYangX/Eole-foobar-theme-CHS)的压缩包，将对应的文件夹复制到 foobar2000 的配置目录（`themes` 和 `milkdrop2`，以及对应架构的组件文件夹）：
+2. 前往 [Releases](https://github.com/JiayuYangX/Eole-foobar-theme-CHS/releases) 下载与你的 foobar2000 位数和用户界面匹配的压缩包。文件名格式为 `Eole-foobar-theme-CHS_<版本>_<架构>_<界面>.zip`：
+   - 架构：`x64` 对应 64 位 foobar2000，`x86` 对应 32 位 foobar2000。
+   - 界面：`CUI` 对应 Columns UI（分栏用户界面），`DUI` 对应 Default UI（默认用户界面）。
+   - 每个安装包只包含对应架构的组件和所选界面的预设文件。
+
+3. 解压下载的压缩包，将对应的文件夹复制到 foobar2000 的配置目录（`themes` 和 `milkdrop2`，以及对应架构的组件文件夹）：
    - 64 位 foobar2000：`user-components-x64`
    - 32 位 foobar2000：`user-components`
    - 标准安装的配置目录位于 `%AppData%\foobar2000` 或 `%AppData%\foobar2000-v2`。
    - 便携版的配置目录为安装目录下的 `profile` 文件夹。
 
-3. 启动 foobar2000。如果出现用户界面选择提示，请选择“分栏用户界面”（Columns UI）；也可以稍后前往 `文件 > 参数选项 > 显示` 进行切换。
-   - 如果界面列表中没有“分栏用户界面”，请下载并安装 [Columns UI](https://www.foobar2000.org/components/view/foo_ui_columns) 组件。安装完成后重启 foobar2000，再在启动提示中选择“分栏用户界面”。
+4. 启动 foobar2000，选择与安装包对应的用户界面；如果启动时没有出现选择提示，也可以稍后前往 `文件 > 参数选项 > 显示` 进行切换，并按提示重启 foobar2000：
+   - `CUI` 安装包：选择“分栏用户界面”（Columns UI）。
+   - `DUI` 安装包：选择“默认用户界面”（Default User Interface）。
 
-4. 打开 `文件 > 参数选项 > 显示 > 分栏用户界面`，点击“导入”，然后选择文件 `[FOOBAR_PROFILE_DIRECTORY]\themes\eole\columnsUI_eole.fcl`。
+5. 导入对应的界面预设：
+   - **Columns UI（CUI）**：打开 `文件 > 参数选项 > 显示 > 分栏用户界面`，点击“导入”，然后选择文件 `[FOOBAR_PROFILE_DIRECTORY]\themes\eole\columnsUI_eole.fcl`。
+   - **Default UI（DUI）**：打开 `文件 > 参数选项 > 显示 > 默认用户界面`，在“主题管理”中点击“导入主题”，然后选择文件 `[FOOBAR_PROFILE_DIRECTORY]\themes\eole\defaultUI_eole.fth`；如果询问要导入哪些部分，保持全选并确认。
 
 ## 可选设置
 
