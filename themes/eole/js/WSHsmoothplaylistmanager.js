@@ -1646,18 +1646,7 @@ oBrowser = function(name) {
 	}
 	this.startTimer = function(){
 		this.resetTimer();
-		try{
-			this.timerStartTime = Date.now();
-		}catch(e){}
-		brw.timerCounter = 0;
 		this.g_time = setInterval(function() {
-			brw.timerCounter++;
-			//Restart if the animation is desyncronised
-			try{
-				if(Math.abs(brw.timerStartTime+brw.timerCounter*globalProperties.refreshRate-Date.now())>500){
-					brw.startTimer();
-				}
-			}catch(e){}
 			brw.timerScript();
 		}, globalProperties.refreshRate);
 	}
@@ -2620,7 +2609,11 @@ function on_colours_changed() {
 }
 
 function on_script_unload() {
-    //brw.resetTimer();
+    if (typeof brw !== 'undefined' && brw) brw.resetTimer();
+    if (managerScroll.timerID) { clearInterval(managerScroll.timerID); clearTimeout(managerScroll.timerID); managerScroll.timerID = false; }
+    if (timers.movePlaylist) { clearInterval(timers.movePlaylist); timers.movePlaylist = false; }
+    if (typeof cTouch !== 'undefined' && cTouch.timer) { clearInterval(cTouch.timer); cTouch.timer = false; }
+    if (typeof blink !== 'undefined' && blink.timer) { clearInterval(blink.timer); blink.timer = false; }
 }
 
 //=================================================// Keyboard Callbacks
@@ -2636,7 +2629,7 @@ function on_key_up(vkey) {
         // scroll keys up and down RESET (step and timers)
         brw.keypressed = false;
         managerScroll.timerCounter = -1;
-        managerScroll.timerID && clearTimeout(managerScroll.timerID);
+        if (managerScroll.timerID) { clearInterval(managerScroll.timerID); clearTimeout(managerScroll.timerID); }
         managerScroll.timerID = false;
         if(vkey == VK_SHIFT) {
             brw.SHIFT_start_id = null;

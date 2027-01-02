@@ -40,6 +40,12 @@ oInputbox = function (w, h, default_text, empty_text, textcolor, backcolor, bord
     this.func = func;
 	var gfunc = func;
     var gfunc_launch_timer = false;
+    this.cancelAutovalidation = function() {
+        if (gfunc_launch_timer) {
+            clearTimeout(gfunc_launch_timer);
+            gfunc_launch_timer = false;
+        }
+    };
 	var g_parentObjectName = parentObjectName;
 	this.autovalidation = false;
     //

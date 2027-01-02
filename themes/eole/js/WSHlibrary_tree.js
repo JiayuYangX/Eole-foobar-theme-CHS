@@ -99,6 +99,7 @@ var update_wallpaper = false;
 var g_on_mouse_lbtn_dblclk = false;
 var g_rightClickedIndex = -1;
 var playing_track_playcount = 0;
+var g_avoid_on_metadb_changed = false;
 var lib_update_callID = 0;
 var update_size = true;
 var first_on_size = true;
@@ -1214,7 +1215,7 @@ function scrollbar() {
             this.bar_y = this.but_h + this.scrollbar_travel * (this.delta * this.ratio) / (Math.max(1, this.row_count) * Math.max(1, this.row_h));
             p.tree_paint();
         } else if (this.draw_timer) {
-            clearTimeout(this.draw_timer);
+            clearInterval(this.draw_timer);
             this.draw_timer = false;
         }
     }
@@ -1576,6 +1577,72 @@ function v_keys() {
 }
 
 
+function splitLibraryRelativePath(relPath) {
+    if (!relPath) return [""];
+    var hasBack = relPath.indexOf("\\") !== -1;
+    var hasFwd = relPath.indexOf("/") !== -1;
+    var parts;
+    if (hasBack && hasFwd) parts = relPath.split(/[\\/]/);
+    else if (hasBack) parts = relPath.split("\\");
+    else if (hasFwd) parts = relPath.split("/");
+    else return [relPath];
+    var start = 0;
+    while (start < parts.length - 1 && parts[start] === "") start++;
+    return start > 0 ? parts.slice(start) : parts;
+}
+
+function firstLibraryPathSegment(relPath) {
+    if (!relPath) return "";
+    var len = relPath.length, start = 0;
+    while (start < len && (relPath.charCodeAt(start) === 92 || relPath.charCodeAt(start) === 47)) start++;
+    if (start >= len) return "";
+    var b = relPath.indexOf("\\", start);
+    var f = relPath.indexOf("/", start);
+    var end = b === -1 ? f : (f === -1 ? b : (b < f ? b : f));
+    return end === -1 ? (start === 0 ? relPath : relPath.slice(start)) : relPath.slice(start, end);
+}
+
+var _folderSegOut = { value: "", rem: 0 };
+function readFolderSegment(relPath, level) {
+    if (!relPath) {
+        _folderSegOut.value = level === 0 ? "" : undefined;
+        _folderSegOut.rem = 0;
+        return _folderSegOut;
+    }
+    var len = relPath.length, start = 0;
+    while (start < len && (relPath.charCodeAt(start) === 92 || relPath.charCodeAt(start) === 47)) start++;
+    if (start >= len) {
+        _folderSegOut.value = level === 0 ? "" : undefined;
+        _folderSegOut.rem = 0;
+        return _folderSegOut;
+    }
+    var cur = 0;
+    while (true) {
+        var b = relPath.indexOf("\\", start);
+        var f = relPath.indexOf("/", start);
+        var sepIdx = b === -1 ? f : (f === -1 ? b : (b < f ? b : f));
+        if (cur === level) {
+            _folderSegOut.value = sepIdx === -1 ? (start === 0 ? relPath : relPath.slice(start)) : relPath.slice(start, sepIdx);
+            if (sepIdx === -1) {
+                _folderSegOut.rem = 0;
+            } else {
+                var nextStart = sepIdx + 1;
+                var b2 = relPath.indexOf("\\", nextStart);
+                var f2 = relPath.indexOf("/", nextStart);
+                _folderSegOut.rem = (b2 === -1 && f2 === -1) ? 1 : 2;
+            }
+            return _folderSegOut;
+        }
+        if (sepIdx === -1) {
+            _folderSegOut.value = undefined;
+            _folderSegOut.rem = 0;
+            return _folderSegOut;
+        }
+        start = sepIdx + 1;
+        cur++;
+    }
+}
+
 function library_manager() {
     var exp = [],
         expanded_items = [],
@@ -1713,6 +1780,8 @@ function library_manager() {
         total = li.Count;
         var tree_type = !search ? p.view_by != p.folder_view ? !p.base ? 0 : 1 : !p.base ? 2 : 3 : p.view_by != p.folder_view ? !p.base ? 4 : 7 : !p.base ? 5 : 6;
         var bulkNames = (total > 0 && (tree_type === 0 || tree_type === 1 || tree_type === 4) && typeof tf.EvalWithMetadbs === "function") ? tf.EvalWithMetadbs(li) : null;
+        var bulkPaths = (total > 0 && (tree_type === 2 || tree_type === 3 || tree_type === 5 || tree_type === 6) && typeof li.GetLibraryRelativePaths === "function") ? li.GetLibraryRelativePaths() : null;
+        if (bulkPaths && (bulkPaths.length !== total || typeof bulkPaths.slice !== "function")) bulkPaths = null;
         switch (tree_type) {
             case 0:
                 for (i = 0; i < total; i++) {
@@ -1730,15 +1799,21 @@ function library_manager() {
                 }
                 break;
             case 2:
+                node = bulkPaths ? bulkPaths : [];
                 for (i = 0; i < total; i++) {
-                    node[i] = fb.GetLibraryRelativePath(li[i]).split("\\");
-                    name_idx[i] = node[i][0];
+                    if (!bulkPaths) node[i] = fb.GetLibraryRelativePath(li[i]);
+                    name_idx[i] = firstLibraryPathSegment(node[i]);
                 };
                 break;
             case 3:
-                for (i = 0; i < total; i++) {
-                    node[i] = fb.GetLibraryRelativePath(li[i]).split("\\");
-                };
+                if (bulkPaths) {
+                    node = bulkPaths;
+                } else {
+                    node = [];
+                    for (i = 0; i < total; i++) {
+                        node[i] = fb.GetLibraryRelativePath(li[i]);
+                    };
+                }
                 break;
             case 4:
                 for (i = 0; i < total; i++) {
@@ -1747,15 +1822,21 @@ function library_manager() {
                 };
                 break
             case 5:
+                node_s = bulkPaths ? bulkPaths : [];
                 for (i = 0; i < total; i++) {
-                    node_s[i] = fb.GetLibraryRelativePath(li[i]).split("\\");
-                    name_ix[i] = node_s[i][0];
+                    if (!bulkPaths) node_s[i] = fb.GetLibraryRelativePath(li[i]);
+                    name_ix[i] = firstLibraryPathSegment(node_s[i]);
                 };
                 break;
             case 6:
-                for (i = 0; i < total; i++) {
-                    node_s[i] = fb.GetLibraryRelativePath(li[i]).split("\\");
-                };
+                if (bulkPaths) {
+                    node_s = bulkPaths;
+                } else {
+                    node_s = [];
+                    for (i = 0; i < total; i++) {
+                        node_s[i] = fb.GetLibraryRelativePath(li[i]);
+                    };
+                }
                 break;
         }
     }
@@ -2211,28 +2292,29 @@ function populate() {
         if (!folderView && !branch && !p.show_tracks) return;
         for (k = 0; k < br_l; k++) {
             var get_track = true,
-                pos = br.item[k];
-            if (folderView && l == lib.node[pos].length - 1 && !p.show_tracks) get_track = false;
+                pos = br.item[k],
+                folderSeg = folderView ? readFolderSegment(lib.node[pos], l) : null;
+            if (folderView && folderSeg.value !== undefined && folderSeg.rem === 0 && !p.show_tracks) get_track = false;
             if (get_track) try {
                 if (base) {
                     n = lib.allmusic[pos];
                     if (!n || n == "#!##!#") n = "?";
                 }
                 if (!p.s_txt && !base) {
-                    if (branch || folderView && l < lib.node[pos].length - 1) {
-                        n = (!folderView ? lib.node[l][pos] : lib.node[pos][l]);
+                    if (branch || folderView && folderSeg.rem > 0) {
+                        n = (!folderView ? lib.node[l][pos] : folderSeg.value);
                         if (!n || n == "#!##!#") n = "?";
                     } else n = "#get_track#";
                 } else if (p.s_txt) {
-                    if (folderView && l < lib.node[pos].length - 1) {
-                        n = lib.node[pos][l];
+                    if (folderView && folderSeg.rem > 0) {
+                        n = folderSeg.value;
                         if (!n || n == "#!##!#") n = "?";
                     } else n = searchBranches(pos, l);
                 }
                 if (br.track) continue;
-                isTrack = p.show_tracks ? false : treatAsTrack || folderView && l < lib.node[pos].length - 2 ? false : true;
+                isTrack = p.show_tracks ? false : treatAsTrack || folderView && folderSeg.rem > 1 ? false : true;
                 if (n == "#get_track#") {
-                    n = !folderView ? tf.EvalWithMetadb(p.list[pos]) : lib.node[pos][l];
+                    n = !folderView ? tf.EvalWithMetadb(p.list[pos]) : folderSeg.value;
                     isTrack = true;
                 }
                 nU = n.toUpperCase();
@@ -2377,7 +2459,8 @@ function populate() {
             if (p.single_br) this.tree[j].track = true;
             if (!p.base && p.view_by == p.folder_view) {
                 var n_id = this.tree[j].item[0];
-                if (lib.node[n_id].length == 1 || lib.node[n_id].length == 2 && !p.show_tracks) this.tree[j].track = true;
+                var seg0 = readFolderSegment(lib.node[n_id], 0);
+                if (seg0.rem === 0 || (seg0.rem === 1 && !p.show_tracks)) this.tree[j].track = true;
             }
             if (br[i].child.length > 0) this.buildTree(br[i].child, tr + 1, node, p.base && tr == 0 ? true : false);
         }
@@ -3022,8 +3105,12 @@ function on_size(w, h) {
 		} else update_wallpaper = true;
 		update_size = false;
 		first_on_size = false;
-		// Repaint shortly after each resize so exposed pixels from a sibling panel are cleared while the host commits the new rectangle.
-		setTimeout(function() { window.Repaint(); }, 50);
+		// Repaint shortly after resize so exposed pixels from sibling panels are cleared.
+		if (timers.resizeRepaint) clearTimeout(timers.resizeRepaint);
+		timers.resizeRepaint = setTimeout(function() {
+			timers.resizeRepaint = false;
+			window.Repaint();
+		}, 50);
 	} else update_size = true;
 }
 
@@ -4138,11 +4225,14 @@ function menu_object() {
 
 function openFolder(item,level){
 	var WshShell = new ActiveXObject("WScript.Shell");
+	var rel_path = fb.GetLibraryRelativePath(item);
 
-	if(level==-1) var final_path = item.Path.replace(fb.GetLibraryRelativePath(item), "");
+	if(level==-1) var final_path = item.Path.replace(rel_path, "");
 	else {
-		var lib_path = item.Path.replace(fb.GetLibraryRelativePath(item), "");
-		var folder_path = fb.GetLibraryRelativePath(item).split('\\').slice(0,level+1).join('\\');
+		var lib_path = item.Path.replace(rel_path, "");
+		var lead = rel_path.match(/^[\\/]+/);
+		var sep = rel_path.indexOf("/") !== -1 && rel_path.indexOf("\\") === -1 ? "/" : "\\";
+		var folder_path = (lead ? lead[0] : "") + splitLibraryRelativePath(rel_path).slice(0,level+1).join(sep);
 		var final_path = lib_path+folder_path;
 	}
 
@@ -4584,8 +4674,16 @@ function oTimers() {
     var timer_arr = ["clear_jsearch", "init", "jsearch", "search", "search_cursor", "tt", "update"];
     for (var i = 0; i < timer_arr.length; i++) this[timer_arr[i]] = false;
     this.reset = function(timer, n) {
-        if (timer) clearTimeout(timer);
+        if (timer) {
+            if (n === 4) clearInterval(timer);
+            else clearTimeout(timer);
+        }
         this[timer_arr[n]] = false;
+    }
+    this.resetAll = function() {
+        for (var i = 0; i < timer_arr.length; i++) {
+            this.reset(this[timer_arr[i]], i);
+        }
     }
     this.lib = function(callID) {
 		lib_update_callID = callID;
@@ -4596,7 +4694,7 @@ function oTimers() {
         }, 5);
     }
     this.tooltip = function() {
-        this.reset(this.tt, 6);
+        this.reset(this.tt, 5);
         this.tt = setTimeout(function() {
             pop.deactivate_tooltip();
             timer.reset(timer.tt, 5);
@@ -4678,16 +4776,33 @@ function on_playback_stop(reason) {
     };
 };
 function on_metadb_changed(metadbs, fromhook) {
-	playing_track_new_count = parseInt(playing_track_playcount,10)+1
+	var playing_track_new_count = (parseInt(playing_track_playcount, 10) || 0) + 1;
 	try {
-		if(fb.IsPlaying && metadbs.Count==1 && metadbs[0].RawPath==fb.GetNowPlaying().RawPath && TF.play_count.Eval()==(playing_track_new_count)) {
+		var nowPlaying = fb.GetNowPlaying();
+		if (fb.IsPlaying && nowPlaying && metadbs && metadbs.Count == 1 && metadbs[0].RawPath == nowPlaying.RawPath && parseInt(TF.play_count.Eval(), 10) === playing_track_new_count) {
 			playing_track_playcount = playing_track_new_count;
 			return;
 		}
 	} catch(e){}
-	if(window.IsVisible){
-		if(!fromhook) timer.lib_update('on_metadb_changed');
-	} else if(!fromhook) set_update_function("lib.update('on_metadb_changed')");
+	if (fromhook) return;
+	if (g_avoid_on_metadb_changed) {
+		g_avoid_on_metadb_changed = false;
+		return;
+	}
+	if (p.view_by == p.folder_view && !(p.filter_by > 0 && p.s_show > 1) && !p.s_txt) return;
+	if (!p.syncType && metadbs && metadbs.Count > 0) {
+		var inLibrary = false;
+		for (var i = 0; i < metadbs.Count; i++) {
+			if (fb.IsMetadbInMediaLibrary(metadbs[i])) {
+				inLibrary = true;
+				break;
+			}
+		}
+		if (!inLibrary) return;
+	}
+	if (window.IsVisible) {
+		timer.lib_update('on_metadb_changed');
+	} else set_update_function("lib.update('on_metadb_changed')");
 }
 function on_library_items_added() {
 	if(window.IsVisible){
@@ -5043,12 +5158,16 @@ function on_notify_data(name, info) {
         case "refresh_filters":
 			if(window.IsVisible){
 				lib.populate_from_active_playlist = true;
-				lib.update('on_notify_refresh_filters');
+				if (typeof timer !== 'undefined' && timer) timer.lib_update('on_notify_refresh_filters');
+				else lib.update('on_notify_refresh_filters');
 			}
             break;
         case "reset_filters":
-			if(window.IsVisible) lib.update('on_notify_reset_filters');
-			else set_update_function("lib.update('on_notify_reset_filters')");
+			lib.populate_from_active_playlist = false;
+			if(window.IsVisible) {
+				if (typeof timer !== 'undefined' && timer) timer.lib_update('on_notify_reset_filters');
+				else lib.update('on_notify_reset_filters');
+			} else set_update_function("lib.update('on_notify_reset_filters')");
             break;
 		case "layout_state":
 			layout_state.value=info;
@@ -5158,4 +5277,24 @@ function on_init() {
 	}
     if(fb.IsPlaying) playing_track_playcount = TF.play_count.Eval();
 };
+function on_script_unload() {
+    if (typeof sbar !== 'undefined' && sbar) {
+        if (sbar.draw_timer) { clearInterval(sbar.draw_timer); sbar.draw_timer = false; }
+        if (sbar.timer_but) { clearInterval(sbar.timer_but); sbar.timer_but = false; }
+    }
+    if (typeof timers !== 'undefined') {
+        if (timers.showPlaylistManager) { clearInterval(timers.showPlaylistManager); timers.showPlaylistManager = false; }
+        if (timers.hidePlaylistManager) { clearInterval(timers.hidePlaylistManager); timers.hidePlaylistManager = false; }
+        if (timers.scrollPman) { clearInterval(timers.scrollPman); timers.scrollPman = false; }
+        if (timers.mouseWheel) { clearTimeout(timers.mouseWheel); timers.mouseWheel = false; }
+        if (timers.resizeRepaint) { clearTimeout(timers.resizeRepaint); timers.resizeRepaint = false; }
+    }
+    if (typeof timer !== 'undefined' && timer && typeof timer.resetAll === 'function') {
+        timer.resetAll();
+    }
+    if (typeof cPlaylistManager !== 'undefined' && cPlaylistManager.blink_timer) {
+        clearInterval(cPlaylistManager.blink_timer);
+        cPlaylistManager.blink_timer = false;
+    }
+}
 on_init();

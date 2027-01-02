@@ -1473,12 +1473,17 @@ class Images {
 		const caller = this.getCallerId(image_path);
 		if (caller.art_id === this.art.ix) {
 			if (!image) {
-				setTimeout(() => {
-					this.load_image_async(image_path); // try again in case dnlded fails to load: folder temp locked?
-				}, 1000);
+				if (!this._artRetryCount) this._artRetryCount = Object.create(null);
+				const retries = this._artRetryCount[image_path] || 0;
+				if (retries < 2) {
+					this._artRetryCount[image_path] = retries + 1;
+					setTimeout(() => {
+						this.load_image_async(image_path); // try again in case dnlded fails to load: folder temp locked?
+					}, 1000);
+				}
 				return;
 			}
-			
+			if (this._artRetryCount) delete this._artRetryCount[image_path];
 			this.processArtImg(image, image_path);
 		}
 		if (caller.cov_id === this.cov.ix) {

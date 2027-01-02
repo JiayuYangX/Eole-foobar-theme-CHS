@@ -771,7 +771,12 @@ oCover = function() {
 			return;
 		} else if(!metadb){
 			if (to>-1 && playlistIndex>-1){
-				metadb = plman.GetPlaylistItems(playlistIndex)[to];
+				if (playlistIndex === plman.ActivePlaylist && plman.GetPlaylistFocusItemIndex(playlistIndex) === to) {
+					metadb = fb.GetFocusItem();
+				}
+				if (!metadb) {
+					metadb = plman.GetPlaylistItems(playlistIndex)[to];
+				}
 			} else {
 				metadb = fb.GetFocusItem();
 				itemIndex = plman.GetPlaylistFocusItemIndex(plman.ActivePlaylist);
@@ -1552,7 +1557,11 @@ function oInfos() {
 			if(metadb){
 				this.metadb = metadb;
 			} else if (to>-1 && playlistIndex>-1){
-				this.metadb = plman.GetPlaylistItems(playlistIndex)[to];
+				var focused = null;
+				if (playlistIndex === plman.ActivePlaylist && plman.GetPlaylistFocusItemIndex(playlistIndex) === to) {
+					focused = fb.GetFocusItem();
+				}
+				this.metadb = focused || plman.GetPlaylistItems(playlistIndex)[to];
 			}
 			if(!this.metadb){
 				this.metadb = g_metadb_old;
@@ -1574,9 +1583,14 @@ function oInfos() {
 			}
 			var current_track = false;
 			try{
-				for(var i=0; i < metadbs.Count; i++) {
-					if(metadbs[i].Compare(this.metadb)) {
-						current_track = true;
+				if (typeof metadbs.Find === "function") {
+					current_track = metadbs.Find(this.metadb) !== -1;
+				} else {
+					for(var i=0; i < metadbs.Count; i++) {
+						if(metadbs[i].Compare(this.metadb)) {
+							current_track = true;
+							break;
+						}
 					}
 				}
 			} catch(e){}
@@ -1711,8 +1725,10 @@ function oInfos() {
     }
 }
 function on_script_unload() {
-	g_infos.time_circle && window.ClearInterval(g_infos.time_circle);
-	g_infos.time_circle = false;
+	if (typeof g_infos !== 'undefined' && g_infos && g_infos.timer_cycle) {
+		clearInterval(g_infos.timer_cycle);
+		g_infos.timer_cycle = false;
+	}
 }
 function on_key_down(vkey) {
     var mask = GetKeyboardMask();

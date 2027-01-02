@@ -47,18 +47,23 @@ function send({method = 'GET', URL, body = void(0), func = null, requestHeader =
 		}
 		xmlhttp.SetTimeouts(timeout, timeout, timeout, timeout);
 		xmlhttp.Send(method === 'POST' ? body : void(0));
-		// Add a timer for timeout
+		let settled = false;
+		// Add a timer for timeout without blocking the UI thread
 		const timer = setTimeout(() => {
-			try {
-				xmlhttp.WaitForResponse(-1);
-				onStateChange.call(xmlhttp, resolve, reject, func);
-			} catch (e) {
-				xmlhttp.Abort(); return reject(allmusicError('transport'));
-			}
+			if (settled) return;
+			settled = true;
+			clearInterval(checkResponse);
+			try { xmlhttp.Abort(); } catch (e) {}
+			if (!func) reject(allmusicError('transport'));
 		}, timeout);
 		// Check for response periodically to not block the UI
 		const checkResponse = setInterval(() => {
-			try {xmlhttp.Status && xmlhttp.ResponseText} catch(e) {return;}
+			if (settled) {
+				clearInterval(checkResponse);
+				return;
+			}
+			try { xmlhttp.Status && xmlhttp.ResponseText; } catch (e) { return; }
+			settled = true;
 			clearTimeout(timer);
 			clearInterval(checkResponse);
 			onStateChange.call(xmlhttp, resolve, reject, func);

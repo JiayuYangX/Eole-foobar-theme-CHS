@@ -1609,7 +1609,7 @@ oScrollbar = function(themed) {
     };
 };
 
-oGroup = function(index, start, handle, groupkey, sortkey, sourceList) {
+oGroup = function(index, start, handle, groupkey, sortkey, sourceList, deferMeta) {
 	this.index = index;
 	this.start = start;
 	this.count = 1;
@@ -1619,18 +1619,20 @@ oGroup = function(index, start, handle, groupkey, sortkey, sourceList) {
 	this.sortkey = sortkey.toLowerCase();
 	this.sortkeyNoPrefix = "";
     if(handle) {
-        switch(properties.tagMode) {
-            case 1:
-                this.cachekey = process_cachekey(handle);
-                break;
-            case 2:
-                this.cachekey = process_cachekey(handle,properties.tf_crc_artist) + 'artistv2';
-                this.cachekey_album = process_cachekey(handle);
-                break;
-            case 3:
-                this.cachekey = process_cachekey(handle,properties.tf_crc_genre);
-                this.cachekey_album = process_cachekey(handle);
-                break;
+        if (!deferMeta) {
+            switch(properties.tagMode) {
+                case 1:
+                    this.cachekey = process_cachekey(handle);
+                    break;
+                case 2:
+                    this.cachekey = process_cachekey(handle,properties.tf_crc_artist) + 'artistv2';
+                    this.cachekey_album = process_cachekey(handle);
+                    break;
+                case 3:
+                    this.cachekey = process_cachekey(handle,properties.tf_crc_genre);
+                    this.cachekey_album = process_cachekey(handle);
+                    break;
+            }
         }
         this.tracktype = TrackType(handle);
     } else {
@@ -1646,6 +1648,7 @@ oGroup = function(index, start, handle, groupkey, sortkey, sourceList) {
 	this.tra = [];
 	this.traIndex = [];
 	this._sourceList = sourceList || null;
+	this._isAll = false;
 	this._indices = sourceList ? [start] : null;
 	this._pl = sourceList ? null : new FbMetadbHandleList();
     this.finalize = function(count, tracks, handles) {
@@ -1653,6 +1656,7 @@ oGroup = function(index, start, handle, groupkey, sortkey, sourceList) {
         this._pl = handles.Clone();
         this._sourceList = null;
         this._indices = null;
+        this._isAll = false;
         this.count = count;
 		if(properties.removePrefix) this.removePrefix();
     };
@@ -1664,15 +1668,21 @@ oGroup = function(index, start, handle, groupkey, sortkey, sourceList) {
 Object.defineProperty(oGroup.prototype, 'pl', {
 	get: function() {
 		if (!this._pl) {
-			var pl = new FbMetadbHandleList();
-			if (this._sourceList && this._indices) {
-				for (var i = 0; i < this._indices.length; i++) {
-					pl.Add(this._sourceList[this._indices[i]]);
+			var pl;
+			if (this._isAll && this._sourceList) {
+				pl = this._sourceList.Clone();
+			} else {
+				pl = new FbMetadbHandleList();
+				if (this._sourceList && this._indices) {
+					for (var i = 0; i < this._indices.length; i++) {
+						pl.Add(this._sourceList[this._indices[i]]);
+					}
 				}
 			}
 			this._pl = pl;
 			this._sourceList = null;
 			this._indices = null;
+			this._isAll = false;
 		}
 		return this._pl;
 	},
@@ -1680,6 +1690,7 @@ Object.defineProperty(oGroup.prototype, 'pl', {
 		this._pl = value;
 		this._sourceList = null;
 		this._indices = null;
+		this._isAll = false;
 	}
 });
 
@@ -1882,16 +1893,28 @@ oBrowser = function(name) {
 
     this.showItemFromItemHandle = function(metadb, showItemTemporary) {
         var total = this.groups.length;
-        var total_tracks = 0;
         var found = false;
-        for(var a = ((properties.showAllItem && this.groups.length>1) ? 1 : 0); a < total; a++) {
-            total_tracks = this.groups[a].pl.Count;
-            for(var t = 0; t < total_tracks; t++) {
-                found = this.groups[a].pl[t].Compare(metadb);
-                if(found) {
-                    break;
-                };
-            };
+        var startIdx = (properties.showAllItem && this.groups.length > 1) ? 1 : 0;
+        var sourceTrackIdx = (this.list && typeof this.list.Find === "function") ? this.list.Find(metadb) : -1;
+        for(var a = startIdx; a < total; a++) {
+            var grp = this.groups[a];
+            if (grp._pl) {
+                if (typeof grp._pl.Find === "function") {
+                    found = grp._pl.Find(metadb) !== -1;
+                } else {
+                    for (var t = 0; t < grp._pl.Count; t++) {
+                        if (grp._pl[t].Compare(metadb)) { found = true; break; }
+                    }
+                }
+            } else if (grp._indices && grp._sourceList) {
+                if (sourceTrackIdx >= 0 && grp._sourceList === this.list) {
+                    found = grp._indices.indexOf(sourceTrackIdx) !== -1;
+                } else {
+                    for (var t = 0; t < grp._indices.length; t++) {
+                        if (grp._sourceList[grp._indices[t]].Compare(metadb)) { found = true; break; }
+                    }
+                }
+            }
             if(found) break;
         };
 
@@ -2024,7 +2047,7 @@ oBrowser = function(name) {
         var t_all = 0;
         var str_filter = process_string(filter_text);
         var has_filter = str_filter.length > 0;
-        var pl_all = properties.showAllItem ? (has_filter ? new FbMetadbHandleList() : this.list.Clone()) : null;
+        var allIndices = (properties.showAllItem && has_filter) ? [] : null;
 		this.groups.splice(0, this.groups.length);
         switch(properties.tagMode) {
             case 1: // album
@@ -2037,11 +2060,6 @@ oBrowser = function(name) {
                 var tf = fb.TitleFormat(properties.tf_groupkey_genre);
                 break;
         };
-
-		var tf_album = fb.TitleFormat('%album%');
-		var tf_artist = fb.TitleFormat('%artist%');
-		var tf_date = fb.TitleFormat('%date%');
-		var tf_title = fb.TitleFormat('%title%');
 
 		var rawKeys = total > 0 && typeof tf.EvalWithMetadbs === "function" ? tf.EvalWithMetadbs(this.list) : null;
 		var groupMap = Object.create(null);
@@ -2060,27 +2078,20 @@ oBrowser = function(name) {
 				var group = groupMap[key];
 				if (!group) {
 					if (!handle) handle = this.list[i];
-					group = new oGroup(g, i, handle, key, key, this.list);
+					group = new oGroup(g, i, handle, key, key, this.list, true);
 					groupMap[key] = group;
 					this.groups.push(group);
 					if (!added) {
-						if (has_filter && pl_all) pl_all.Add(handle);
+						if (allIndices) allIndices.push(i);
 						t_all++;
 						added = true;
 					}
-					group.date = tf_date.EvalWithMetadb(handle);
-					group.artist_name = tf_artist.EvalWithMetadb(handle);
-					group.album = tf_album.EvalWithMetadb(handle);
-					group.tra.push(tf_title.EvalWithMetadb(handle));
 					group.traIndex.push(i);
 					g++;
 				} else {
 					group._indices.push(i);
 					if (!added) {
-						if (has_filter && pl_all) {
-							if (!handle) handle = this.list[i];
-							pl_all.Add(handle);
-						}
+						if (allIndices) allIndices.push(i);
 						t_all++;
 						added = true;
 					}
@@ -2094,24 +2105,62 @@ oBrowser = function(name) {
 			return a.groupkey < b.groupkey ? -1 : (a.groupkey > b.groupkey ? 1 : 0);
 		});
 
-        //Update group index & cachekey and remove prefixes if set
-		for (var i = 0; i < g; i++) {
-			this.groups[i].index = i;
-			if (properties.tagMode != 2) {
-				this.groups[i].cachekey = process_cachekey(this.groups[i].metadb);
+		// Bulk-evaluate per-group display metadata and cache keys once per unique group.
+		if (g > 0) {
+			var groupHandles = new FbMetadbHandleList();
+			for (var i = 0; i < g; i++) {
+				groupHandles.Add(this.groups[i].metadb);
 			}
-			if(properties.removePrefix) this.groups[i].removePrefix();
+			var tf_date = fb.TitleFormat('%date%');
+			var tf_artist = fb.TitleFormat('%artist%');
+			var tf_album = fb.TitleFormat('%album%');
+			var tf_title = fb.TitleFormat('%title%');
+			var hasBulkMeta = typeof tf_date.EvalWithMetadbs === "function";
+			var dateVals = hasBulkMeta ? tf_date.EvalWithMetadbs(groupHandles) : null;
+			var artistVals = hasBulkMeta ? tf_artist.EvalWithMetadbs(groupHandles) : null;
+			var albumVals = hasBulkMeta ? tf_album.EvalWithMetadbs(groupHandles) : null;
+			var titleVals = hasBulkMeta ? tf_title.EvalWithMetadbs(groupHandles) : null;
+			var crcVals = (hasBulkMeta && typeof globalProperties.tf_crc.EvalWithMetadbs === "function") ? globalProperties.tf_crc.EvalWithMetadbs(groupHandles) : null;
+			var artistCrcVals = (properties.tagMode == 2 && hasBulkMeta && typeof properties.tf_crc_artist.EvalWithMetadbs === "function") ? properties.tf_crc_artist.EvalWithMetadbs(groupHandles) : null;
+
+			for (var i = 0; i < g; i++) {
+				var grp = this.groups[i];
+				grp.index = i;
+				grp.date = dateVals ? dateVals[i] : tf_date.EvalWithMetadb(grp.metadb);
+				grp.artist_name = artistVals ? artistVals[i] : tf_artist.EvalWithMetadb(grp.metadb);
+				grp.album = albumVals ? albumVals[i] : tf_album.EvalWithMetadb(grp.metadb);
+				grp.tra.push(titleVals ? titleVals[i] : tf_title.EvalWithMetadb(grp.metadb));
+
+				var crcKey = crcVals ? process_cachekey(grp.metadb, globalProperties.tf_crc, crcVals[i]) : process_cachekey(grp.metadb);
+				if (properties.tagMode == 2) {
+					grp.cachekey = (artistCrcVals ? process_cachekey(grp.metadb, properties.tf_crc_artist, artistCrcVals[i]) : process_cachekey(grp.metadb, properties.tf_crc_artist)) + 'artistv2';
+					grp.cachekey_album = crcKey;
+				} else if (properties.tagMode == 3) {
+					grp.cachekey = crcKey;
+					grp.cachekey_album = crcKey;
+				} else {
+					grp.cachekey = crcKey;
+				}
+				if(properties.removePrefix) grp.removePrefix();
+			}
 		}
 
-		// add 1st group ("ALL" item)
+		// add 1st group ("ALL" item) lazily without cloning the full library list up front
 		if(properties.showAllItem && g > 1) {
-			this.groups.unshift(new oGroup(0, 0, null, null,""));
-			this.groups[0].finalize(t_all, [], pl_all);
+			var allGroup = new oGroup(0, 0, null, null, "", this.list, true);
+			allGroup.count = t_all;
+			if (has_filter) {
+				allGroup._indices = allIndices;
+				allGroup._isAll = false;
+			} else {
+				allGroup._indices = null;
+				allGroup._isAll = true;
+			}
+			if (properties.removePrefix) allGroup.removePrefix();
+			this.groups.unshift(allGroup);
 		};
 
 		if(properties.removePrefix) this.sort();
-        // free memory
-        if (pl_all) pl_all.RemoveAll();
 		//console.log("Group populate finished time:"+gTime_group.Time);
     };
 	this.sort = function() {
@@ -3109,69 +3158,75 @@ oBrowser = function(name) {
 						if(lim > 5) lim = 5;
 						var previousAll = this.cover_img_all, previousAllMask = this.cover_img_all_mask, previousAllFinished = this.cover_img_all_finished;
 						if(!this.cover_img_all_finished || !this.cover_img_all || this.cover_img_all.Width !== all_w || this.cover_img_all.Height !== all_h){
-							var All_img = gdi.CreateImage(all_w, all_h);
-							gb = All_img.GetGraphics();
-							var nb_of_drawn_cover = 0;
+							var ready_covers = 0;
 							for(var ii=1; ii < lim; ii++) {
-								if(this.groups[ii].cover_img) {
-									var collageCover = this.groups[ii].cover_img;
-									var cachedCover = g_image_cache.cachelist[this.groups[ii].cachekey];
-									if(isImage(cachedCover) && Math.max(cachedCover.Width, cachedCover.Height) > Math.max(collageCover.Width, collageCover.Height)) collageCover = cachedCover;
-									switch(ii) {
-										case 1:
-											try{
-												gb.DrawImage(collageCover, ii_x1, ii_y1, ii_w, ii_h, 0, 0, collageCover.Width, collageCover.Height);
-											} catch (e) {
-												console.log("DrawImage: invalid image ");
-											}
-											nb_of_drawn_cover++;
-											break;
-										case 2:
-											try{
-												gb.DrawImage(collageCover, ii_x2, ii_y1, ii_w, ii_h, 0, 0, collageCover.Width, collageCover.Height);
-											} catch (e) {
-												console.log("DrawImage: invalid image ");
-											}
-											nb_of_drawn_cover++;
-											break;
-										case 3:
-											try{
-												gb.DrawImage(collageCover, ii_x1, ii_y2, ii_w, ii_h, 0, 0, collageCover.Width, collageCover.Height);
-											} catch (e) {
-												console.log("DrawImage: invalid image ");
-											}
-											nb_of_drawn_cover++;
-											break;
-										case 4:
-											try{
-												gb.DrawImage(collageCover, ii_x2, ii_y2, ii_w, ii_h, 0, 0, collageCover.Width, collageCover.Height);
-											} catch (e) {
-												console.log("DrawImage: invalid image ");
-											}
-											nb_of_drawn_cover++;
-											break;
+								if(this.groups[ii].cover_img) ready_covers++;
+							}
+							if(ready_covers == lim-1) {
+								var All_img = gdi.CreateImage(all_w, all_h);
+								gb = All_img.GetGraphics();
+								var nb_of_drawn_cover = 0;
+								for(var ii=1; ii < lim; ii++) {
+									if(this.groups[ii].cover_img) {
+										var collageCover = this.groups[ii].cover_img;
+										var cachedCover = g_image_cache.cachelist[this.groups[ii].cachekey];
+										if(isImage(cachedCover) && Math.max(cachedCover.Width, cachedCover.Height) > Math.max(collageCover.Width, collageCover.Height)) collageCover = cachedCover;
+										switch(ii) {
+											case 1:
+												try{
+													gb.DrawImage(collageCover, ii_x1, ii_y1, ii_w, ii_h, 0, 0, collageCover.Width, collageCover.Height);
+												} catch (e) {
+													console.log("DrawImage: invalid image ");
+												}
+												nb_of_drawn_cover++;
+												break;
+											case 2:
+												try{
+													gb.DrawImage(collageCover, ii_x2, ii_y1, ii_w, ii_h, 0, 0, collageCover.Width, collageCover.Height);
+												} catch (e) {
+													console.log("DrawImage: invalid image ");
+												}
+												nb_of_drawn_cover++;
+												break;
+											case 3:
+												try{
+													gb.DrawImage(collageCover, ii_x1, ii_y2, ii_w, ii_h, 0, 0, collageCover.Width, collageCover.Height);
+												} catch (e) {
+													console.log("DrawImage: invalid image ");
+												}
+												nb_of_drawn_cover++;
+												break;
+											case 4:
+												try{
+													gb.DrawImage(collageCover, ii_x2, ii_y2, ii_w, ii_h, 0, 0, collageCover.Width, collageCover.Height);
+												} catch (e) {
+													console.log("DrawImage: invalid image ");
+												}
+												nb_of_drawn_cover++;
+												break;
+										};
 									};
 								};
-							};
-							All_img.ReleaseGraphics(gb);
-							this.cover_img_all = All_img;
-							if(properties.circleMode && (properties.displayMode == 1 || properties.displayMode == 2)){
-								if(!this.coverMask) this.DefineCircleMask(this.cover_img_all.Width);
-								width = this.cover_img_all.Width;
-								height = this.cover_img_all.Height;
-								coverMask = this.coverMask.Resize(width, height, 7);
-								this.cover_img_all_mask = this.cover_img_all.Clone(0, 0, width, height);
-								this.cover_img_all_mask.ApplyMask(coverMask);
-								image_to_draw = this.cover_img_all_mask;
-							} else image_to_draw = this.cover_img_all;
+								All_img.ReleaseGraphics(gb);
+								this.cover_img_all = All_img;
+								if(properties.circleMode && (properties.displayMode == 1 || properties.displayMode == 2)){
+									if(!this.coverMask) this.DefineCircleMask(this.cover_img_all.Width);
+									width = this.cover_img_all.Width;
+									height = this.cover_img_all.Height;
+									coverMask = this.coverMask.Resize(width, height, 7);
+									this.cover_img_all_mask = this.cover_img_all.Clone(0, 0, width, height);
+									this.cover_img_all_mask.ApplyMask(coverMask);
+									image_to_draw = this.cover_img_all_mask;
+								} else image_to_draw = this.cover_img_all;
 
-							if(nb_of_drawn_cover==lim-1) {
-								this.cover_img_all_finished = true;
-								gr.DrawImage(image_to_draw, all_x, all_y, all_w, all_h, 0, 0, image_to_draw.Width, image_to_draw.Height, 0, 255);
-							} else {
-								this.cover_img_all = previousAll;
-								this.cover_img_all_mask = previousAllMask;
-								this.cover_img_all_finished = previousAllFinished;
+								if(nb_of_drawn_cover==lim-1) {
+									this.cover_img_all_finished = true;
+									gr.DrawImage(image_to_draw, all_x, all_y, all_w, all_h, 0, 0, image_to_draw.Width, image_to_draw.Height, 0, 255);
+								} else {
+									this.cover_img_all = previousAll;
+									this.cover_img_all_mask = previousAllMask;
+									this.cover_img_all_finished = previousAllFinished;
+								}
 							}
 						} else {
 							if(properties.circleMode && (properties.displayMode == 1 || properties.displayMode == 2)) {
@@ -3553,18 +3608,7 @@ oBrowser = function(name) {
 	}
 	this.startTimer = function(){
 		this.resetTimer();
-		try{
-			this.timerStartTime = Date.now();
-		}catch(e){}
-		brw.timerCounter = 0;
 		this.g_time = setInterval(function() {
-			brw.timerCounter++;
-			//Restart if the animation is desyncronised
-			try{
-				if(Math.abs(brw.timerStartTime+brw.timerCounter*globalProperties.refreshRate-Date.now())>500){
-					brw.startTimer();
-				}
-			}catch(e){}
 			brw.timerScript();
 		}, globalProperties.refreshRate);
 	}
@@ -4929,7 +4973,14 @@ function on_colours_changed() {
 };
 
 function on_script_unload() {
-    //brw.resetTimer();
+    if (typeof brw !== 'undefined' && brw) brw.resetTimer();
+    if (timers.populate) { clearTimeout(timers.populate); timers.populate = false; }
+    if (filterScroll.timerID) { clearInterval(filterScroll.timerID); clearTimeout(filterScroll.timerID); filterScroll.timerID = false; }
+    if (typeof cTouch !== 'undefined' && cTouch.timer) { clearInterval(cTouch.timer); cTouch.timer = false; }
+    if (timers.showPlaylistManager) { clearInterval(timers.showPlaylistManager); timers.showPlaylistManager = false; }
+    if (timers.hidePlaylistManager) { clearInterval(timers.hidePlaylistManager); timers.hidePlaylistManager = false; }
+    if (timers.scrollPman) { clearInterval(timers.scrollPman); timers.scrollPman = false; }
+    if (typeof cPlaylistManager !== 'undefined' && cPlaylistManager.blink_timer) { clearInterval(cPlaylistManager.blink_timer); cPlaylistManager.blink_timer = false; }
 };
 
 //=================================================// Keyboard Callbacks
@@ -4945,7 +4996,7 @@ function on_key_up(vkey) {
         // scroll keys up and down RESET (step and timers)
         brw.keypressed = false;
         filterScroll.timerCounter = -1;
-        filterScroll.timerID && clearTimeout(filterScroll.timerID);
+        if (filterScroll.timerID) { clearInterval(filterScroll.timerID); clearTimeout(filterScroll.timerID); }
         filterScroll.timerID = false;
         if(vkey == VK_SHIFT) {
             brw.SHIFT_start_id = null;
@@ -5422,10 +5473,10 @@ function on_metadb_changed(metadbs, fromhook) {
 	if(brw.current_sourceMode == 0 && inLibrary) {
 		if(filter_text.length > 0) {
 			if(!window.IsVisible) set_update_function('brw.populate(true,11)');
-			else brw.populate(is_first_populate = true,11);
+			else brw.timer_populate(true, 11);
 		} else {
 			if(!window.IsVisible) set_update_function('brw.populate(false,12)');
-			else brw.populate(is_first_populate = false,12);
+			else brw.timer_populate(false, 12);
 		};
 	};
 };

@@ -98,6 +98,7 @@ var scheduler = {
 	hibernate_after_playlist: false
 }
 var g_searchbox = null;
+var g_search_active = false;
 var g_fsize=12;
 var cSearchBox = {};
 var g_genre_cache = null;
@@ -763,7 +764,14 @@ function getFullscreenResumeState(){
 	value = Number(value);
 	return value === 1 || value === 2 ? value : 0;
 }
-function enterFullscreenMode(){
+function enterFullscreenMode(fromNotify){
+	if(fromNotify){
+		if(!getFullscreenResumeState()){
+			var state = g_uihacks.getMainWindowState();
+			window.SetProperty("GLOBAL fullscreen resume", state == WindowState.Maximized ? 2 : 1);
+		}
+		return;
+	}
 	var state = g_uihacks.getMainWindowState();
 	if(state == WindowState.Normal) saveFullRect();
 	window.SetProperty("GLOBAL fullscreen resume", state == WindowState.Maximized ? 2 : 1);
@@ -788,14 +796,16 @@ function restoreWindowedRectAfterFullscreen(attempt){
 	if(rect) fb.Window.Move(rect.x, rect.y, rect.w, rect.h);
 	fullscreen_exit_restore_pending = false;
 }
-function exitFullscreenMode(){
+function exitFullscreenMode(fromNotify){
 	var restore_windowed = getFullscreenResumeState() == 1;
 	window.SetProperty("GLOBAL fullscreen resume", 0);
 	if(restore_windowed && !fullscreen_exit_restore_pending){
 		fullscreen_exit_restore_pending = true;
 		restoreWindowedRectAfterFullscreen(0);
 	}
-	g_uihacks.setFullscreenState(false);
+	if(!fromNotify || g_uihacks.getFullscreenState()){
+		g_uihacks.setFullscreenState(false);
+	}
 }
 function toggleFullscreenMode(){
 	if(g_uihacks.getFullscreenState()) exitFullscreenMode();
@@ -1298,6 +1308,8 @@ function on_mouse_move(x,y,m){
 	if(mini_drag.active){
 		if(!(m & 0x0001)){
 			mini_drag.active = false;
+			mini_drag.down = false;
+			saveMiniRect(true);
 		} else {
 			var dx = x - mini_drag.start_x;
 			var dy = y - mini_drag.start_y;
@@ -2710,7 +2722,8 @@ function on_notify_data(name, info) {
 			toggleLayoutMode();get_colors();g_searchbox.adapt_look_to_layout();
 		break;
 		case "eole_fullscreen_state":
-			if(!info) exitFullscreenMode();
+			if(info) enterFullscreenMode(true);
+			else exitFullscreenMode(true);
 		break;
 		case "enableResizableBorders":
 			globalProperties.enableResizableBorders = info;
@@ -3042,11 +3055,17 @@ oSearch = function() {
 		this.on_size();
 	}
     this.clearInputbox = function(reset_filters) {
+        if (typeof this.inputbox.cancelAutovalidation === "function") this.inputbox.cancelAutovalidation();
+        var hadActiveSearch = g_search_active;
+        g_search_active = false;
         if(this.inputbox.text.length > 0) {
 			this.inputbox.text = "";
+			this.inputbox.prev_text = "";
 			this.inputbox.offset = 0;
 			this.reset_bt.state=ButtonStates.normal;
-			if(reset_filters) window.NotifyOthers("reset_filters",0);
+			if(reset_filters && hadActiveSearch) window.NotifyOthers("reset_filters",0);
+        } else if(reset_filters && hadActiveSearch) {
+			window.NotifyOthers("reset_filters",0);
         };
     };
 
@@ -3161,6 +3180,13 @@ oSearch = function() {
 								break;
 							default:
 								this.inputbox.on_key_down(vkey);
+								if(this.inputbox.text.length == 0) {
+									if (typeof this.inputbox.cancelAutovalidation === "function") this.inputbox.cancelAutovalidation();
+									if (g_search_active) {
+										g_search_active = false;
+										window.NotifyOthers("reset_filters",0);
+									}
+								}
 								break;
 							}
 				}
@@ -3172,6 +3198,7 @@ oSearch = function() {
 		if(this.hide) return;
 		if(!this.inputbox.isActive()) return;
 		if(code==13) {
+			if (typeof this.inputbox.cancelAutovalidation === "function") this.inputbox.cancelAutovalidation();
 			if(this.inputbox.text.length < 3)
 				return;
 			g_launchSearch(properties.autosearch);
@@ -3179,7 +3206,13 @@ oSearch = function() {
 			g_searchHistory.writeSearchHistoryIni();
 		} else if(code!="")	{
 			this.inputbox.on_char(code);
-			if(this.inputbox.text.length==0) window.NotifyOthers("reset_filters",0);
+			if(this.inputbox.text.length==0) {
+				if (typeof this.inputbox.cancelAutovalidation === "function") this.inputbox.cancelAutovalidation();
+				if (g_search_active) {
+					g_search_active = false;
+					window.NotifyOthers("reset_filters",0);
+				}
+			}
 		}
 		if(properties.autosearch || code==13) this.showSearchResults();
     };
@@ -3207,10 +3240,12 @@ oSearch = function() {
 	this.on_init();
 };
 function g_launchSearch(play_results) {
-	var library_list = fb.GetLibraryItems();
-	var play_results = typeof play_results !== 'undefined' ? play_results : false;
+	if (typeof g_searchbox.inputbox.cancelAutovalidation === "function") g_searchbox.inputbox.cancelAutovalidation();
+	g_searchbox.inputbox.prev_text = g_searchbox.inputbox.text;
 	if(g_searchbox.inputbox.text.length < 3)
 		return;
+	var library_list = fb.GetLibraryItems();
+	var play_results = typeof play_results !== 'undefined' ? play_results : false;
 	try {
 		var search_results = fb.GetQueryItems(library_list, g_searchbox.inputbox.text);
 	}
@@ -3219,6 +3254,7 @@ function g_launchSearch(play_results) {
 	}
 	//window.NotifyOthers("search_launched",0);
 	apply_playlist(search_results,play_results,true,false);
+	g_search_active = true;
 	search_results = undefined;
 	window.NotifyOthers("refresh_filters",0);
 	g_searchbox.repaint();
@@ -3409,6 +3445,9 @@ function on_init(){
 		}, 200);
 	}
 	setTimeout(on_colours_changed, 100);
+}
+function on_script_unload() {
+	stopMiniPositionWatch();
 }
 on_init();
 

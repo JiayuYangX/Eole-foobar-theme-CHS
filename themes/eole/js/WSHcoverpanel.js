@@ -54,8 +54,6 @@ var ww = 0,
 var cur_btn = null;
 var g_down = false;
 var g_dble_click = false;
-var animationStartTime = 0;
-var animationCounter = 0;
 var Pause_width = 34;
 function coverPx(value) { return EoleScaling.scale(value); }
 var coverButtonFactor = null;
@@ -161,21 +159,9 @@ function resetAnimation(){
 }
 function startAnimation(){
 	resetAnimation();
-	try{
-		animationStartTime = Date.now();
-	}catch(e){}
-	animationCounter = 0;
 	if(properties.showVisualization>0){
 		animationTimer = setInterval(function() {
-			animationCounter++;
 			if(fb.IsPlaying && !fb.IsPaused && !Randomsetfocus && window.IsVisible) {
-				//Restart if the animation is desyncronised
-				try{
-					if(Math.abs(animationStartTime+animationCounter*properties.refreshRate-Date.now())>500){
-						resetAnimation();
-						startAnimation();
-					}
-				}catch(e){}
 				if(properties.showVisualization>0 && (!g_cover.sidebar_isplaying || layout_state.isEqual(1) || properties.showVisualization==2 || !getTrackInfosVisibility())) {
 					if(height_bar_1>height_bar_max) {direction_bar_1=-1;} else if(height_bar_1<bar_height_min) direction_bar_1=1;
 					height_bar_1=height_bar_1+(coef_bar_1*direction_bar_1)*EoleScaling.getFactor();
@@ -1295,5 +1281,8 @@ function on_init(){
 	on_layout_change(true);
 	refreshCoverScale();
 	if(fb.IsPlaying) g_cover.getArtwork(fb.GetNowPlaying());
+}
+function on_script_unload() {
+	resetAnimation();
 }
 on_init();

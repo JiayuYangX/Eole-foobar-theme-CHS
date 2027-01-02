@@ -848,24 +848,33 @@ oFilterBox = function() {
 		brw.groups_draw.splice(0, brw.groups_draw.length);
 		this.filtered_tracks_count = 0;
 		this.filtered_tracks_time = 0;
-		for(var i in brw.groups){
+		if (!brw._trackInfos && brw._sourceList && brw._sourceList.Count > 0) {
+			var fallbackTrackTF = properties.TFgrouping.length > 0 ? fb.TitleFormat('%TITLE%') : (properties.SingleMultiDisc ? TF.grouping_singlemultidisc_filterbox : TF.grouping_default_filterbox);
+			if (typeof fallbackTrackTF.EvalWithMetadbs === "function") {
+				brw._trackInfos = fallbackTrackTF.EvalWithMetadbs(brw._sourceList);
+			}
+		}
+		for(var i = 0; i < brw.groups.length; i++){
+			var grp = brw.groups[i];
 			if(properties.filterBox_filter_tracks) {
-				brw.groups[i].filtered_tr.splice(0, brw.groups[i].filtered_tr.length);
+				grp.filtered_tr.splice(0, grp.filtered_tr.length);
 				group_match = false;
 			}
-			for(var j in brw.groups[i].tr){
-				if(match(brw.groups[i].tr[j], str) || string.length == 0){
+			var grpCount = typeof grp.count === "number" ? grp.count : grp.pl.Count;
+			for(var j = 0; j < grpCount; j++){
+				var trVal = brw._trackInfos ? brw._trackInfos[grp.trackIndex + j] : (grp.tr ? grp.tr[j] : "");
+				if(match(trVal, str) || string.length == 0){
 					if(properties.filterBox_filter_tracks) {
 						this.filtered_tracks_count++;
-						this.filtered_tracks_time+=brw.groups[i].pl[j].Length;
-						brw.groups[i].filtered_tr.push(j);
+						this.filtered_tracks_time += brw._sourceList ? brw._sourceList[grp.trackIndex + j].Length : grp.pl[j].Length;
+						grp.filtered_tr.push(j);
 						if(!group_match) {
 							brw.groups_draw.push(i);
 							group_match = true;
 						}
 					} else {
-						this.filtered_tracks_count+=brw.groups[i].pl.Count;
-						this.filtered_tracks_time+=brw.groups[i].length;							
+						this.filtered_tracks_count += grpCount;
+						this.filtered_tracks_time += grp.length;
 						brw.groups_draw.push(i);
 						break;
 					}
@@ -2347,7 +2356,7 @@ oShowList = function(parentPanelName) {
 	this.selectAll = function() {
 		var listIndex = [];
 		var IndexStart=brw.groups[this.idx].trackIndex;
-		var IndexEnd=IndexStart+brw.groups[this.idx].pl.Count-1;
+		var IndexEnd=IndexStart+brw.groups[this.idx].count-1;
 		for (var i = IndexStart; i <= IndexEnd; i++) {
 			listIndex.push(i);
 		}
@@ -4749,6 +4758,70 @@ oBrowser = function(name) {
 		this.setResizeButton(EoleScaling.scale(65),EoleScaling.scale(14));
 	}
 
+    this._finalizeGroupRows = function(grp) {
+        if (this.custom_groupby) {
+            var rawGrouping = this._groupingVals ? this._groupingVals[grp.trackIndex] : TF.grouping.EvalWithMetadb(grp.metadb);
+            var groupinfos_rows = rawGrouping.replace(/\r?\n/gm, ' ').split(" ^^ ");
+            grp.firstRow = groupinfos_rows[0];
+            grp.secondRow = (groupinfos_rows[1] != "") ? groupinfos_rows[1] : grp.count + " 音轨";
+        } else {
+            grp.firstRow = grp.artist;
+            grp.secondRow = grp.album;
+        }
+    };
+
+    this._populateChunkGroupMeta = function(newGroups, chunkHandles) {
+        if (!newGroups.length) return;
+        var hasBulk = typeof TF.groupinfos.EvalWithMetadbs === "function";
+        if (properties.TFgrouping.length > 0) {
+            var customInfos = hasBulk ? TF.groupinfoscustom.EvalWithMetadbs(chunkHandles) : null;
+            var crcVals = (hasBulk && typeof globalProperties.tf_crc.EvalWithMetadbs === "function") ? globalProperties.tf_crc.EvalWithMetadbs(chunkHandles) : null;
+            for (var n = 0; n < newGroups.length; n++) {
+                var grp = newGroups[n];
+                var raw = customInfos ? customInfos[n] : TF.groupinfoscustom.EvalWithMetadb(grp.metadb);
+                var parts = raw.replace(/\r?\n/gm, ' ').split(" ^^ ");
+                grp.artist = parts[0];
+                grp.album = parts[1];
+                grp.genre = parts[2];
+                grp.date = parts[3];
+                grp.discnb = parts[4];
+                grp.cachekey = crcVals ? process_cachekey(grp.metadb, globalProperties.tf_crc, crcVals[n]) : process_cachekey(grp.metadb);
+                this._applyGroupDefaultsAndHeader(grp);
+            }
+        } else {
+            var infos = hasBulk ? TF.groupinfos.EvalWithMetadbs(chunkHandles) : null;
+            for (var n = 0; n < newGroups.length; n++) {
+                var grp = newGroups[n];
+                var raw = infos ? infos[n] : TF.groupinfos.EvalWithMetadb(grp.metadb);
+                var parts = raw.replace(/\r?\n/gm, ' ').split(" ^^ ");
+                grp.genre = parts[0];
+                grp.date = parts[1];
+                grp.discnb = parts[2];
+                grp.cachekey = process_cachekey(grp.metadb, '', parts[3]);
+                this._applyGroupDefaultsAndHeader(grp);
+            }
+        }
+    };
+
+    this._applyGroupDefaultsAndHeader = function(grp) {
+        if (grp.album == "?") grp.album = "单曲";
+        if (grp.artist == "?") grp.artist = "未知艺术家";
+        if (grp.genre == "?") grp.genre = "";
+        this._finalizeGroupRows(grp);
+        if (properties.extractYearFromDate && properties.showdateOverCover) grp.year = grp.date.extract_year();
+        if (grp.trackIndex == 0) {
+            this.albumName = grp.album;
+            this.artistName = grp.artist;
+            this.genreName = grp.genre;
+            this.date = grp.date;
+        } else {
+            if (this.albumName != "" && this.albumName.toUpperCase() != grp.album.toUpperCase()) this.albumName = "";
+            if (this.artistName != "" && this.artistName.toUpperCase() != grp.artist.toUpperCase()) this.artistName = "";
+            if (this.genreName != "" && this.genreName.toUpperCase() != grp.genre.toUpperCase()) this.genreName = "";
+            if (this.date != "" && this.date.toUpperCase() != grp.date.toUpperCase()) this.date = "";
+        }
+    };
+
     this.get_albums = function(start, str_comp){
         if(start == null){
             for(var t = 0; t < get_albums_timer.length; t++) clearTimeout(get_albums_timer[t]);
@@ -4771,8 +4844,44 @@ oBrowser = function(name) {
 			if(this.showFilterBox) g_filterbox.clearInputbox();
 			this.custom_groupby = (properties.TFgrouping!="");
 			this.get_metrics_called	= false;
-			this.totalTracks = this.list.Count;
+			this._sourceList = this.list;
+			this.totalTracks = this._sourceList.Count;
 			this.ellipse_size = 0;
+			this._groupingVals = null;
+			this._trackInfos = null;
+			this._searchedTrackIndex = -1;
+			if (this.totalTracks > 0) {
+				if (typeof this._sourceList.CalcTotalDuration === "function") {
+					this.totalTime = this._sourceList.CalcTotalDuration();
+				}
+				if (this.searched_track != null && this.searched_track_rawpath == "" && typeof this._sourceList.Find === "function") {
+					this._searchedTrackIndex = this._sourceList.Find(this.searched_track);
+				}
+				if (properties.TFgrouping.length > 0) {
+					this.current_grouping = properties.TFgrouping;
+					if (typeof TF.grouping.EvalWithMetadbs === "function") {
+						this._groupingVals = TF.grouping.EvalWithMetadbs(this._sourceList);
+					}
+					if (this.showFilterBox) {
+						var titleTF = fb.TitleFormat('%TITLE%');
+						if (typeof titleTF.EvalWithMetadbs === "function") {
+							this._trackInfos = titleTF.EvalWithMetadbs(this._sourceList);
+						}
+					}
+				} else {
+					var activeTF;
+					if (this.showFilterBox) {
+						activeTF = properties.SingleMultiDisc ? TF.grouping_singlemultidisc_filterbox : TF.grouping_default_filterbox;
+					} else {
+						activeTF = properties.SingleMultiDisc ? TF.grouping_singlemultidisc : TF.grouping_default;
+					}
+					this.current_grouping = properties.SingleMultiDisc ? properties.TFgrouping_singlemultidisc : properties.TFgrouping_default;
+					if (typeof activeTF.EvalWithMetadbs === "function") {
+						this._groupingVals = activeTF.EvalWithMetadbs(this._sourceList);
+						this._trackInfos = this._groupingVals;
+					}
+				}
+			}
 			//gTime_covers = fb.CreateProfiler();
 			//gTime_covers.Reset();
 			//console.log("get albums started time:"+gTime_covers.Time);
@@ -4781,35 +4890,32 @@ oBrowser = function(name) {
         var i = this.groups.length, k = start, temp = "", string_compare = str_comp;
 		var currentCallIndex = 0;
         this.gTime.Reset();
-        var trackinfos = "", arr = [], group = "";
-		var trackinfosTF = properties.TFgrouping.length > 0 ? fb.TitleFormat('%TITLE%') : null;
-		
-		if(this.list==undefined) return;
+        var trackinfos = "", arr = [];
+		var trackinfosTF = (!this._trackInfos && properties.TFgrouping.length > 0) ? fb.TitleFormat('%TITLE%') : null;
+		var sourceList = this._sourceList;
+		var groupingVals = this._groupingVals;
+		var hasTotalDuration = sourceList && typeof sourceList.CalcTotalDuration === "function";
+		var needRawPathSearch = this.searched_track_rawpath != "" && !this.found_searched_track;
+		var needCompareSearch = this.searched_track != null && this._searchedTrackIndex < 0 && !needRawPathSearch && !this.found_searched_track;
+		var chunkGroups = [];
+		var chunkHandles = new FbMetadbHandleList();
+		var pendingFinalize = [];
+
+		if(sourceList==undefined) return;
         while(k < this.totalTracks){
-            var item = this.list[k];
+            var item = null;
             if(properties.TFgrouping.length > 0) {
-                group_string = TF.grouping.EvalWithMetadb(item);
-				trackinfos = trackinfosTF.EvalWithMetadb(item);
+                group_string = groupingVals ? groupingVals[k] : (item = sourceList[k], TF.grouping.EvalWithMetadb(item));
 				this.current_grouping = properties.TFgrouping;
             } else {
 				if(this.showFilterBox){
-					if(properties.SingleMultiDisc) {
-						trackinfos = TF.grouping_singlemultidisc_filterbox.EvalWithMetadb(item);
-						this.current_grouping = properties.TFgrouping_singlemultidisc;
-					} else {
-						trackinfos = TF.grouping_default_filterbox.EvalWithMetadb(item);
-						this.current_grouping = properties.TFgrouping_default;
-					}
+					trackinfos = groupingVals ? groupingVals[k] : (item = sourceList[k], (properties.SingleMultiDisc ? TF.grouping_singlemultidisc_filterbox : TF.grouping_default_filterbox).EvalWithMetadb(item));
+					this.current_grouping = properties.SingleMultiDisc ? properties.TFgrouping_singlemultidisc : properties.TFgrouping_default;
 					arr = trackinfos.replace(/\r?\n/gm, ' ').split(" ^^ ");
 					group_string = arr[0]+arr[1];
 				} else {
-					if(properties.SingleMultiDisc) {
-						trackinfos = TF.grouping_singlemultidisc.EvalWithMetadb(item);
-						this.current_grouping = properties.TFgrouping_singlemultidisc;
-					} else {
-						trackinfos = TF.grouping_default.EvalWithMetadb(item);
-						this.current_grouping = properties.TFgrouping_default;
-					}
+					trackinfos = groupingVals ? groupingVals[k] : (item = sourceList[k], (properties.SingleMultiDisc ? TF.grouping_singlemultidisc : TF.grouping_default).EvalWithMetadb(item));
+					this.current_grouping = properties.SingleMultiDisc ? properties.TFgrouping_singlemultidisc : properties.TFgrouping_default;
 					group_string = trackinfos;
 				}
             }
@@ -4820,92 +4926,71 @@ oBrowser = function(name) {
                 string_compare = temp;
 
 				if(i>0) {
-					if(this.custom_groupby) {
-						var groupinfos_rows = TF.grouping.EvalWithMetadb(this.groups[i-1].pl[0]).replace(/\r?\n/gm, ' ').split(" ^^ ");
-						this.groups[i-1].firstRow = groupinfos_rows[0];
-						this.groups[i-1].secondRow = (groupinfos_rows[1]!="")?groupinfos_rows[1]:this.groups[i-1].pl.Count+(this.groups[i-1].pl.Count>1?" 音轨":" 音轨");
-					} else {
-						this.groups[i-1].firstRow = this.groups[i-1].artist
-						this.groups[i-1].secondRow = this.groups[i-1].album;
-					}
-					this.totalTime += this.groups[i-1].length;
+					pendingFinalize.push(this.groups[i-1]);
 				}
 
-                this.groups[i] = {};
+				if (!item) item = sourceList[k];
+                var grp = new oGraphicGroup(sourceList, k, item, i);
+                grp.tracktype = TrackType(item);
+                if (properties.TFgrouping.length == 0) {
+                    if (!this.showFilterBox) arr = trackinfos.replace(/\r?\n/gm, ' ').split(" ^^ ");
+                    grp.artist = arr[0];
+                    grp.album = arr[1];
+                }
+                if (!this._trackInfos && trackinfosTF) {
+                    grp.tr = [trackinfosTF.EvalWithMetadb(item)];
+                } else if (!this._trackInfos) {
+                    grp.tr = [trackinfos];
+                }
+                if (!hasTotalDuration) {
+                    grp._length = item.Length;
+                }
+                this.groups[i] = grp;
 				this.groups_draw.push(i);
-                this.groups[i].trackIndex = k;
-				this.groups[i].tracktype = TrackType(item);
-
-				if(properties.TFgrouping.length > 0) {
-					groupinfoscustom = TF.groupinfoscustom.EvalWithMetadb(item);
-					groupinfoscustom = groupinfoscustom.replace(/\r?\n/gm, ' ').split(" ^^ ");
-					this.groups[i].artist = groupinfoscustom[0];
-					this.groups[i].album = groupinfoscustom[1];
-					this.groups[i].genre = groupinfoscustom[2];
-					this.groups[i].date = groupinfoscustom[3];
-					this.groups[i].discnb = groupinfoscustom[4];
-					this.groups[i].cachekey = process_cachekey(item);
-				} else {
-					if(!this.showFilterBox) arr = trackinfos.replace(/\r?\n/gm, ' ').split(" ^^ ");
-					groupinfos = TF.groupinfos.EvalWithMetadb(item);
-					groupinfos = groupinfos.replace(/\r?\n/gm, ' ').split(" ^^ ");
-					this.groups[i].artist = arr[0];
-					this.groups[i].album = arr[1];
-					this.groups[i].genre = groupinfos[0];
-					this.groups[i].date = groupinfos[1];
-					this.groups[i].discnb = groupinfos[2];
-					this.groups[i].cachekey = process_cachekey(item,'',groupinfos[3]);
-				}
-				
-				if(this.groups[i].album=="?") this.groups[i].album="单曲";
-				if(this.groups[i].artist=="?") this.groups[i].artist="未知艺术家";
-				if(this.groups[i].genre=="?") this.groups[i].genre="";
-
-				if(properties.extractYearFromDate && properties.showdateOverCover) this.groups[i].year = this.groups[i].date.extract_year();
-
-                this.groups[i].pl = new FbMetadbHandleList();
-                this.groups[i].pl.Add(item);
-                this.groups[i].tr = [];
-				this.groups[i].filtered_tr = [];
-                this.groups[i].tr.push(trackinfos);
-                this.groups[i].length = item.Length;
-
-                this.groups[i].metadb = item;
-                this.groups[i].tid = -1;
-				this.groups[i].mask_applied=false;
-                this.groups[i].idx = i;
-
-				if(k==0){
-					this.albumName = this.groups[i].album;
-					this.artistName = this.groups[i].artist;
-					this.genreName = this.groups[i].genre;
-					this.date = this.groups[i].date;
-				} else {
-					if(this.albumName!= "" && this.albumName.toUpperCase()!=this.groups[i].album.toUpperCase()) this.albumName="";
-					if(this.artistName!= "" && this.artistName.toUpperCase()!=this.groups[i].artist.toUpperCase()) this.artistName="";
-					if(this.genreName!= "" && this.genreName.toUpperCase()!=this.groups[i].genre.toUpperCase()) this.genreName="";
-					if(this.date!= "" && this.date.toUpperCase()!=this.groups[i].date.toUpperCase()) this.date="";
-				}
-				this.groups[i].save_requested=false;
-				this.groups[i].load_requested=0;
+				chunkGroups.push(grp);
+				chunkHandles.Add(item);
                 i++;
             } else {
-                this.groups[i-1].pl.Add(item);
-                this.groups[i-1].length += item.Length;
-                this.groups[i-1].tr.push(trackinfos);
+                var prevGrp = this.groups[i-1];
+                prevGrp.count++;
+                if (!hasTotalDuration) {
+                    if (!item) item = sourceList[k];
+                    prevGrp._length += item.Length;
+                }
+                if (!this._trackInfos) {
+                    if (!item) item = sourceList[k];
+                    prevGrp.tr.push(trackinfosTF ? trackinfosTF.EvalWithMetadb(item) : trackinfos);
+                }
             }
-			if((this.searched_track!=null || this.searched_track_rawpath!="") && !this.found_searched_track)  {
-				if(this.searched_track_rawpath!="" && this.searched_track_rawpath==item.RawPath) {
+			if (!this.found_searched_track) {
+				if (this._searchedTrackIndex === k) {
 					this.found_searched_track = true;
-					this.searched_track = item;
-				} else if(this.searched_track!=null) this.found_searched_track = item.Compare(this.searched_track);
-				if(this.found_searched_track) {
-					this.found_albumIdx=this.groups_draw.length-1;
+					this.found_albumIdx = this.groups_draw.length - 1;
+				} else if (needRawPathSearch) {
+					if (!item) item = sourceList[k];
+					if (this.searched_track_rawpath == item.RawPath) {
+						this.found_searched_track = true;
+						this.searched_track = item;
+						this.found_albumIdx = this.groups_draw.length - 1;
+						needRawPathSearch = false;
+					}
+				} else if (needCompareSearch) {
+					if (!item) item = sourceList[k];
+					if (item.Compare(this.searched_track)) {
+						this.found_searched_track = true;
+						this.found_albumIdx = this.groups_draw.length - 1;
+						needCompareSearch = false;
+					}
 				}
 			}
             k++;currentCallIndex++;
 			//Set a timer to avoid freezing on really big libraries
             if(currentCallIndex > 500 && this.gTime.Time > 150){
+				this._populateChunkGroupMeta(chunkGroups, chunkHandles);
+				for (var pf = 0; pf < pendingFinalize.length; pf++) {
+					this._finalizeGroupRows(pendingFinalize[pf]);
+					if (!hasTotalDuration) this.totalTime += pendingFinalize[pf].length;
+				}
 				var nextComp = string_compare;
 				var nextIdx = k;
 				var timerId = setTimeout(function(){
@@ -4919,20 +5004,17 @@ oBrowser = function(name) {
             }
         }
 
+		this._populateChunkGroupMeta(chunkGroups, chunkHandles);
+		for (var pf = 0; pf < pendingFinalize.length; pf++) {
+			this._finalizeGroupRows(pendingFinalize[pf]);
+			if (!hasTotalDuration) this.totalTime += pendingFinalize[pf].length;
+		}
+
 		if(k==this.totalTracks) {
 			//last group headers
 			if(this.groups.length>0){
-
-				if(this.custom_groupby) {
-					var groupinfos_rows = TF.grouping.EvalWithMetadb(this.groups[i-1].pl[0]).split(" ^^ ");
-					this.groups[this.groups.length-1].firstRow = groupinfos_rows[0];
-					this.groups[this.groups.length-1].secondRow = (groupinfos_rows[1]!="")?groupinfos_rows[1]:this.groups[this.groups.length-1].pl.Count+(this.groups[this.groups.length-1].pl.Count>1?" 音轨":" 音轨");
-				} else {
-					this.groups[this.groups.length-1].firstRow = this.groups[this.groups.length-1].artist
-					this.groups[this.groups.length-1].secondRow = this.groups[this.groups.length-1].album;
-				}
-
-				this.totalTime += this.groups[this.groups.length-1].length;
+				this._finalizeGroupRows(this.groups[this.groups.length-1]);
+				if (!hasTotalDuration) this.totalTime += this.groups[this.groups.length-1].length;
 				if(this.searched_track!=null && this.found_albumIdx>-1) {
 					this.seek_track(this.searched_track, this.found_albumIdx);
 					this.found_albumIdx=-1;
@@ -4946,6 +5028,7 @@ oBrowser = function(name) {
 			this.firstInitialisation=false;
 			if(properties.showheaderbar) g_headerbar.setDisplayedInfo();
 			this.list = undefined;
+			this._groupingVals = null;
 			//console.log("get albums finished time:"+gTime_covers.Time);
 		}
         this.rowsCount = Math.ceil(this.groups.length / this.totalColumns);
@@ -5596,10 +5679,10 @@ oBrowser = function(name) {
 				}
 				plman.ActivePlaylist = this.SourcePlaylistIdx;
 				plman.PlayingPlaylist = this.SourcePlaylistIdx;
-				plman.SetPlaylistFocusItemByHandle(plman.ActivePlaylist, this.groups[this.groups_draw[group_id]].pl[0]);
+				plman.SetPlaylistFocusItemByHandle(plman.ActivePlaylist, this.groups[this.groups_draw[group_id]].metadb);
 				if(fb.IsPaused) fb.Stop();
 				plman.FlushPlaybackQueue();
-				fb.RunContextCommandWithMetadb("添加到播放队列", this.groups[this.groups_draw[group_id]].pl[0]);
+				fb.RunContextCommandWithMetadb("添加到播放队列", this.groups[this.groups_draw[group_id]].metadb);
 				fb.Play();
 			} else {
 				plman.ClearPlaylist(PlaybackPlaylist);
@@ -5812,18 +5895,7 @@ oBrowser = function(name) {
 	}
 	this.startTimer = function(){
 		this.resetTimer();
-		try {
-			this.timerStartTime = Date.now();
-		} catch(e){}
-		brw.timerCounter = 0;
 		this.g_time = setInterval(function() {
-			brw.timerCounter++;
-			//Restart if the animation is desyncronised
-			try{
-				if(Math.abs(brw.timerStartTime+brw.timerCounter*globalProperties.refreshRate-Date.now())>500){
-					brw.startTimer();
-				}
-			}catch(e){}
 			brw.timerScript();
 		}, globalProperties.refreshRate);
 	}
@@ -6041,13 +6113,49 @@ oBrowser = function(name) {
 
 		if(typeof(albumIdx) == "undefined") {
 			found = false;
-			for(var a = 0; a < total_albums; a++) {
-				total_tracks = this.groups[this.groups_draw[a]].pl.Count;
-				for(var t = 0; t < total_tracks; t++) {
-					found = this.groups[this.groups_draw[a]].pl[t].Compare(metadb);
+			if (this._sourceList && typeof this._sourceList.Find === "function" && this.groups.length > 0) {
+				var trackPos = this._sourceList.Find(metadb);
+				if (trackPos >= 0) {
+					var lo = 0, hi = this.groups.length - 1, grpIdx = -1;
+					while (lo <= hi) {
+						var mid = (lo + hi) >> 1;
+						var g = this.groups[mid];
+						if (trackPos < g.trackIndex) hi = mid - 1;
+						else if (trackPos >= g.trackIndex + g.count) lo = mid + 1;
+						else { grpIdx = mid; break; }
+					}
+					if (grpIdx >= 0) {
+						if (grpIdx < total_albums && this.groups_draw[grpIdx] === grpIdx) {
+							a = grpIdx;
+							found = true;
+						} else {
+							var drawIdx = this.groups_draw.indexOf(grpIdx);
+							if (drawIdx !== -1) {
+								a = drawIdx;
+								found = true;
+							}
+						}
+					}
+				}
+			}
+			if (!found) {
+				for(var a = 0; a < total_albums; a++) {
+					var grp = this.groups[this.groups_draw[a]];
+					total_tracks = grp.count;
+					if (this._sourceList) {
+						var baseIdx = grp.trackIndex;
+						for(var t = 0; t < total_tracks; t++) {
+							found = this._sourceList[baseIdx + t].Compare(metadb);
+							if(found) break;
+						}
+					} else {
+						for(var t = 0; t < total_tracks; t++) {
+							found = grp.pl[t].Compare(metadb);
+							if(found) break;
+						}
+					}
 					if(found) break;
 				}
-				if(found) break;
 			}
 		} else {a=albumIdx;found=true;}
 		if(found) { // scroll to album and open showlist
@@ -6172,10 +6280,70 @@ oBrowser = function(name) {
 	}
 	this.Dispose = function (){
 		for(var i=0; i < this.groups.length; i++) {
-			this.groups[i].pl = undefined;
+			this.groups[i]._pl = undefined;
+			this.groups[i]._sourceList = null;
 		}
+		this._sourceList = null;
+		this._groupingVals = null;
+		this._trackInfos = null;
 	}
 }
+function oGraphicGroup(sourceList, trackIndex, metadb, idx) {
+	this._sourceList = sourceList;
+	this._pl = null;
+	this._length = -1;
+	this.trackIndex = trackIndex;
+	this.count = 1;
+	this.metadb = metadb;
+	this.idx = idx;
+	this.filtered_tr = [];
+	this.tid = -1;
+	this.mask_applied = false;
+	this.save_requested = false;
+	this.load_requested = 0;
+}
+Object.defineProperty(oGraphicGroup.prototype, "pl", {
+	get: function () {
+		if (!this._pl) {
+			var list = new FbMetadbHandleList();
+			if (this._sourceList) {
+				var end = Math.min(this.trackIndex + this.count, this._sourceList.Count);
+				for (var j = this.trackIndex; j < end; j++) {
+					list.Add(this._sourceList[j]);
+				}
+			}
+			this._pl = list;
+		}
+		return this._pl;
+	},
+	set: function (value) {
+		this._pl = value;
+	},
+	configurable: true
+});
+Object.defineProperty(oGraphicGroup.prototype, "length", {
+	get: function () {
+		if (this._length < 0) {
+			var total = 0;
+			if (this._sourceList) {
+				var end = Math.min(this.trackIndex + this.count, this._sourceList.Count);
+				for (var j = this.trackIndex; j < end; j++) {
+					total += this._sourceList[j].Length;
+				}
+			} else if (this._pl) {
+				for (var j = 0; j < this._pl.Count; j++) {
+					total += this._pl[j].Length;
+				}
+			}
+			this._length = total;
+		}
+		return this._length;
+	},
+	set: function (value) {
+		this._length = value;
+	},
+	configurable: true
+});
 // ===================================================== Filter Toggle Button =============================================
 function toggleLibraryFilterState(){
 	libraryfilter_state.toggleValue();
@@ -6421,11 +6589,15 @@ function populate_with_library_covers(start_items, str_comp_items){
 		covers_current_item++;
 		//Set a timer to avoid freezing on really big libraries
 		if(covers_current_item%250 == 0 && gTime_covers.Time > 100){
-			string_compare_items_timeout=string_compare_items;
-			populate_covers_timer[populate_covers_timer.length] = setTimeout(function(){
-				clearTimeout(populate_covers_timer[populate_covers_timer.length-1]);
-				populate_with_library_covers(covers_current_item,string_compare_items_timeout);
+			var nextItem = covers_current_item;
+			var nextCompare = string_compare_items;
+			var coverTimerId = setTimeout(function(){
+				clearTimeout(coverTimerId);
+				var pos = populate_covers_timer.indexOf(coverTimerId);
+				if (pos !== -1) populate_covers_timer.splice(pos, 1);
+				populate_with_library_covers(nextItem, nextCompare);
 			}, 25);
+			populate_covers_timer.push(coverTimerId);
 			return;
 		}
 	}
@@ -6441,7 +6613,7 @@ function populate_with_library_covers(start_items, str_comp_items){
 
 function ClearCoversTimers(){
 	for(var i=0; i < populate_covers_timer.length; i++) {
-		window.ClearInterval(populate_covers_timer[i]);
+		clearTimeout(populate_covers_timer[i]);
 	}
 	populate_covers_timer = [];
 };
@@ -7063,7 +7235,7 @@ function on_mouse_rbtn_down(x, y){
 				plman.ClearPlaylistSelection(plman.ActivePlaylist);
 				var listIndex = [];
 				var IndexStart=brw.groups[brw.groups_draw[check__]].trackIndex;
-				var IndexEnd=IndexStart+brw.groups[brw.groups_draw[check__]].pl.Count-1;
+				var IndexEnd=IndexStart+brw.groups[brw.groups_draw[check__]].count-1;
 				for (var i = IndexStart; i <= IndexEnd; i++) {
 					listIndex.push(i);
 				}
@@ -7164,7 +7336,7 @@ function on_mouse_move(x, y, m) {
 				show_text : false,
 				use_album_art : false,
 				use_theming : false,
-				custom_image : createDragImg(brw.groups[brw.groups_draw[brw.clicked_id]].cover_img, 80, brw.groups[brw.groups_draw[brw.clicked_id]].pl.Count),
+				custom_image : createDragImg(brw.groups[brw.groups_draw[brw.clicked_id]].cover_img, 80, brw.groups[brw.groups_draw[brw.clicked_id]].count),
 			}
 			var effect = fb.DoDragDrop(window.ID, items, g_drop_effect.copy | g_drop_effect.move | g_drop_effect.link, options);
 			// nothing happens here until the mouse button is released
@@ -7534,7 +7706,8 @@ function on_script_unload() {
     stopGraphicBrowserProgressTimer();
     for(var t = 0; t < get_albums_timer.length; t++) clearTimeout(get_albums_timer[t]);
     get_albums_timer = [];
-    //brw.resetTimer();
+    ClearCoversTimers();
+    if (typeof brw !== 'undefined' && brw) brw.resetTimer();
 }
 
 //=================================================// Playback Callbacks =================================================

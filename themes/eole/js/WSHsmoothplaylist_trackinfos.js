@@ -3996,18 +3996,7 @@ oBrowser = function(name) {
 	this.startTimer = function(){
 		this.resetTimer();
 		this.setDisplayedPlaylistProperties(false);
-		try{
-			this.timerStartTime = Date.now();
-		}catch(e){}
-		brw.timerCounter = 0;
 		this.g_time = setInterval(function() {
-			brw.timerCounter++;
-			//Restart if the animation is desyncronised
-			try{
-				if(Math.abs(brw.timerStartTime+brw.timerCounter*globalProperties.refreshRate-Date.now())>500){
-					brw.startTimer();
-				}
-			}catch(e){}
 			brw.timerScript();
 		}, globalProperties.refreshRate);
 	}
@@ -4853,11 +4842,11 @@ oBrowser = function(name) {
         var first_chr = cList.search_string.substring(0,1);
         var len = cList.search_string.length;
 
-        // which start point for the search
-        if(this.list.count > 1000) {
-            albumartist = properties.tf_albumartist.EvalWithMetadb(this.list.Item(Math.floor(this.list.Count / 2)));
-            chr = albumartist.substring(0,1);
-            if(first_chr.charCodeAt(first_chr) > chr.charCodeAt(chr)) {
+        // which start point for the search (skip midpoint lookup when cached group headers are used)
+        if((!properties.showGroupHeaders || filter_text.length > 0) && this.list.Count > 1000) {
+            albumartist = properties.tf_albumartist.EvalWithMetadb(this.list[Math.floor(this.list.Count / 2)]);
+            chr = albumartist.substring(0,1).toUpperCase();
+            if(chr.length > 0 && first_chr.charCodeAt(0) > chr.charCodeAt(0)) {
                 gstart = Math.floor(this.list.Count / 2);
             } else {
                 gstart = 0;
@@ -4871,8 +4860,9 @@ oBrowser = function(name) {
             // 1st search on "album artist" TAG
             var format_str = "";
 			var tot = this.list.Count;
+			var bulkAlbumArtist = (tot > 0 && typeof properties.tf_albumartist.EvalWithMetadbs === "function") ? properties.tf_albumartist.EvalWithMetadbs(this.list) : null;
             for(var i = gstart; i < tot; i++) {
-                albumartist = properties.tf_albumartist.EvalWithMetadb(this.list[i]);
+                albumartist = bulkAlbumArtist ? bulkAlbumArtist[i] : properties.tf_albumartist.EvalWithMetadb(this.list[i]);
                 format_str = albumartist.substring(0,len).toUpperCase();
                 if(format_str == cList.search_string) {
                     pid = i;
@@ -4884,7 +4874,7 @@ oBrowser = function(name) {
             if(pid < 0) {
                 var format_str = "";
                 for(var i = 0; i < gstart; i++) {
-                    albumartist = properties.tf_albumartist.EvalWithMetadb(this.list[i]);
+                    albumartist = bulkAlbumArtist ? bulkAlbumArtist[i] : properties.tf_albumartist.EvalWithMetadb(this.list[i]);
                     format_str = albumartist.substring(0,len).toUpperCase();
                     if(format_str == cList.search_string) {
                         pid = i;
@@ -4897,8 +4887,9 @@ oBrowser = function(name) {
                 // 2nd search on "artist" TAG
                 var format_str = "";
 				var tot = this.list.Count;
+				var bulkArtist = (tot > 0 && typeof properties.tf_artist.EvalWithMetadbs === "function") ? properties.tf_artist.EvalWithMetadbs(this.list) : null;
                 for(var i = 0; i < tot; i++) {
-                    artist = properties.tf_artist.EvalWithMetadb(this.list[i]);
+                    artist = bulkArtist ? bulkArtist[i] : properties.tf_artist.EvalWithMetadb(this.list[i]);
                     format_str = artist.substring(0,len).toUpperCase();
                     if(format_str == cList.search_string) {
                         pid = i;
@@ -5733,9 +5724,24 @@ function on_colours_changed(force) {
 	}
 };
 
+function clearScrollBarTimer() {
+    if (cScrollBar.timerID) {
+        clearInterval(cScrollBar.timerID);
+        clearTimeout(cScrollBar.timerID);
+        cScrollBar.timerID = false;
+    }
+}
+
 function on_script_unload() {
     stopSmoothProgressTimer();
-    //brw.resetTimer();
+    if (typeof brw !== 'undefined' && brw) brw.resetTimer();
+    clearScrollBarTimer();
+    if (cScrollBar.timerID1) { clearInterval(cScrollBar.timerID1); cScrollBar.timerID1 = false; }
+    if (typeof cTouch !== 'undefined' && cTouch.timer) { clearInterval(cTouch.timer); cTouch.timer = false; }
+    if (timers.showPlaylistManager) { clearInterval(timers.showPlaylistManager); timers.showPlaylistManager = false; }
+    if (timers.hidePlaylistManager) { clearInterval(timers.hidePlaylistManager); timers.hidePlaylistManager = false; }
+    if (timers.scrollPman) { clearInterval(timers.scrollPman); timers.scrollPman = false; }
+    if (typeof cPlaylistManager !== 'undefined' && cPlaylistManager.blink_timer) { clearInterval(cPlaylistManager.blink_timer); cPlaylistManager.blink_timer = false; }
 };
 
 //=================================================// Keyboard Callbacks
@@ -5752,8 +5758,7 @@ function on_key_up(vkey) {
         // scroll keys up and down RESET (step and timers)
         brw.keypressed = false;
         cScrollBar.timerCounter = -1;
-        cScrollBar.timerID && clearTimeout(cScrollBar.timerID);
-        cScrollBar.timerID = false;
+        clearScrollBarTimer();
         if(vkey == VK_SHIFT) {
             brw.SHIFT_start_id = null;
             brw.SHIFT_count = 0;
@@ -5780,8 +5785,7 @@ function vk_up() {
         };
         // kill timer
         cScrollBar.timerCounter = -1;
-        cScrollBar.timerID && clearTimeout(cScrollBar.timerID);
-        cScrollBar.timerID = false;
+        clearScrollBarTimer();
     } else {
 		
         switch(brw.rows[new_row].type) {
@@ -5814,8 +5818,7 @@ function vk_up() {
     } else {
         // kill timer
         cScrollBar.timerCounter = -1;
-        cScrollBar.timerID && clearTimeout(cScrollBar.timerID);
-        cScrollBar.timerID = false;
+        clearScrollBarTimer();
     };
 };
 
@@ -5830,8 +5833,7 @@ function vk_down() {
         };
         // kill timer
         cScrollBar.timerCounter = -1;
-        cScrollBar.timerID && clearTimeout(cScrollBar.timerID);
-        cScrollBar.timerID = false;
+        clearScrollBarTimer();
     } else {
 		//console.log("new_row"+new_row+" g_focus_id"+g_focus_id+" brw.row lenght"+brw.rows.length+" brw.rows[new_row].albumId"+brw.rows[new_row].albumId+" brw.rows[new_row].type"+brw.rows[new_row].type+"brw.groups[brw.rows[new_row]"+brw.groups[brw.rows[new_row]]+"brw.groups length"+brw.groups.length+" brw.groups[new_row]"+brw.groups[new_row].collapsed)		
 		if(typeof brw.rows[new_row] == 'undefined') return;
@@ -5883,8 +5885,7 @@ function vk_down() {
     } else {
         // kill timer
         cScrollBar.timerCounter = -1;
-        cScrollBar.timerID && clearTimeout(cScrollBar.timerID);
-        cScrollBar.timerID = false;
+        clearScrollBarTimer();
     };
 };
 
@@ -5901,8 +5902,7 @@ function vk_pgup() {
         };
         // kill timer
         cScrollBar.timerCounter = -1;
-        cScrollBar.timerID && clearTimeout(cScrollBar.timerID);
-        cScrollBar.timerID = false;
+        clearScrollBarTimer();
     } else {
         switch(brw.rows[new_row].type) {
             case 0: // track row
@@ -5937,8 +5937,7 @@ function vk_pgup() {
     } else {
         // kill timer
         cScrollBar.timerCounter = -1;
-        cScrollBar.timerID && clearTimeout(cScrollBar.timerID);
-        cScrollBar.timerID = false;
+        clearScrollBarTimer();
     };
 };
 
@@ -5989,8 +5988,7 @@ function vk_pgdn() {
     } else {
         // kill timer
         cScrollBar.timerCounter = -1;
-        cScrollBar.timerID && clearTimeout(cScrollBar.timerID);
-        cScrollBar.timerID = false;
+        clearScrollBarTimer();
     };
 };
 

@@ -348,10 +348,15 @@ class FilmStrip {
 		}
 		if (!this.items.length) return;
 		if (!this.loadTimer) this.loadTimer = setInterval(() => {
+			if (!window.ID) {
+				clearInterval(this.loadTimer);
+				this.loadTimer = null;
+				return;
+			}
 			if (this.items.length) {
 				const v = this.items[0];
 				if (!v.key) this.items.shift();
-				else if (window.ID) {
+				else {
 					const key = this.getKey(v.key);
 					if (!this.cache[key]) {
 						const embeddedImg = img.isEmbedded('thumb', v.ix);
