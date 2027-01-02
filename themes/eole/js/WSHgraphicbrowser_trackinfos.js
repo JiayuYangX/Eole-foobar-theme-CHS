@@ -1664,8 +1664,6 @@ oShowList = function(parentPanelName) {
     this.playing_row_h = 0;
 	this.isHoverLink = false;
 	this.hscr_height = 20;
-	this.hscr_vpadding = 9;
-	this.hscr_vpadding_hover = 6;
 	this.hscr_btn_w = 30;
 	this.hscr_btn_h = this.hscr_height+2;
 	this.drag_showlist_hscrollbar = false;
@@ -2646,11 +2644,15 @@ oShowList = function(parentPanelName) {
 						this.hscr_y = this.y + this.marginTop + slh - this.hscr_height;
 						this.hscr_x = this.x+12+(this.prev_bt.w)+this.hscr_cursor_pos;
 
-						if(this.scrollbar_cursor_hover) var vpadding = this.hscr_vpadding_hover;
-						else var vpadding = this.hscr_vpadding;
+						var thumbHeight = scrollbarThumbSize(this.drag_showlist_hscrollbar || this.scrollbar_cursor_hover ? 6 : 2);
+						var vpadding = Math.floor((this.hscr_height - thumbHeight) / 2);
+						var cursorColor = this.scrollbar_cursor_color;
+						if(this.drag_showlist_hscrollbar || (this.scrollbar_cursor_hover && this.click_down_scrollbar))
+							cursorColor = this.light_bg ? GetGrey(0,180) : GetGrey(255,140);
+						else if(this.scrollbar_cursor_hover)
+							cursorColor = this.light_bg ? GetGrey(0,150) : GetGrey(255,100);
 
 						if(this.drag_showlist_hscrollbar) {
-							var vpadding = this.hscr_vpadding_hover;
 							this.drag_Offset = this.drag_x - this.drag_start_x;
 							if(this.hscr_x+this.drag_Offset<this.x+12+this.prev_bt.w) this.drag_Offset = this.x+12+this.prev_bt.w-this.hscr_x;
 							else if(this.hscr_x+this.drag_Offset+this.hscr_cursor_width>this.x+this.hscr_width+this.prev_bt.w+52) this.drag_Offset = this.x+this.hscr_width+this.prev_bt.w+52-this.hscr_x-this.hscr_cursor_width;
@@ -2663,7 +2665,7 @@ oShowList = function(parentPanelName) {
 						gr.FillSolidRect(this.x, this.hscr_y +this.hscr_height, this.w, 1, this.border_color);
 
 						//Cursor
-						gr.FillSolidRect(this.hscr_x+this.drag_Offset, this.hscr_y+vpadding, this.hscr_cursor_width, this.hscr_height-vpadding*2, this.scrollbar_cursor_color);
+						gr.FillSolidRect(this.hscr_x+this.drag_Offset, this.hscr_y+vpadding, this.hscr_cursor_width, thumbHeight, cursorColor);
 
 						//Prev / next column buttons
 						gr.FillSolidRect(this.x+this.prev_bt.w-1, this.hscr_y, 1, this.hscr_height+1, this.scrollbar_border_color);
@@ -2860,6 +2862,14 @@ oHeaderBar = function(name) {
 	}
     this.setButtons = function () {
 		var gb;
+		var displayModeImageSize = EoleScaling.scale(23);
+		var displayModeSquareSize = EoleScaling.scale(10);
+		var displayModeCircleSize = EoleScaling.scale(11);
+		var displayModeGridCellSize = EoleScaling.scale(3);
+		var displayModeGridStep = EoleScaling.scale(7);
+		var displayModeSquareOffset = Math.round((displayModeImageSize - displayModeSquareSize) / 2);
+		var displayModeCircleOffset = Math.round((displayModeImageSize - displayModeCircleSize) / 2);
+		var displayModeGridOffset = Math.round((displayModeImageSize - displayModeGridStep - displayModeGridCellSize) / 2);
 		
 
 		
@@ -2898,8 +2908,8 @@ oHeaderBar = function(name) {
 		this.grid_mode_off = gdi.CreateImage(EoleScaling.scale(23), EoleScaling.scale(23));
 		gb = this.grid_mode_off.GetGraphics();
 			gb.SetSmoothingMode(0);
-			var rect_x = EoleScaling.scale(7);
-			var rect_y = EoleScaling.scale(7);
+			var rect_x = displayModeSquareOffset;
+			var rect_y = displayModeSquareOffset;
 			gb.DrawRect(rect_x, rect_y, EoleScaling.scale(10), EoleScaling.scale(10), 1.0, colors.faded_txt);
 		this.grid_mode_off.ReleaseGraphics(gb);
         this.grid_mode_off = this.grid_mode_off;
@@ -2909,8 +2919,8 @@ oHeaderBar = function(name) {
 			gb.SetSmoothingMode(2);
 			gb.FillEllipse(0,0,EoleScaling.scale(23), EoleScaling.scale(23),colors.headerbar_settings_bghv);
 			gb.SetSmoothingMode(0);
-			var rect_x = EoleScaling.scale(7);
-			var rect_y = EoleScaling.scale(7);
+			var rect_x = displayModeSquareOffset;
+			var rect_y = displayModeSquareOffset;
 			gb.DrawRect(rect_x, rect_y, EoleScaling.scale(10), EoleScaling.scale(10), 1.0, colors.normal_txt);
 		this.grid_mode_off_hover.ReleaseGraphics(gb);
         this.grid_mode_off_hover = this.grid_mode_off_hover;
@@ -2918,7 +2928,7 @@ oHeaderBar = function(name) {
 		this.grid_mode_off_circle = gdi.CreateImage(EoleScaling.scale(23), EoleScaling.scale(23));
 		gb = this.grid_mode_off_circle.GetGraphics();
 			gb.SetSmoothingMode(2);
-			gb.DrawEllipse(EoleScaling.scale(6),EoleScaling.scale(6),EoleScaling.scale(11),EoleScaling.scale(11),1.0, colors.faded_txt);
+			gb.DrawEllipse(displayModeCircleOffset,displayModeCircleOffset,displayModeCircleSize,displayModeCircleSize,1.0, colors.faded_txt);
 		this.grid_mode_off_circle.ReleaseGraphics(gb);
         this.grid_mode_off_circle = this.grid_mode_off_circle;
 
@@ -2926,19 +2936,19 @@ oHeaderBar = function(name) {
 		gb = this.grid_mode_off_circle_hover.GetGraphics();
 			gb.SetSmoothingMode(2);
 			gb.FillEllipse(0,0,EoleScaling.scale(23), EoleScaling.scale(23),colors.headerbar_settings_bghv);
-			gb.DrawEllipse(EoleScaling.scale(6),EoleScaling.scale(6),EoleScaling.scale(11),EoleScaling.scale(11),1.0, colors.normal_txt);			
+			gb.DrawEllipse(displayModeCircleOffset,displayModeCircleOffset,displayModeCircleSize,displayModeCircleSize,1.0, colors.normal_txt);
 		this.grid_mode_off_circle_hover.ReleaseGraphics(gb);
         this.grid_mode_off_circle_hover = this.grid_mode_off_circle_hover;
 
 		this.grid_mode_on = gdi.CreateImage(EoleScaling.scale(23), EoleScaling.scale(23));
 		gb = this.grid_mode_on.GetGraphics();
 			gb.SetSmoothingMode(0);
-			var rect_x = EoleScaling.scale(7);
-			var rect_y = EoleScaling.scale(7);
+			var rect_x = displayModeGridOffset;
+			var rect_y = displayModeGridOffset;
 			gb.DrawRect(rect_x, rect_y, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.faded_txt);
-			gb.DrawRect(rect_x, rect_y+7, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.faded_txt);
-			gb.DrawRect(rect_x+7, rect_y, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.faded_txt);
-			gb.DrawRect(rect_x+7, rect_y+7, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.faded_txt);
+			gb.DrawRect(rect_x, rect_y+displayModeGridStep, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.faded_txt);
+			gb.DrawRect(rect_x+displayModeGridStep, rect_y, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.faded_txt);
+			gb.DrawRect(rect_x+displayModeGridStep, rect_y+displayModeGridStep, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.faded_txt);
 		this.grid_mode_on.ReleaseGraphics(gb);
         this.grid_mode_on = this.grid_mode_on;
 
@@ -2947,12 +2957,12 @@ oHeaderBar = function(name) {
 			gb.SetSmoothingMode(2);
 			gb.FillEllipse(0,0,EoleScaling.scale(23), EoleScaling.scale(23),colors.headerbar_settings_bghv);
 			gb.SetSmoothingMode(0);
-			var rect_x = EoleScaling.scale(7);
-			var rect_y = EoleScaling.scale(7);
+			var rect_x = displayModeGridOffset;
+			var rect_y = displayModeGridOffset;
 			gb.DrawRect(rect_x, rect_y, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.normal_txt);
-			gb.DrawRect(rect_x, rect_y+7, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.normal_txt);
-			gb.DrawRect(rect_x+7, rect_y, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.normal_txt);
-			gb.DrawRect(rect_x+7, rect_y+7, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.normal_txt);
+			gb.DrawRect(rect_x, rect_y+displayModeGridStep, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.normal_txt);
+			gb.DrawRect(rect_x+displayModeGridStep, rect_y, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.normal_txt);
+			gb.DrawRect(rect_x+displayModeGridStep, rect_y+displayModeGridStep, EoleScaling.scale(3), EoleScaling.scale(3), 1.0, colors.normal_txt);
 		this.grid_mode_on_hover.ReleaseGraphics(gb);
         this.grid_mode_on_hover = this.grid_mode_on_hover;
 
@@ -4291,26 +4301,18 @@ oScrollbar = function(parentObjectName) {
         // Raster bounds cover fractional geometry without changing drawing or hit-test.
         var imageWidth = Math.ceil(this.cursorWidth), imageHeight = Math.ceil(this.cursorHeight + 2);
         this.imageWidthNormal = this.cursorWidthNormal;
-        // normal cursor Image
-        this.cursorImage_normal = gdi.CreateImage(imageWidth, imageHeight);
-        var gb = this.cursorImage_normal.GetGraphics();
-			gb.FillSolidRect(this.cursorWidth-this.cursorWidthNormal-1, browserScroll.marginTop-1, this.cursorWidthNormal, this.cursorHeight-browserScroll.marginTop-browserScroll.marginBottom+3, colors.scrollbar_cursor_outline);
-			gb.FillSolidRect(this.cursorWidth-this.cursorWidthNormal, browserScroll.marginTop, this.cursorWidthNormal-2, this.cursorHeight-browserScroll.marginTop-browserScroll.marginBottom+1, colors.scrollbar_normal_cursor);
-        this.cursorImage_normal.ReleaseGraphics(gb);
-
-        // hover cursor Image
-        this.cursorImage_hover = gdi.CreateImage(imageWidth, imageHeight);
-        gb = this.cursorImage_hover.GetGraphics();
-			gb.FillSolidRect(this.cursorWidth-browserScroll.hoverWidth-1,0, browserScroll.hoverWidth+2,this.cursorHeight+2,colors.scrollbar_cursor_outline);
-			gb.FillSolidRect(this.cursorWidth-browserScroll.hoverWidth,1, browserScroll.hoverWidth,this.cursorHeight,colors.scrollbar_hover_cursor);
-        this.cursorImage_hover.ReleaseGraphics(gb);
-
-        // down cursor Image
-        this.cursorImage_down = gdi.CreateImage(imageWidth, imageHeight);
-        gb = this.cursorImage_down.GetGraphics();
-			gb.FillSolidRect(this.cursorWidth-browserScroll.downWidth-1,0, browserScroll.downWidth+2,this.cursorHeight+2,colors.scrollbar_cursor_outline);
-			gb.FillSolidRect(this.cursorWidth-browserScroll.downWidth,1, browserScroll.downWidth,this.cursorHeight,colors.scrollbar_down_cursor);
-        this.cursorImage_down.ReleaseGraphics(gb);
+        var normalWidth = scrollbarThumbSize(cScrollBar.normalWidth), activeWidth = scrollbarThumbSize(cScrollBar.hoverWidth);
+        function cursorImage(width, height, xpos, ypos, color_main, color_outline) {
+            var image = gdi.CreateImage(imageWidth, imageHeight);
+            var gb = image.GetGraphics();
+			gb.FillSolidRect(xpos-1, ypos-1, width+2, height+2, color_outline);
+            gb.FillSolidRect(xpos, ypos, width, height, color_main);
+            image.ReleaseGraphics(gb);
+            return image;
+        }
+        this.cursorImage_normal = cursorImage.call(this, normalWidth, this.cursorHeight - browserScroll.marginTop - browserScroll.marginBottom+1, Math.max(0, this.cursorWidth - 2 * normalWidth), browserScroll.marginTop, colors.scrollbar_normal_cursor,colors.scrollbar_cursor_outline);
+        this.cursorImage_hover = cursorImage.call(this, activeWidth, this.cursorHeight, Math.max(0, this.cursorWidth - activeWidth), 1, colors.scrollbar_hover_cursor,colors.scrollbar_cursor_outline);
+        this.cursorImage_down = cursorImage.call(this, activeWidth, this.cursorHeight, Math.max(0, this.cursorWidth - activeWidth), 1, colors.scrollbar_down_cursor,colors.scrollbar_cursor_outline);
 
         // create/refresh cursor Button in buttons array
         this.buttons[browserScroll.ButtonType.cursor] = new button(this.cursorImage_normal, this.cursorImage_hover, this.cursorImage_down,"scrollbarcursor");
@@ -4749,6 +4751,13 @@ oBrowser = function(name) {
 
     this.get_albums = function(start, str_comp){
         if(start == null){
+            for(var t = 0; t < get_albums_timer.length; t++) clearTimeout(get_albums_timer[t]);
+            get_albums_timer = [];
+            if(timers.firstPopulate) {
+                clearTimeout(timers.firstPopulate);
+                timers.firstPopulate = false;
+            }
+            if(this.list==undefined) return;
             scroll = 0;
             start = 0;
             this.found_searched_track = false;
@@ -4773,31 +4782,32 @@ oBrowser = function(name) {
 		var currentCallIndex = 0;
         this.gTime.Reset();
         var trackinfos = "", arr = [], group = "";
-		var trackinfosTF = fb.TitleFormat('%TITLE%');
+		var trackinfosTF = properties.TFgrouping.length > 0 ? fb.TitleFormat('%TITLE%') : null;
 		
 		if(this.list==undefined) return;
         while(k < this.totalTracks){
+            var item = this.list[k];
             if(properties.TFgrouping.length > 0) {
-                group_string = TF.grouping.EvalWithMetadb(this.list[k]);
-				trackinfos = trackinfosTF.EvalWithMetadb(this.list[k]);
+                group_string = TF.grouping.EvalWithMetadb(item);
+				trackinfos = trackinfosTF.EvalWithMetadb(item);
 				this.current_grouping = properties.TFgrouping;
             } else {
 				if(this.showFilterBox){
 					if(properties.SingleMultiDisc) {
-						trackinfos = TF.grouping_singlemultidisc_filterbox.EvalWithMetadb(this.list[k]);
+						trackinfos = TF.grouping_singlemultidisc_filterbox.EvalWithMetadb(item);
 						this.current_grouping = properties.TFgrouping_singlemultidisc;
 					} else {
-						trackinfos = TF.grouping_default_filterbox.EvalWithMetadb(this.list[k]);
+						trackinfos = TF.grouping_default_filterbox.EvalWithMetadb(item);
 						this.current_grouping = properties.TFgrouping_default;
 					}
 					arr = trackinfos.replace(/\r?\n/gm, ' ').split(" ^^ ");
 					group_string = arr[0]+arr[1];
 				} else {
 					if(properties.SingleMultiDisc) {
-						trackinfos = TF.grouping_singlemultidisc.EvalWithMetadb(this.list[k]);
+						trackinfos = TF.grouping_singlemultidisc.EvalWithMetadb(item);
 						this.current_grouping = properties.TFgrouping_singlemultidisc;
 					} else {
-						trackinfos = TF.grouping_default.EvalWithMetadb(this.list[k]);
+						trackinfos = TF.grouping_default.EvalWithMetadb(item);
 						this.current_grouping = properties.TFgrouping_default;
 					}
 					group_string = trackinfos;
@@ -4824,27 +4834,27 @@ oBrowser = function(name) {
                 this.groups[i] = {};
 				this.groups_draw.push(i);
                 this.groups[i].trackIndex = k;
-				this.groups[i].tracktype = TrackType(this.list[k]);
+				this.groups[i].tracktype = TrackType(item);
 
 				if(properties.TFgrouping.length > 0) {
-					groupinfoscustom = TF.groupinfoscustom.EvalWithMetadb(this.list[k]);
+					groupinfoscustom = TF.groupinfoscustom.EvalWithMetadb(item);
 					groupinfoscustom = groupinfoscustom.replace(/\r?\n/gm, ' ').split(" ^^ ");
 					this.groups[i].artist = groupinfoscustom[0];
 					this.groups[i].album = groupinfoscustom[1];
 					this.groups[i].genre = groupinfoscustom[2];
 					this.groups[i].date = groupinfoscustom[3];
 					this.groups[i].discnb = groupinfoscustom[4];
-					this.groups[i].cachekey = process_cachekey(this.list[k]);
+					this.groups[i].cachekey = process_cachekey(item);
 				} else {
 					if(!this.showFilterBox) arr = trackinfos.replace(/\r?\n/gm, ' ').split(" ^^ ");
-					groupinfos = TF.groupinfos.EvalWithMetadb(this.list[k]);
+					groupinfos = TF.groupinfos.EvalWithMetadb(item);
 					groupinfos = groupinfos.replace(/\r?\n/gm, ' ').split(" ^^ ");
 					this.groups[i].artist = arr[0];
 					this.groups[i].album = arr[1];
 					this.groups[i].genre = groupinfos[0];
 					this.groups[i].date = groupinfos[1];
 					this.groups[i].discnb = groupinfos[2];
-					this.groups[i].cachekey = process_cachekey(this.list[k],'',groupinfos[3]);
+					this.groups[i].cachekey = process_cachekey(item,'',groupinfos[3]);
 				}
 				
 				if(this.groups[i].album=="?") this.groups[i].album="单曲";
@@ -4853,14 +4863,14 @@ oBrowser = function(name) {
 
 				if(properties.extractYearFromDate && properties.showdateOverCover) this.groups[i].year = this.groups[i].date.extract_year();
 
-                this.groups[i].pl = plman.GetPlaylistItems(-1);
-                this.groups[i].pl.Add(this.list[k]);
+                this.groups[i].pl = new FbMetadbHandleList();
+                this.groups[i].pl.Add(item);
                 this.groups[i].tr = [];
 				this.groups[i].filtered_tr = [];
                 this.groups[i].tr.push(trackinfos);
-                this.groups[i].length = this.list[k].Length;
+                this.groups[i].length = item.Length;
 
-                this.groups[i].metadb = this.list[k];
+                this.groups[i].metadb = item;
                 this.groups[i].tid = -1;
 				this.groups[i].mask_applied=false;
                 this.groups[i].idx = i;
@@ -4880,15 +4890,15 @@ oBrowser = function(name) {
 				this.groups[i].load_requested=0;
                 i++;
             } else {
-                this.groups[i-1].pl.Add(this.list[k]);
-                this.groups[i-1].length += this.list[k].Length;
+                this.groups[i-1].pl.Add(item);
+                this.groups[i-1].length += item.Length;
                 this.groups[i-1].tr.push(trackinfos);
             }
 			if((this.searched_track!=null || this.searched_track_rawpath!="") && !this.found_searched_track)  {
-				if(this.searched_track_rawpath!="" && this.searched_track_rawpath==this.list[k].RawPath) {
+				if(this.searched_track_rawpath!="" && this.searched_track_rawpath==item.RawPath) {
 					this.found_searched_track = true;
-					this.searched_track = this.list[k];
-				} else if(this.searched_track!=null) this.found_searched_track = this.list[k].Compare(this.searched_track);
+					this.searched_track = item;
+				} else if(this.searched_track!=null) this.found_searched_track = item.Compare(this.searched_track);
 				if(this.found_searched_track) {
 					this.found_albumIdx=this.groups_draw.length-1;
 				}
@@ -4896,14 +4906,15 @@ oBrowser = function(name) {
             k++;currentCallIndex++;
 			//Set a timer to avoid freezing on really big libraries
             if(currentCallIndex > 500 && this.gTime.Time > 150){
-				string_compare_timeout=string_compare;
-				if(this.firstInitialisation) this.get_albums(k, string_compare_timeout);
-				else {
-					get_albums_timer[get_albums_timer.length] = setTimeout(function(){
-						clearTimeout(get_albums_timer[get_albums_timer.length-1]);
-						brw.get_albums(k, string_compare_timeout);
-					}, 30);
-				}
+				var nextComp = string_compare;
+				var nextIdx = k;
+				var timerId = setTimeout(function(){
+					clearTimeout(timerId);
+					var pos = get_albums_timer.indexOf(timerId);
+					if(pos !== -1) get_albums_timer.splice(pos, 1);
+					brw.get_albums(nextIdx, nextComp);
+				}, 30);
+				get_albums_timer.push(timerId);
                 return;
             }
         }
@@ -6433,10 +6444,6 @@ function ClearCoversTimers(){
 		window.ClearInterval(populate_covers_timer[i]);
 	}
 	populate_covers_timer = [];
-	for(var i=0; i < get_albums_timer.length; i++) {
-		window.ClearInterval(get_albums_timer[i]);
-	}
-	get_albums_timer = [];
 };
 
 
@@ -7525,6 +7532,8 @@ function on_colours_changed() {
 
 function on_script_unload() {
     stopGraphicBrowserProgressTimer();
+    for(var t = 0; t < get_albums_timer.length; t++) clearTimeout(get_albums_timer[t]);
+    get_albums_timer = [];
     //brw.resetTimer();
 }
 
@@ -8122,7 +8131,7 @@ function on_notify_data(name, info) {
 			window.Reload();
             break;
 		case "hereIsGenreList":
-			g_genre_cache=JSON_parse(info);
+			applyGenreCacheFromJson(info);
 			break;
 		case "avoid_on_playlists_changed":
 			g_avoid_on_playlists_changed=info;

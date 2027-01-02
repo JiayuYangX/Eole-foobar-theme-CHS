@@ -920,7 +920,7 @@ function toggleLayoutMode(new_layout_state, main_window_state, resuming_from_max
 		}
 		layout_state.setValue(0);
 		if(full_rect){
-			fb.Window.Move(full_rect.x, full_rect.y, fb.Window.Width, fb.Window.Height);
+			//fb.Window.Move(full_rect.x, full_rect.y, fb.Window.Width, fb.Window.Height);
 			fb.Window.Move(full_rect.x, full_rect.y, full_rect.w, full_rect.h);
 		}
 		g_uihacks.enableMinSize();
@@ -978,6 +978,8 @@ function adapt_buttons_to_layout(){
 
 		topleft_btns.setBtnsHeight(btn.height-titlePx(4));
 		topleft_btns.setPadding([0,titlePx(7),0,titlePx(2)]);
+		topleft_btns.imgXAdjust(0);	
+		
 		additional_btns.setBtnsHeight(btn.height-titlePx(1));
 		additional_btns.setBtnsWidth(btn.width_small_btns_compact);
 		cSearchBoxMini.marginRight = ((properties.showLightswitchBtn)?titlePx(32):0);
@@ -2897,6 +2899,9 @@ function on_notify_data(name, info) {
 				window.Repaint();
 			}
 		break;
+		case "hereIsGenreList":
+			applyGenreCacheFromJson(info);
+		break;
 		case "giveMeGenreList":
 			if(!g_genre_cache.isEmpty()){
 				window.NotifyOthers("hereIsGenreList",JSON_stringify(g_genre_cache));
@@ -3368,7 +3373,6 @@ function on_init(){
 	g_searchHistory.readSearchHistoryIni();
 	adapt_buttons_to_layout();
 	g_genre_cache = new oGenreCache();
-	g_genre_cache.build_from_library();
 	g_uihacks.setFrameStyle(3);
 	if (window.InstanceType === 1) {
 		fb.Window.MainMenuHidden = true;

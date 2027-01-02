@@ -1068,20 +1068,10 @@ function scrollbar() {
     this.draw = function(gr) {
         if (this.scrollable_lines > 0) {
             try {
-				if(this.hover || this.b_is_dragging) {
-					width = treeScroll.hoverWidth;
-					color = colors.scrollbar_hover_cursor;
-					x_pos = this.x+(this.w-width);
-					y_pos = this.y + this.bar_y + treeScroll.marginTop;
-					height = this.bar_ht-treeScroll.marginTop-treeScroll.marginBottom;
-				} else {
-					width = treeScroll.normalWidth-treePx(2);
-					color = colors.scrollbar_normal_cursor;
-					x_pos = this.x+(this.w-width)-treePx(3);
-					y_pos = this.y + this.bar_y + treeScroll.marginTop;
-					height = this.bar_ht;
-				}
-                gr.FillSolidRect(x_pos, this.y + this.bar_y + treeScroll.marginTop, width, this.bar_ht-treeScroll.marginTop-treeScroll.marginBottom, color);
+                var width = scrollbarThumbSize(this.b_is_dragging || this.hover ? cScrollBar.hoverWidth : cScrollBar.normalWidth);
+                var x = this.b_is_dragging || this.hover ? this.x + Math.max(0, this.w - width) : this.x + Math.max(0, this.w - 2 * width);
+                var color = this.b_is_dragging ? colors.scrollbar_down_cursor : this.hover ? colors.scrollbar_hover_cursor : colors.scrollbar_normal_cursor;
+                gr.FillSolidRect(x, this.y + this.bar_y + (this.b_is_dragging || this.hover ? 0 : treeScroll.marginTop), width, this.b_is_dragging || this.hover ? this.bar_ht : this.bar_ht-treeScroll.marginTop-treeScroll.marginBottom, color);
             } catch (e) {}
         }
     }
@@ -1664,6 +1654,7 @@ function library_manager() {
             }
             //exp = JSON_parse(JSON_stringify(tr_sort(expanded_items)));
         }
+        if (Update_Required_function.indexOf("lib.update(") !== -1) Update_Required_function = "";
         lib_update = true;
         this.get_library();
         this.rootNodes(callID);
@@ -1721,17 +1712,22 @@ function library_manager() {
 
         total = li.Count;
         var tree_type = !search ? p.view_by != p.folder_view ? !p.base ? 0 : 1 : !p.base ? 2 : 3 : p.view_by != p.folder_view ? !p.base ? 4 : 7 : !p.base ? 5 : 6;
+        var bulkNames = (total > 0 && (tree_type === 0 || tree_type === 1 || tree_type === 4) && typeof tf.EvalWithMetadbs === "function") ? tf.EvalWithMetadbs(li) : null;
         switch (tree_type) {
             case 0:
                 for (i = 0; i < total; i++) {
-                    name = tf.EvalWithMetadb(li[i]);
+                    name = bulkNames ? bulkNames[i] : tf.EvalWithMetadb(li[i]);
                     name_idx[i] = !name.length || name == "#!##!#" ? "?" : name;
                 };
                 break;
             case 1:
-                for (i = 0; i < total; i++) {
-                    this.allmusic[i] = tf.EvalWithMetadb(li[i]);
-                };
+                if (bulkNames) {
+                    this.allmusic = bulkNames;
+                } else {
+                    for (i = 0; i < total; i++) {
+                        this.allmusic[i] = tf.EvalWithMetadb(li[i]);
+                    };
+                }
                 break;
             case 2:
                 for (i = 0; i < total; i++) {
@@ -1746,7 +1742,7 @@ function library_manager() {
                 break;
             case 4:
                 for (i = 0; i < total; i++) {
-                    name = tf.EvalWithMetadb(li[i]);
+                    name = bulkNames ? bulkNames[i] : tf.EvalWithMetadb(li[i]);
                     name_ix[i] = !name.length || name == "#!##!#" ? "?" : name;
                 };
                 break
@@ -1860,10 +1856,15 @@ function library_manager() {
             this.node = [];
             for (h = 0; h < gp; h++) this.node[h] = [];
             var tf_gr = [];
-            for (j = 1; j < gp; j++) tf_gr[j] = fb.TitleFormat(p.grp_split[j])
-            for (i = 0; i < tot; i++)
-                for (j = 1; j < gp; j++)
-					this.node[j][i] = tf_gr[j].EvalWithMetadb(this.list[i]);
+            for (j = 1; j < gp; j++) tf_gr[j] = fb.TitleFormat(p.grp_split[j]);
+            for (j = 1; j < gp; j++) {
+                if (tot > 0 && typeof tf_gr[j].EvalWithMetadbs === "function") {
+                    this.node[j] = tf_gr[j].EvalWithMetadbs(this.list);
+                } else {
+                    for (i = 0; i < tot; i++)
+                        this.node[j][i] = tf_gr[j].EvalWithMetadb(this.list[i]);
+                }
+            }
         }
         if (lib_update && process) {
             try {
@@ -2395,7 +2396,7 @@ function populate() {
 		var np_item = np_node = -1;
 		var dont_scroll = false;
 		var first_node_loaded = false
-        if (fb.IsPlaying && now_playing){
+        if (fb.IsPlaying && now_playing && lib.list){
 			var items = p.items();
 			for (var i = 0; i < lib.list.Count; i++) items.Add(lib.list[i]);
             for (i = 0; i < items.Count; i++) {
@@ -2520,24 +2521,20 @@ function populate() {
             var px = 0;
             var line_width = Math.min(130, Math.round(ui.w - 40));
             var py = p.s_h + Math.round((ui.h - p.s_h) / 2) - 1;
-            var text1, text2;
-            if (p.s_txt.length > 0) {
-                text1 = "无项目";
-                text2 = "匹配";
-            } else {
-                text1 = "加载中...";
-                text2 = "媒体库树";
-            }
+            var search_empty = p.s_txt.length > 0;
+            var text1 = search_empty ? "无项目" : "加载中...";
+            var text2 = search_empty ? "匹配" : "媒体库树";
+            var title_font = search_empty ? treeFonts.plus5 : treeFonts.plus3;
             if (treeEmptyText.title !== text1) {
                 treeEmptyText.title = text1;
-                treeEmptyText.titleHeight = Math.max(1, Math.ceil(gr.CalcTextHeight(text1, treeFonts.plus5)));
+                treeEmptyText.titleHeight = Math.max(1, Math.ceil(gr.CalcTextHeight(text1, title_font)));
             }
             if (treeEmptyText.subtitle !== text2) {
                 treeEmptyText.subtitle = text2;
                 treeEmptyText.subtitleHeight = Math.max(1, Math.ceil(gr.CalcTextHeight(text2, treeFonts.italicplus1)));
             }
             var emptyTitleHeight = Math.max(36, treeEmptyText.titleHeight);
-            gr.GdiDrawText(text1, treeFonts.plus5, colors.normal_txt, px, py - 4 - emptyTitleHeight, ui.w, emptyTitleHeight, DT_CENTER | DT_BOTTOM | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
+            gr.GdiDrawText(text1, title_font, colors.normal_txt, px, py - 4 - emptyTitleHeight, ui.w, emptyTitleHeight, DT_CENTER | DT_BOTTOM | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
             gr.FillSolidRect(px + Math.round(ui.w / 2 - line_width / 2), py, line_width, 1, colors.border);
             gr.GdiDrawText(text2, treeFonts.italicplus1, colors.faded_txt, px, py + 6, ui.w, Math.max(20, treeEmptyText.subtitleHeight), DT_CENTER | DT_TOP | DT_CALCRECT | DT_END_ELLIPSIS | DT_NOPREFIX);
             return;
@@ -4648,7 +4645,10 @@ function on_playlist_switch() {
 			pop.clearSelectedItem();
 		}
 		window.Repaint();
-	} else set_update_function('on_playlist_switch()');
+	} else {
+		set_update_function('on_playlist_switch()');
+		pman.refresh_required = true;
+	}
 	ui.force_SelectedDraw = false;	
 };
 //=================================================// Playback Callbacks
@@ -5147,13 +5147,14 @@ function on_init() {
 	pman = new oPlaylistManager("pman");
 	pman.populate(exclude_active = false, reset_scroll = true);
 	timer = new oTimers();
-	timer.lib('on_init');
-
-
-
-	if (timer.init === 0) {
-		lib.get_library();
-		lib.rootNodes();
+	if (window.IsVisible) {
+		timer.lib('on_init');
+		if (timer.init === 0) {
+			lib.get_library();
+			lib.rootNodes();
+		}
+	} else {
+		set_update_function("lib.update('on_init')");
 	}
     if(fb.IsPlaying) playing_track_playcount = TF.play_count.Eval();
 };

@@ -61,7 +61,7 @@ var globalProperties = {
 	keepProportion: window.GetProperty("GLOBAL keepProportion", false),	
 	record_move_every_x_ms:3000,
 	refreshRate:40,
-	crc: "$if(%album artist%,$if(%album%,$crc32(%album artist%##%album%),undefined),undefined)",
+	crc: "$if(%album artist%,$if(%album%,$if(%catalognumber%,$crc32(%album artist%##%album%##%catalognumber%),$crc32(%album artist%##%album%)),undefined),undefined)",
 	crc_artist: "$crc32('artists'$meta(artist))",
 	create_playlist : "创建播放列表",
 	selection_playlist : "媒体库选择",
@@ -158,10 +158,10 @@ var cScrollBar = {
     enabled: window.GetProperty("_DISPLAY: Show Scrollbar", true),
     visible: true,
     themed: false,
-    defaultWidth: 10,
-	width: 10,
-	normalWidth: 4,
-	hoverWidth: 10,
+    defaultWidth: 8,
+	width: 8,
+	normalWidth: 2,
+	hoverWidth: 8,
 	activeWidth: 20,
 	minHeight: 60,
 	downWidth: 10,
@@ -550,8 +550,8 @@ function get_colors_global(){
 		colors.headerbar_bg = GetGrey(30,220);
 
 		colors.scrollbar_normal_cursor = GetGrey(255,60);
-		colors.scrollbar_hover_cursor = GetGrey(225);
-		colors.scrollbar_down_cursor = colors.scrollbar_hover_cursor;
+		colors.scrollbar_hover_cursor = GetGrey(255,100);
+		colors.scrollbar_down_cursor = GetGrey(255,140);
 		colors.scrollbar_cursor_outline = GetGrey(0,60);
 
 		colors.pm_overlay = GetGrey(0,200);
@@ -634,7 +634,7 @@ function get_colors_global(){
 
 		colors.scrollbar_normal_cursor = GetGrey(0,120);
 		colors.scrollbar_hover_cursor = GetGrey(0);
-		colors.scrollbar_down_cursor = colors.scrollbar_hover_cursor;
+		colors.scrollbar_down_cursor = GetGrey(0);
 		colors.scrollbar_cursor_outline = GetGrey(255,60);
 
 		colors.pm_overlay = GetGrey(255,200);
@@ -1484,6 +1484,10 @@ function RGB(r, g, b) {
 function RGBA(r, g, b, a) {
     return ((a << 24) | (r << 16) | (g << 8) | (b));
 };
+function scrollbarThumbSize(width) {
+    return Math.max(1, EoleScaling.scale(width || 2));
+}
+
 function GetGrey(grey,alpha){
 	alpha = typeof alpha !== 'undefined' ? alpha : 255;
 	return RGBA(grey,grey,grey,alpha);
@@ -1643,39 +1647,52 @@ oGenreCache = function () {
 		}
     };
     this.on_metadb_changed = function (metadbs, fromhook) {
-		if(fromhook) return;
-		var previous = "123456789";
+		if(fromhook || !this.initialized) return;
 		var total = metadbs.Count;
-		var item_genre = "";
+		if(total === 0) return;
+		var genres = typeof this.tf_genre.EvalWithMetadbs === "function" ? this.tf_genre.EvalWithMetadbs(metadbs) : null;
+		var seen = Object.create(null);
+		for (var j = 0; j < this.genreList.length; j++) {
+			seen[this.genreList[j][0]] = true;
+		}
 		var genre_added = false;
-		for(var i=0; i < total; i++) {
-			item_genre = this.tf_genre.EvalWithMetadb(metadbs[i]);
-			if(item_genre!=previous){
-				//genre_added = this.add(item_genre);
-				if(this.add(item_genre)) genre_added = true;
-				previous=item_genre;
+		for(var i = 0; i < total; i++) {
+			var item_genre = genres ? genres[i] : this.tf_genre.EvalWithMetadb(metadbs[i]);
+			if(!seen[item_genre]){
+				seen[item_genre] = true;
+				this.genreList.push([item_genre, "0"]);
+				genre_added = true;
 			}
 		}
 		if(genre_added) this.onFinish();
     };
 	this.build_from_library = function () {
+		this.genreList = [];
 		var libraryList = fb.GetLibraryItems();
-		libraryList.OrderByFormat(globalProperties.tf_genre, 1);
-		var i = 0;
-		var previous = "123456789";
 		var total = libraryList.Count;
-		var item_genre = "";
-		while(i < total){
-			item_genre = this.tf_genre.EvalWithMetadb(libraryList[i]);
-			if(item_genre!=previous){
-				this.add(item_genre);
-				previous=item_genre;
+		if(total > 0) {
+			var genres = typeof this.tf_genre.EvalWithMetadbs === "function" ? this.tf_genre.EvalWithMetadbs(libraryList) : null;
+			var seen = Object.create(null);
+			for(var i = 0; i < total; i++) {
+				var item_genre = genres ? genres[i] : this.tf_genre.EvalWithMetadb(libraryList[i]);
+				if(!seen[item_genre]){
+					seen[item_genre] = true;
+					this.genreList.push([item_genre, "0"]);
+				}
 			}
-			i++;
 		}
 		libraryList = undefined;
 		this.onFinish();
 	}
+}
+function applyGenreCacheFromJson(info) {
+	var parsed = JSON_parse(info);
+	if (!parsed || !Array.isArray(parsed.genreList)) return;
+	if (typeof g_genre_cache === "undefined" || !g_genre_cache || typeof g_genre_cache.isEmpty !== "function") {
+		g_genre_cache = new oGenreCache();
+	}
+	g_genre_cache.genreList = parsed.genreList;
+	g_genre_cache.initialized = !!parsed.initialized;
 }
 var_cache = function(){
 	this.vars = {};
@@ -1754,8 +1771,6 @@ function sortNumber(a,b) {
 function createGenrePopupMenu(firstFile, checked_item, genrePopupMenu){
 	var checked_item = typeof checked_item !== 'undefined' ? checked_item : -1;
 	var genrePopupMenu = typeof genrePopupMenu !== 'undefined' ? genrePopupMenu : window.CreatePopupMenu();
-	if(checked_item >= 1000 && checked_item < 2001) var checked_name=g_genre_cache.genreList[checked_item-1000][0];
-	else checked_name="#";
     //var genrePopupMenu = window.CreatePopupMenu(); //Custom Entries
 
 	//Append first song path
@@ -1765,6 +1780,11 @@ function createGenrePopupMenu(firstFile, checked_item, genrePopupMenu){
 	} catch (e) {
 		g_genre_cache = new oGenreCache();
 		g_genre_cache.build_from_library();
+	}
+	var checked_name = "#";
+	if(checked_item >= 1000 && checked_item < 2001) {
+		var checked_entry = g_genre_cache.genreList[checked_item-1000];
+		if(checked_entry) checked_name = checked_entry[0];
 	}
 	if(firstFile){
 		var firstFileGenre = globalProperties.tf_genre.EvalWithMetadb(firstFile);

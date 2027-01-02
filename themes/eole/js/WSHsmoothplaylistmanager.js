@@ -444,7 +444,20 @@ oScrollbar = function(themed) {
         this.setCursorButton();
     };
 
+    var arrowImageInputs;
     this.setButtons = function() {
+        var dpi;
+        try { dpi = window.DPI; } catch (e) {}
+        var inputs = [this.w, properties.darklayout, colors.normal_txt, this.color_txt, this.color_bg, EoleScaling.getFactor(), dpi];
+        // Native theme rendering may change without changing the Eole palette.
+        if (!this.themed && arrowImageInputs && inputs.every(function (value, index) { return Object.is(value, arrowImageInputs[index]); })) {
+            // Reuse only the bitmaps. Resize still resets the arrow buttons' interaction state.
+            for (var index of [this.buttonType.up, this.buttonType.down]) {
+                var previous = this.buttons[index];
+                this.buttons[index] = new button(previous.img[0], previous.img[1], previous.img[2], previous.name);
+            }
+            return;
+        }
         // normal scroll_up Image
         // Draw Themed Scrollbar (lg/col)
         if(this.themed) {
@@ -566,16 +579,19 @@ oScrollbar = function(themed) {
                 break;
             };
         };
+        arrowImageInputs = this.themed ? undefined : inputs;
     };
 
     this.setCursorButton = function() {
-        if (!(this.cursorw > 0 && this.cursorh > 0) || !isFinite(this.cursorh)) return;
+        if (!isFinite(this.cursorw) || !isFinite(this.cursorh) || this.cursorw <= 0 || this.cursorh <= 0) return;
         // normal cursor Image
         this.cursorImage_normal = gdi.CreateImage(Math.ceil(this.cursorw), Math.ceil(this.cursorh));
-        var gb = this.cursorImage_normal.GetGraphics();
-		//gb.FillSolidRect(1, 0, this.cursorw-2, this.cursorh, blendColors(this.color_txt, this.color_bg, 0.5) & 0x88ffffff);
-		//gb.DrawRect(1, 0, this.cursorw-2 - 1, this.cursorh - 1, 1.0, this.color_txt & 0x44ffffff);
-		gb.FillSolidRect(this.cursorw-managerScroll.normalWidth-1, managerScroll.marginTop, managerScroll.normalWidth-2, this.cursorh-managerScroll.marginTop-managerScroll.marginBottom, colors.scrollbar_normal_cursor);
+			var gb = this.cursorImage_normal.GetGraphics();
+			var thumbWidth = scrollbarThumbSize(cScrollBar.normalWidth);
+			var hoverThumbWidth = scrollbarThumbSize(cScrollBar.hoverWidth);
+			var thumbX = Math.max(0, this.cursorw - 2 * thumbWidth);
+			var thumbHeight = this.cursorh - cScrollBar.marginTop - cScrollBar.marginBottom;
+			gb.FillSolidRect(thumbX, cScrollBar.marginTop, thumbWidth, thumbHeight, colors.scrollbar_normal_cursor);
         this.cursorImage_normal.ReleaseGraphics(gb);
 
         // hover cursor Image
@@ -596,7 +612,7 @@ oScrollbar = function(themed) {
         } else {
             //gb.FillSolidRect(1, 0, this.cursorw-2, this.cursorh, blendColors(this.color_txt, this.color_bg, 0.3) & 0x88ffffff);
             //gb.DrawRect(1, 0, this.cursorw-2 - 1, this.cursorh - 1, 1.0, this.color_txt & 0x44ffffff);
-			gb.FillSolidRect(this.cursorw-managerScroll.hoverWidth, 0, managerScroll.hoverWidth, this.cursorh,colors.scrollbar_hover_cursor);
+            gb.FillSolidRect(Math.max(0, this.cursorw - hoverThumbWidth), 0, hoverThumbWidth, this.cursorh, colors.scrollbar_hover_cursor);
         };
         this.cursorImage_hover.ReleaseGraphics(gb);
 
@@ -618,7 +634,7 @@ oScrollbar = function(themed) {
         } else {
             //gb.FillSolidRect(1, 0, this.cursorw-2, this.cursorh, blendColors(this.color_txt, this.color_bg, 0.05) & 0x88ffffff);
             //gb.DrawRect(1, 0, this.cursorw-2 - 1, this.cursorh - 1, 1.0, this.color_txt & 0x44ffffff);
-			gb.FillSolidRect(this.cursorw-managerScroll.downWidth, 0, managerScroll.downWidth, this.cursorh,colors.scrollbar_down_cursor);
+            gb.FillSolidRect(Math.max(0, this.cursorw - hoverThumbWidth), 0, hoverThumbWidth, this.cursorh, colors.scrollbar_down_cursor);
         };
         this.cursorImage_down.ReleaseGraphics(gb);
 
