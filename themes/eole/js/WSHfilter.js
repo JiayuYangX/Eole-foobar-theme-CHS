@@ -3608,18 +3608,7 @@ oBrowser = function(name) {
 	}
 	this.startTimer = function(){
 		this.resetTimer();
-		try{
-			this.timerStartTime = Date.now();
-		}catch(e){}
-		brw.timerCounter = 0;
 		this.g_time = setInterval(function() {
-			brw.timerCounter++;
-			//Restart if the animation is desyncronised
-			try{
-				if(Math.abs(brw.timerStartTime+brw.timerCounter*globalProperties.refreshRate-Date.now())>500){
-					brw.startTimer();
-				}
-			}catch(e){}
 			brw.timerScript();
 		}, globalProperties.refreshRate);
 	}
@@ -4984,7 +4973,14 @@ function on_colours_changed() {
 };
 
 function on_script_unload() {
-    //brw.resetTimer();
+    if (typeof brw !== 'undefined' && brw) brw.resetTimer();
+    if (timers.populate) { clearTimeout(timers.populate); timers.populate = false; }
+    if (filterScroll.timerID) { clearInterval(filterScroll.timerID); clearTimeout(filterScroll.timerID); filterScroll.timerID = false; }
+    if (typeof cTouch !== 'undefined' && cTouch.timer) { clearInterval(cTouch.timer); cTouch.timer = false; }
+    if (timers.showPlaylistManager) { clearInterval(timers.showPlaylistManager); timers.showPlaylistManager = false; }
+    if (timers.hidePlaylistManager) { clearInterval(timers.hidePlaylistManager); timers.hidePlaylistManager = false; }
+    if (timers.scrollPman) { clearInterval(timers.scrollPman); timers.scrollPman = false; }
+    if (typeof cPlaylistManager !== 'undefined' && cPlaylistManager.blink_timer) { clearInterval(cPlaylistManager.blink_timer); cPlaylistManager.blink_timer = false; }
 };
 
 //=================================================// Keyboard Callbacks
@@ -5000,7 +4996,7 @@ function on_key_up(vkey) {
         // scroll keys up and down RESET (step and timers)
         brw.keypressed = false;
         filterScroll.timerCounter = -1;
-        filterScroll.timerID && clearTimeout(filterScroll.timerID);
+        if (filterScroll.timerID) { clearInterval(filterScroll.timerID); clearTimeout(filterScroll.timerID); }
         filterScroll.timerID = false;
         if(vkey == VK_SHIFT) {
             brw.SHIFT_start_id = null;

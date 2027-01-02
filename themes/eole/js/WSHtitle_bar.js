@@ -3410,6 +3410,9 @@ function on_init(){
 	}
 	setTimeout(on_colours_changed, 100);
 }
+function on_script_unload() {
+	stopMiniPositionWatch();
+}
 on_init();
 
 function on_colours_changed() {

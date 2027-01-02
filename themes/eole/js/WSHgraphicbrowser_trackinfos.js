@@ -5895,18 +5895,7 @@ oBrowser = function(name) {
 	}
 	this.startTimer = function(){
 		this.resetTimer();
-		try {
-			this.timerStartTime = Date.now();
-		} catch(e){}
-		brw.timerCounter = 0;
 		this.g_time = setInterval(function() {
-			brw.timerCounter++;
-			//Restart if the animation is desyncronised
-			try{
-				if(Math.abs(brw.timerStartTime+brw.timerCounter*globalProperties.refreshRate-Date.now())>500){
-					brw.startTimer();
-				}
-			}catch(e){}
 			brw.timerScript();
 		}, globalProperties.refreshRate);
 	}
@@ -6600,11 +6589,15 @@ function populate_with_library_covers(start_items, str_comp_items){
 		covers_current_item++;
 		//Set a timer to avoid freezing on really big libraries
 		if(covers_current_item%250 == 0 && gTime_covers.Time > 100){
-			string_compare_items_timeout=string_compare_items;
-			populate_covers_timer[populate_covers_timer.length] = setTimeout(function(){
-				clearTimeout(populate_covers_timer[populate_covers_timer.length-1]);
-				populate_with_library_covers(covers_current_item,string_compare_items_timeout);
+			var nextItem = covers_current_item;
+			var nextCompare = string_compare_items;
+			var coverTimerId = setTimeout(function(){
+				clearTimeout(coverTimerId);
+				var pos = populate_covers_timer.indexOf(coverTimerId);
+				if (pos !== -1) populate_covers_timer.splice(pos, 1);
+				populate_with_library_covers(nextItem, nextCompare);
 			}, 25);
+			populate_covers_timer.push(coverTimerId);
 			return;
 		}
 	}
@@ -6620,7 +6613,7 @@ function populate_with_library_covers(start_items, str_comp_items){
 
 function ClearCoversTimers(){
 	for(var i=0; i < populate_covers_timer.length; i++) {
-		window.ClearInterval(populate_covers_timer[i]);
+		clearTimeout(populate_covers_timer[i]);
 	}
 	populate_covers_timer = [];
 };
@@ -7713,7 +7706,8 @@ function on_script_unload() {
     stopGraphicBrowserProgressTimer();
     for(var t = 0; t < get_albums_timer.length; t++) clearTimeout(get_albums_timer[t]);
     get_albums_timer = [];
-    //brw.resetTimer();
+    ClearCoversTimers();
+    if (typeof brw !== 'undefined' && brw) brw.resetTimer();
 }
 
 //=================================================// Playback Callbacks =================================================
