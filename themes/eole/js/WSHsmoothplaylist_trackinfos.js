@@ -4853,11 +4853,11 @@ oBrowser = function(name) {
         var first_chr = cList.search_string.substring(0,1);
         var len = cList.search_string.length;
 
-        // which start point for the search
-        if(this.list.count > 1000) {
-            albumartist = properties.tf_albumartist.EvalWithMetadb(this.list.Item(Math.floor(this.list.Count / 2)));
-            chr = albumartist.substring(0,1);
-            if(first_chr.charCodeAt(first_chr) > chr.charCodeAt(chr)) {
+        // which start point for the search (skip midpoint lookup when cached group headers are used)
+        if((!properties.showGroupHeaders || filter_text.length > 0) && this.list.Count > 1000) {
+            albumartist = properties.tf_albumartist.EvalWithMetadb(this.list[Math.floor(this.list.Count / 2)]);
+            chr = albumartist.substring(0,1).toUpperCase();
+            if(chr.length > 0 && first_chr.charCodeAt(0) > chr.charCodeAt(0)) {
                 gstart = Math.floor(this.list.Count / 2);
             } else {
                 gstart = 0;
@@ -4871,8 +4871,9 @@ oBrowser = function(name) {
             // 1st search on "album artist" TAG
             var format_str = "";
 			var tot = this.list.Count;
+			var bulkAlbumArtist = (tot > 0 && typeof properties.tf_albumartist.EvalWithMetadbs === "function") ? properties.tf_albumartist.EvalWithMetadbs(this.list) : null;
             for(var i = gstart; i < tot; i++) {
-                albumartist = properties.tf_albumartist.EvalWithMetadb(this.list[i]);
+                albumartist = bulkAlbumArtist ? bulkAlbumArtist[i] : properties.tf_albumartist.EvalWithMetadb(this.list[i]);
                 format_str = albumartist.substring(0,len).toUpperCase();
                 if(format_str == cList.search_string) {
                     pid = i;
@@ -4884,7 +4885,7 @@ oBrowser = function(name) {
             if(pid < 0) {
                 var format_str = "";
                 for(var i = 0; i < gstart; i++) {
-                    albumartist = properties.tf_albumartist.EvalWithMetadb(this.list[i]);
+                    albumartist = bulkAlbumArtist ? bulkAlbumArtist[i] : properties.tf_albumartist.EvalWithMetadb(this.list[i]);
                     format_str = albumartist.substring(0,len).toUpperCase();
                     if(format_str == cList.search_string) {
                         pid = i;
@@ -4897,8 +4898,9 @@ oBrowser = function(name) {
                 // 2nd search on "artist" TAG
                 var format_str = "";
 				var tot = this.list.Count;
+				var bulkArtist = (tot > 0 && typeof properties.tf_artist.EvalWithMetadbs === "function") ? properties.tf_artist.EvalWithMetadbs(this.list) : null;
                 for(var i = 0; i < tot; i++) {
-                    artist = properties.tf_artist.EvalWithMetadb(this.list[i]);
+                    artist = bulkArtist ? bulkArtist[i] : properties.tf_artist.EvalWithMetadb(this.list[i]);
                     format_str = artist.substring(0,len).toUpperCase();
                     if(format_str == cList.search_string) {
                         pid = i;
