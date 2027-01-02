@@ -3996,18 +3996,7 @@ oBrowser = function(name) {
 	this.startTimer = function(){
 		this.resetTimer();
 		this.setDisplayedPlaylistProperties(false);
-		try{
-			this.timerStartTime = Date.now();
-		}catch(e){}
-		brw.timerCounter = 0;
 		this.g_time = setInterval(function() {
-			brw.timerCounter++;
-			//Restart if the animation is desyncronised
-			try{
-				if(Math.abs(brw.timerStartTime+brw.timerCounter*globalProperties.refreshRate-Date.now())>500){
-					brw.startTimer();
-				}
-			}catch(e){}
 			brw.timerScript();
 		}, globalProperties.refreshRate);
 	}
@@ -5733,9 +5722,24 @@ function on_colours_changed(force) {
 	}
 };
 
+function clearScrollBarTimer() {
+    if (cScrollBar.timerID) {
+        clearInterval(cScrollBar.timerID);
+        clearTimeout(cScrollBar.timerID);
+        cScrollBar.timerID = false;
+    }
+}
+
 function on_script_unload() {
     stopSmoothProgressTimer();
-    //brw.resetTimer();
+    if (typeof brw !== 'undefined' && brw) brw.resetTimer();
+    clearScrollBarTimer();
+    if (cScrollBar.timerID1) { clearInterval(cScrollBar.timerID1); cScrollBar.timerID1 = false; }
+    if (typeof cTouch !== 'undefined' && cTouch.timer) { clearInterval(cTouch.timer); cTouch.timer = false; }
+    if (timers.showPlaylistManager) { clearInterval(timers.showPlaylistManager); timers.showPlaylistManager = false; }
+    if (timers.hidePlaylistManager) { clearInterval(timers.hidePlaylistManager); timers.hidePlaylistManager = false; }
+    if (timers.scrollPman) { clearInterval(timers.scrollPman); timers.scrollPman = false; }
+    if (typeof cPlaylistManager !== 'undefined' && cPlaylistManager.blink_timer) { clearInterval(cPlaylistManager.blink_timer); cPlaylistManager.blink_timer = false; }
 };
 
 //=================================================// Keyboard Callbacks
@@ -5752,8 +5756,7 @@ function on_key_up(vkey) {
         // scroll keys up and down RESET (step and timers)
         brw.keypressed = false;
         cScrollBar.timerCounter = -1;
-        cScrollBar.timerID && clearTimeout(cScrollBar.timerID);
-        cScrollBar.timerID = false;
+        clearScrollBarTimer();
         if(vkey == VK_SHIFT) {
             brw.SHIFT_start_id = null;
             brw.SHIFT_count = 0;
@@ -5780,8 +5783,7 @@ function vk_up() {
         };
         // kill timer
         cScrollBar.timerCounter = -1;
-        cScrollBar.timerID && clearTimeout(cScrollBar.timerID);
-        cScrollBar.timerID = false;
+        clearScrollBarTimer();
     } else {
 		
         switch(brw.rows[new_row].type) {
@@ -5814,8 +5816,7 @@ function vk_up() {
     } else {
         // kill timer
         cScrollBar.timerCounter = -1;
-        cScrollBar.timerID && clearTimeout(cScrollBar.timerID);
-        cScrollBar.timerID = false;
+        clearScrollBarTimer();
     };
 };
 
@@ -5830,8 +5831,7 @@ function vk_down() {
         };
         // kill timer
         cScrollBar.timerCounter = -1;
-        cScrollBar.timerID && clearTimeout(cScrollBar.timerID);
-        cScrollBar.timerID = false;
+        clearScrollBarTimer();
     } else {
 		//console.log("new_row"+new_row+" g_focus_id"+g_focus_id+" brw.row lenght"+brw.rows.length+" brw.rows[new_row].albumId"+brw.rows[new_row].albumId+" brw.rows[new_row].type"+brw.rows[new_row].type+"brw.groups[brw.rows[new_row]"+brw.groups[brw.rows[new_row]]+"brw.groups length"+brw.groups.length+" brw.groups[new_row]"+brw.groups[new_row].collapsed)		
 		if(typeof brw.rows[new_row] == 'undefined') return;
@@ -5883,8 +5883,7 @@ function vk_down() {
     } else {
         // kill timer
         cScrollBar.timerCounter = -1;
-        cScrollBar.timerID && clearTimeout(cScrollBar.timerID);
-        cScrollBar.timerID = false;
+        clearScrollBarTimer();
     };
 };
 
@@ -5901,8 +5900,7 @@ function vk_pgup() {
         };
         // kill timer
         cScrollBar.timerCounter = -1;
-        cScrollBar.timerID && clearTimeout(cScrollBar.timerID);
-        cScrollBar.timerID = false;
+        clearScrollBarTimer();
     } else {
         switch(brw.rows[new_row].type) {
             case 0: // track row
@@ -5937,8 +5935,7 @@ function vk_pgup() {
     } else {
         // kill timer
         cScrollBar.timerCounter = -1;
-        cScrollBar.timerID && clearTimeout(cScrollBar.timerID);
-        cScrollBar.timerID = false;
+        clearScrollBarTimer();
     };
 };
 
@@ -5989,8 +5986,7 @@ function vk_pgdn() {
     } else {
         // kill timer
         cScrollBar.timerCounter = -1;
-        cScrollBar.timerID && clearTimeout(cScrollBar.timerID);
-        cScrollBar.timerID = false;
+        clearScrollBarTimer();
     };
 };
 

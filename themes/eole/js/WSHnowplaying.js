@@ -1711,8 +1711,10 @@ function oInfos() {
     }
 }
 function on_script_unload() {
-	g_infos.time_circle && window.ClearInterval(g_infos.time_circle);
-	g_infos.time_circle = false;
+	if (typeof g_infos !== 'undefined' && g_infos && g_infos.timer_cycle) {
+		clearInterval(g_infos.timer_cycle);
+		g_infos.timer_cycle = false;
+	}
 }
 function on_key_down(vkey) {
     var mask = GetKeyboardMask();

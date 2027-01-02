@@ -1214,7 +1214,7 @@ function scrollbar() {
             this.bar_y = this.but_h + this.scrollbar_travel * (this.delta * this.ratio) / (Math.max(1, this.row_count) * Math.max(1, this.row_h));
             p.tree_paint();
         } else if (this.draw_timer) {
-            clearTimeout(this.draw_timer);
+            clearInterval(this.draw_timer);
             this.draw_timer = false;
         }
     }
@@ -2997,7 +2997,11 @@ function on_size(w, h) {
 		update_size = false;
 		first_on_size = false;
 		// Repaint shortly after resize so exposed pixels from sibling panels are cleared.
-		setTimeout(function() { window.Repaint(); }, 50);
+		if (timers.resizeRepaint) clearTimeout(timers.resizeRepaint);
+		timers.resizeRepaint = setTimeout(function() {
+			timers.resizeRepaint = false;
+			window.Repaint();
+		}, 50);
 	} else update_size = true;
 }
 
@@ -4558,8 +4562,16 @@ function oTimers() {
     var timer_arr = ["clear_jsearch", "init", "jsearch", "search", "search_cursor", "tt", "update"];
     for (var i = 0; i < timer_arr.length; i++) this[timer_arr[i]] = false;
     this.reset = function(timer, n) {
-        if (timer) clearTimeout(timer);
+        if (timer) {
+            if (n === 4) clearInterval(timer);
+            else clearTimeout(timer);
+        }
         this[timer_arr[n]] = false;
+    }
+    this.resetAll = function() {
+        for (var i = 0; i < timer_arr.length; i++) {
+            this.reset(this[timer_arr[i]], i);
+        }
     }
     this.lib = function(callID) {
 		lib_update_callID = callID;
@@ -4570,7 +4582,7 @@ function oTimers() {
         }, 5);
     }
     this.tooltip = function() {
-        this.reset(this.tt, 6);
+        this.reset(this.tt, 5);
         this.tt = setTimeout(function() {
             pop.deactivate_tooltip();
             timer.reset(timer.tt, 5);
@@ -5139,4 +5151,24 @@ function on_init() {
 	}
     if(fb.IsPlaying) playing_track_playcount = TF.play_count.Eval();
 };
+function on_script_unload() {
+    if (typeof sbar !== 'undefined' && sbar) {
+        if (sbar.draw_timer) { clearInterval(sbar.draw_timer); sbar.draw_timer = false; }
+        if (sbar.timer_but) { clearInterval(sbar.timer_but); sbar.timer_but = false; }
+    }
+    if (typeof timers !== 'undefined') {
+        if (timers.showPlaylistManager) { clearInterval(timers.showPlaylistManager); timers.showPlaylistManager = false; }
+        if (timers.hidePlaylistManager) { clearInterval(timers.hidePlaylistManager); timers.hidePlaylistManager = false; }
+        if (timers.scrollPman) { clearInterval(timers.scrollPman); timers.scrollPman = false; }
+        if (timers.mouseWheel) { clearTimeout(timers.mouseWheel); timers.mouseWheel = false; }
+        if (timers.resizeRepaint) { clearTimeout(timers.resizeRepaint); timers.resizeRepaint = false; }
+    }
+    if (typeof timer !== 'undefined' && timer && typeof timer.resetAll === 'function') {
+        timer.resetAll();
+    }
+    if (typeof cPlaylistManager !== 'undefined' && cPlaylistManager.blink_timer) {
+        clearInterval(cPlaylistManager.blink_timer);
+        cPlaylistManager.blink_timer = false;
+    }
+}
 on_init();
