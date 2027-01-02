@@ -264,7 +264,7 @@ class Scrollbar {
 		}
 		this.initial.drag.y = 0;
 		if (this.timer_but) {
-			clearTimeout(this.timer_but);
+			clearInterval(this.timer_but);
 			this.timer_but = null;
 		}
 		this.count = -1;
@@ -399,7 +399,7 @@ class Scrollbar {
 		this.scrollTo();
 		txt.logScrollPos();
 		filmStrip.logScrollPos();
-		clearTimeout(this.draw_timer);
+		clearInterval(this.draw_timer);
 		this.draw_timer = null;
 	}
 
@@ -524,7 +524,7 @@ class Scrollbar {
 		this.touch.frame = this.touch.offset;
 		this.touch.startTime = this.touch.timestamp = Date.now();
 		clearInterval(this.touch.ticker);
-		this.touch.ticker = setInterval(() => this.track, 100);
+		this.touch.ticker = setInterval(() => this.track(), 100);
 	}
 
 	track(initial) {
@@ -550,17 +550,24 @@ class Scrollbar {
 	transitionPaint() {
 		if (this.init) return;
 		this.alpha = this.hover ? this.alpha1 : this.alpha2;
-		clearTimeout(this.bar.timer);
+		clearInterval(this.bar.timer);
 		this.bar.timer = null;
 		this.bar.timer = setInterval(() => {
 			this.alpha = this.hover ? Math.min(this.alpha += this.inStep, this.alpha2) : Math.max(this.alpha -= 3, this.alpha1);
 			this.paint();
 			if (this.hover && this.alpha == this.alpha2 || !this.hover && this.alpha == this.alpha1) {
 				this.cur_hover = this.hover;
-				clearTimeout(this.bar.timer);
+				clearInterval(this.bar.timer);
 				this.bar.timer = null;
 			}
 		}, 25);
+	}
+
+	clearTimers() {
+		if (this.timer_but) { clearInterval(this.timer_but); this.timer_but = null; }
+		if (this.draw_timer) { clearInterval(this.draw_timer); this.draw_timer = null; }
+		if (this.touch && this.touch.ticker) { clearInterval(this.touch.ticker); this.touch.ticker = null; }
+		if (this.bar && this.bar.timer) { clearInterval(this.bar.timer); this.bar.timer = null; }
 	}
 
 	wheel(step) {

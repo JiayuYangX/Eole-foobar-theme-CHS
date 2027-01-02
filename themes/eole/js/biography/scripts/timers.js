@@ -12,8 +12,15 @@ class Timers {
 	// Methods
 
 	clear(timer) {
-		if (timer) clearTimeout(timer.id);
-		timer.id = null;
+		if (timer && timer.id) {
+			clearTimeout(timer.id);
+			clearInterval(timer.id);
+		}
+		if (timer) timer.id = null;
+	}
+
+	clearAll() {
+		['dl', 'img', 'lyrics', 'sim1', 'sim2', 'source', 'transition', 'tt', 'zSearch'].forEach(v => this.clear(this[v]));
 	}
 
 	decelerating(p_force) {
