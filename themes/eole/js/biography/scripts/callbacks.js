@@ -538,7 +538,18 @@ function on_script_unload() {
 	server.cancelCoverDownload();
 	if ($.server) {
 		window.NotifyOthers(`bio_scriptUnload${ppt.serverName}`, 0);
-		timer.clear(timer.img);
+	}
+	timer.clearAll();
+	if (filmStrip.loadTimer) {
+		clearInterval(filmStrip.loadTimer);
+		filmStrip.loadTimer = null;
+	}
+	[alb_scrollbar, art_scrollbar, art_scroller, cov_scroller].forEach(s => s && s.clearTimers());
+	if (typeof lyrics !== 'undefined' && lyrics) {
+		clearInterval(lyrics.timer);
+		lyrics.timer = null;
+		clearTimeout(lyrics.showOffsetTimer);
+		lyrics.showOffsetTimer = null;
 	}
 	but.on_script_unload();
 	txt.deactivateTooltip();

@@ -175,12 +175,12 @@ class Buttons {
 				this.btns[arr[0]].cs('normal');
 				this.btns[arr[1]].cs('normal');
 				if (alb_scrollbar.timer_but) {
-					clearTimeout(alb_scrollbar.timer_but);
+					clearInterval(alb_scrollbar.timer_but);
 					alb_scrollbar.timer_but = null;
 					alb_scrollbar.count = -1;
 				}
 				if (art_scrollbar.timer_but) {
-					clearTimeout(art_scrollbar.timer_but);
+					clearInterval(art_scrollbar.timer_but);
 					art_scrollbar.timer_but = null;
 					art_scrollbar.count = -1;
 				}
